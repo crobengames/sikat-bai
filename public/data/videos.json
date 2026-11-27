@@ -1,351 +1,873 @@
 {
-  "updatedAt": "2026-11-27T12:00:00Z",
-  "isSampleData": true,
+  "updatedAt": "2026-11-27T13:33:29.245Z",
+  "isSampleData": false,
+  "syncMode": "rss_fallback",
   "videos": [
     {
-      "id": "yt-ceb-01",
+      "id": "yt-97uliftRdLA",
       "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/shorts/sikat-bai-demo-01",
-      "title": "Carbon Market Midnight Lechon & Tuslob-Buwa Run — Asa Pinaka-Sulit sa Cebu?",
+      "url": "https://www.youtube.com/watch?v=97uliftRdLA",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/97uliftRdLA",
+      "title": "50 Must Try Malaysia Street Food in Malaysia🇲🇾 Ultimate Sabah Food Tour!",
       "creator": {
-        "name": "Kuya Jun Cebu Eats",
-        "handle": "@kuyajuncebu",
-        "url": "https://www.youtube.com/@kuyajuncebu"
+        "name": "The Chui Show",
+        "handle": "@TheChuiShow",
+        "url": "https://www.youtube.com/channel/UCJX9p4c81NoZ4_TFME-yY6g"
       },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/97uliftRdLA/hqdefault.jpg",
       "primaryLanguage": "ceb",
-      "languages": ["ceb", "en"],
-      "tags": ["#cebufood", "#bisaya", "#cebu", "#tuslobbuwa"],
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebufood",
+        "#bisaya",
+        "#cebu"
+      ],
       "metrics": {
-        "views": 412800,
-        "likes": 36400,
-        "comments": 1420,
-        "shares": 4900,
-        "communityUpvotes": 148
-      },
-      "trendingScore": 98,
-      "isRising": true,
-      "durationSeconds": 49,
-      "discoverySignals": ["#cebufood", "#bisaya", "Cebuano creator watchlist"],
-      "source": "youtube_api",
-      "publishedAt": "2026-11-27T04:30:00Z",
-      "addedAt": "2026-11-27T06:00:00Z"
-    },
-    {
-      "id": "tt-ceb-02",
-      "platform": "tiktok",
-      "url": "https://www.tiktok.com/@bisayabytes/video/7400000000000000002",
-      "title": "Kanang Nag-Order Ka ug Iced Coffee Pero Init diay sa Jeep sa Colon",
-      "creator": {
-        "name": "Tindera Tales Bisaya",
-        "handle": "@bisayabytes",
-        "url": "https://www.tiktok.com/@bisayabytes"
-      },
-      "primaryLanguage": "ceb",
-      "languages": ["ceb"],
-      "tags": ["#bisayahumor", "#cebuano", "#colon", "#relatable"],
-      "metrics": {
-        "views": 685000,
-        "likes": 81200,
-        "comments": 2310,
-        "shares": 14800,
-        "communityUpvotes": 136
-      },
-      "trendingScore": 95,
-      "isRising": true,
-      "durationSeconds": 34,
-      "discoverySignals": ["#bisayahumor", "#cebuano", "Community tag"],
-      "source": "community_submission",
-      "submittedBy": "bai_curator",
-      "publishedAt": "2026-11-27T01:15:00Z",
-      "addedAt": "2026-11-27T05:10:00Z"
-    },
-    {
-      "id": "ig-ceb-03",
-      "platform": "instagram_reels",
-      "url": "https://www.instagram.com/reel/sikat-bai-demo-03/",
-      "title": "Sunrise Hike sa Osmena Peak hangtod Kawasan Falls — 60s Travel Guide",
-      "creator": {
-        "name": "Sugbo Trails",
-        "handle": "@sugbotrails",
-        "url": "https://www.instagram.com/sugbotrails/"
-      },
-      "primaryLanguage": "ceb",
-      "languages": ["ceb", "en"],
-      "tags": ["#cebu", "#osmenapeak", "#bisayatravel", "#southcebu"],
-      "metrics": {
-        "views": 229500,
-        "likes": 24100,
-        "comments": 680,
-        "shares": 5200,
-        "communityUpvotes": 119
-      },
-      "trendingScore": 91,
-      "isRising": false,
-      "durationSeconds": 58,
-      "discoverySignals": ["#cebu", "#bisayatravel", "Cebuano creator watchlist"],
-      "source": "curated_watchlist",
-      "submittedBy": "sugbo_explorer",
-      "publishedAt": "2026-11-26T16:00:00Z",
-      "addedAt": "2026-11-26T18:20:00Z"
-    },
-    {
-      "id": "fb-ceb-04",
-      "platform": "facebook_reels",
-      "url": "https://www.facebook.com/reel/sikat-bai-demo-04",
-      "title": "Mama vs. Lazada Parcel Delivery: Bisaya Household Classic",
-      "creator": {
-        "name": "Dodong Comedy Hub",
-        "handle": "@dodongcomedy",
-        "url": "https://www.facebook.com/dodongcomedy"
-      },
-      "primaryLanguage": "ceb",
-      "languages": ["ceb"],
-      "tags": ["#bisaya", "#bisayahumor", "#davao", "#familycomedy"],
-      "metrics": {
-        "views": 540200,
-        "likes": 47900,
-        "comments": 3180,
-        "shares": 19400,
-        "communityUpvotes": 112
-      },
-      "trendingScore": 89,
-      "isRising": true,
-      "durationSeconds": 42,
-      "discoverySignals": ["#bisayahumor", "#davao", "Community submission"],
-      "source": "community_submission",
-      "submittedBy": "davao_viewer",
-      "publishedAt": "2026-11-26T11:45:00Z",
-      "addedAt": "2026-11-26T14:00:00Z"
-    },
-    {
-      "id": "yt-ceb-05",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/shorts/sikat-bai-demo-05",
-      "title": "Basic Guitar Chords sa Classic Vispop Songs (Bisaya Jamming Session)",
-      "creator": {
-        "name": "Inday Acoustic PH",
-        "handle": "@indayacoustic",
-        "url": "https://www.youtube.com/@indayacoustic"
-      },
-      "primaryLanguage": "ceb",
-      "languages": ["ceb", "en"],
-      "tags": ["#vispop", "#bisaya", "#cebuano", "#music"],
-      "metrics": {
-        "views": 184300,
-        "likes": 19800,
-        "comments": 890,
-        "shares": 2150,
-        "communityUpvotes": 97
-      },
-      "trendingScore": 86,
-      "isRising": false,
-      "durationSeconds": 55,
-      "discoverySignals": ["#vispop", "#cebuano", "YouTube Shorts query"],
-      "source": "youtube_api",
-      "publishedAt": "2026-11-25T20:10:00Z",
-      "addedAt": "2026-11-26T00:00:00Z"
-    },
-    {
-      "id": "x-ceb-06",
-      "platform": "x",
-      "url": "https://x.com/cebudevnotes/status/1860000000000000006",
-      "title": "100% Free-Tier Hosting Tip para sa mga Studyante nga Web Builders sa Cebu",
-      "creator": {
-        "name": "Cebu Dev Notes",
-        "handle": "@cebudevnotes",
-        "url": "https://x.com/cebudevnotes"
-      },
-      "primaryLanguage": "ceb",
-      "languages": ["ceb", "en"],
-      "tags": ["#cebudev", "#bisaya", "#webdev", "#techph"],
-      "metrics": {
-        "views": 96400,
-        "likes": 7400,
-        "comments": 310,
-        "shares": 1920,
-        "communityUpvotes": 88
-      },
-      "trendingScore": 82,
-      "isRising": true,
-      "durationSeconds": 47,
-      "discoverySignals": ["#cebudev", "#bisaya", "Community submission"],
-      "source": "community_submission",
-      "submittedBy": "bisaya_coder",
-      "publishedAt": "2026-11-27T07:20:00Z",
-      "addedAt": "2026-11-27T08:15:00Z"
-    },
-    {
-      "id": "th-ceb-07",
-      "platform": "threads",
-      "url": "https://www.threads.net/@kaon_ta_bai/post/sikat-bai-demo-07",
-      "title": "Pungko-Pungko Sa Fuente: Unsay Una Nimo Kuhaon — Ginabot o Ngohiong?",
-      "creator": {
-        "name": "Kaon Ta Bai",
-        "handle": "@kaon_ta_bai",
-        "url": "https://www.threads.net/@kaon_ta_bai"
-      },
-      "primaryLanguage": "ceb",
-      "languages": ["ceb"],
-      "tags": ["#kaontabai", "#pungkopungko", "#cebufood", "#bisaya"],
-      "metrics": {
-        "views": 74200,
-        "likes": 6120,
-        "comments": 945,
-        "shares": 830,
-        "communityUpvotes": 79
-      },
-      "trendingScore": 78,
-      "isRising": false,
-      "durationSeconds": 28,
-      "discoverySignals": ["#cebufood", "#bisaya", "Curated watchlist"],
-      "source": "curated_watchlist",
-      "submittedBy": "cebu_foodie",
-      "publishedAt": "2026-11-25T12:00:00Z",
-      "addedAt": "2026-11-25T15:30:00Z"
-    },
-    {
-      "id": "tt-ceb-08",
-      "platform": "tiktok",
-      "url": "https://www.tiktok.com/@sinulogbeat/video/7400000000000000008",
-      "title": "Sinulog Drumline Practice sa Barangay — Kusog Kaayo ang Vibe!",
-      "creator": {
-        "name": "Sinulog Beat",
-        "handle": "@sinulogbeat",
-        "url": "https://www.tiktok.com/@sinulogbeat"
-      },
-      "primaryLanguage": "ceb",
-      "languages": ["ceb", "tl"],
-      "tags": ["#sinulog", "#cebu", "#bisaya", "#festival"],
-      "metrics": {
-        "views": 318000,
-        "likes": 41500,
-        "comments": 1190,
-        "shares": 6740,
-        "communityUpvotes": 104
-      },
-      "trendingScore": 87,
-      "isRising": false,
-      "durationSeconds": 39,
-      "discoverySignals": ["#sinulog", "#cebu", "#bisaya"],
-      "source": "curated_watchlist",
-      "submittedBy": "pit_senyor",
-      "publishedAt": "2026-11-24T18:30:00Z",
-      "addedAt": "2026-11-25T02:00:00Z"
-    },
-    {
-      "id": "tt-tl-09",
-      "platform": "tiktok",
-      "url": "https://www.tiktok.com/@manilabites/video/7400000000000000009",
-      "title": "20-Peso Merienda Challenge sa Quiapo — Kaya Ba sa Budget?",
-      "creator": {
-        "name": "Manila Bites",
-        "handle": "@manilabites",
-        "url": "https://www.tiktok.com/@manilabites"
-      },
-      "primaryLanguage": "tl",
-      "languages": ["tl", "en"],
-      "tags": ["#tagalog", "#foodph", "#merienda", "#manila"],
-      "metrics": {
-        "views": 510000,
-        "likes": 53200,
-        "comments": 1640,
-        "shares": 8200,
-        "communityUpvotes": 92
-      },
-      "trendingScore": 90,
-      "isRising": true,
-      "durationSeconds": 45,
-      "discoverySignals": ["#tagalog", "#foodph"],
-      "source": "community_submission",
-      "submittedBy": "tagalog_trends",
-      "publishedAt": "2026-11-27T02:45:00Z",
-      "addedAt": "2026-11-27T06:30:00Z"
-    },
-    {
-      "id": "yt-tl-10",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/shorts/sikat-bai-demo-10",
-      "title": "Bakit Sobrang Init Kahit Ber Months Na? Quick Weather Explainer",
-      "creator": {
-        "name": "Agham Sa Kalye",
-        "handle": "@aghamsakalye",
-        "url": "https://www.youtube.com/@aghamsakalye"
-      },
-      "primaryLanguage": "tl",
-      "languages": ["tl"],
-      "tags": ["#tagalog", "#pinoyscience", "#weatherph"],
-      "metrics": {
-        "views": 265000,
-        "likes": 21400,
-        "comments": 760,
-        "shares": 3900,
-        "communityUpvotes": 81
-      },
-      "trendingScore": 84,
-      "isRising": false,
-      "durationSeconds": 59,
-      "discoverySignals": ["#tagalog", "YouTube Shorts query"],
-      "source": "youtube_api",
-      "publishedAt": "2026-11-25T09:00:00Z",
-      "addedAt": "2026-11-25T13:00:00Z"
-    },
-    {
-      "id": "fb-hil-11",
-      "platform": "facebook_reels",
-      "url": "https://www.facebook.com/reel/sikat-bai-demo-11",
-      "title": "Namit Gid! La Paz Batchoy Recipe nga Pwede sa Balay",
-      "creator": {
-        "name": "Iloilo Kusina",
-        "handle": "@iloilokusina",
-        "url": "https://www.facebook.com/iloilokusina"
-      },
-      "primaryLanguage": "hil",
-      "languages": ["hil", "en"],
-      "tags": ["#hiligaynon", "#iloilo", "#batchoy", "#namitgid"],
-      "metrics": {
-        "views": 193000,
-        "likes": 18200,
-        "comments": 590,
-        "shares": 4450,
-        "communityUpvotes": 76
+        "views": 70163,
+        "likes": 283,
+        "communityUpvotes": 0
       },
       "trendingScore": 80,
       "isRising": true,
-      "durationSeconds": 51,
-      "discoverySignals": ["#hiligaynon", "#namitgid"],
-      "source": "community_submission",
-      "submittedBy": "ilonggo_cook",
-      "publishedAt": "2026-11-26T14:20:00Z",
-      "addedAt": "2026-11-26T17:45:00Z"
+      "discoverySignals": [
+        "YouTube RSS: @TheChuiShow"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-25T11:30:45+00:00",
+      "addedAt": "2026-11-27T13:33:27.602Z"
     },
     {
-      "id": "x-en-12",
-      "platform": "x",
-      "url": "https://x.com/ph_creators_hub/status/1860000000000000012",
-      "title": "How Regional PH Creators Are Crossing 1M Views Without Paid Ads",
+      "id": "yt-8DbMhyJDy5s",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=8DbMhyJDy5s",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/8DbMhyJDy5s",
+      "title": "Reviewing the Best SISIG Spots in Manila🇵🇭 I Tried 5 Famous Sisig!",
       "creator": {
-        "name": "PH Creators Hub",
-        "handle": "@ph_creators_hub",
-        "url": "https://x.com/ph_creators_hub"
+        "name": "The Chui Show",
+        "handle": "@TheChuiShow",
+        "url": "https://www.youtube.com/channel/UCJX9p4c81NoZ4_TFME-yY6g"
       },
-      "primaryLanguage": "en",
-      "languages": ["en", "ceb"],
-      "tags": ["#creatorph", "#regional", "#shortform"],
+      "thumbnailUrl": "https://i1.ytimg.com/vi/8DbMhyJDy5s/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en",
+        "tl"
+      ],
+      "tags": [
+        "#cebufood",
+        "#bisaya",
+        "#cebu"
+      ],
       "metrics": {
-        "views": 142000,
-        "likes": 9850,
-        "comments": 412,
-        "shares": 2840,
-        "communityUpvotes": 85
+        "views": 506271,
+        "likes": 1522,
+        "communityUpvotes": 0
       },
-      "trendingScore": 83,
+      "trendingScore": 77,
       "isRising": false,
-      "durationSeconds": 54,
-      "discoverySignals": ["#creatorph", "Cross-tagged en + ceb"],
+      "discoverySignals": [
+        "YouTube RSS: @TheChuiShow"
+      ],
       "source": "curated_watchlist",
-      "submittedBy": "open_curator",
-      "publishedAt": "2026-11-26T08:00:00Z",
-      "addedAt": "2026-11-26T10:00:00Z"
+      "publishedAt": "2026-11-21T11:04:45+00:00",
+      "addedAt": "2026-11-27T13:33:27.602Z"
+    },
+    {
+      "id": "yt-ETrDlfpAmeQ",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=ETrDlfpAmeQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ETrDlfpAmeQ",
+      "title": "Cavite City Filipino Food Tour 🇵🇭 10 BEST Cavite Foods!",
+      "creator": {
+        "name": "The Chui Show",
+        "handle": "@TheChuiShow",
+        "url": "https://www.youtube.com/channel/UCJX9p4c81NoZ4_TFME-yY6g"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/ETrDlfpAmeQ/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en",
+        "tl"
+      ],
+      "tags": [
+        "#cebufood",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 464544,
+        "likes": 1512,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 77,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @TheChuiShow"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-18T12:16:08+00:00",
+      "addedAt": "2026-11-27T13:33:27.602Z"
+    },
+    {
+      "id": "yt-_ovJwIJ7W98",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=_ovJwIJ7W98",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/_ovJwIJ7W98",
+      "title": "TV Patrol Playback | November 27, 2026",
+      "creator": {
+        "name": "ABS-CBN News",
+        "handle": "@ABSCBNNews",
+        "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
+      },
+      "thumbnailUrl": "https://i4.ytimg.com/vi/_ovJwIJ7W98/hqdefault.jpg",
+      "primaryLanguage": "en",
+      "languages": [
+        "en",
+        "tl"
+      ],
+      "tags": [
+        "#philippines",
+        "#newsph"
+      ],
+      "metrics": {
+        "views": 4141,
+        "likes": 40,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 74,
+      "isRising": true,
+      "discoverySignals": [
+        "YouTube RSS: @ABSCBNNews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T12:30:06+00:00",
+      "addedAt": "2026-11-27T13:33:29.243Z"
+    },
+    {
+      "id": "yt-VflxVTIuYYc",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=VflxVTIuYYc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/VflxVTIuYYc",
+      "title": "Edaran - Vic Desucatan (Idana Parody Version)",
+      "creator": {
+        "name": "Vic Desucatan",
+        "handle": "@vicdesucatan",
+        "url": "https://www.youtube.com/channel/UCQLukufDLmwOg5XbODMIuYw"
+      },
+      "thumbnailUrl": "https://i3.ytimg.com/vi/VflxVTIuYYc/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#comedy"
+      ],
+      "metrics": {
+        "views": 185581,
+        "likes": 638,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 70,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @vicdesucatan"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-10-02T03:48:57+00:00",
+      "addedAt": "2026-11-27T13:33:26.406Z"
+    },
+    {
+      "id": "yt-IkqJhuvnyBE",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=IkqJhuvnyBE",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/IkqJhuvnyBE",
+      "title": "I Tried Muslim Foods in Malysia 🇲🇾 Are These Filipino Food?",
+      "creator": {
+        "name": "The Chui Show",
+        "handle": "@TheChuiShow",
+        "url": "https://www.youtube.com/channel/UCJX9p4c81NoZ4_TFME-yY6g"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/IkqJhuvnyBE/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en",
+        "tl"
+      ],
+      "tags": [
+        "#cebufood",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 153169,
+        "likes": 710,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 70,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @TheChuiShow"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-14T11:35:53+00:00",
+      "addedAt": "2026-11-27T13:33:27.602Z"
+    },
+    {
+      "id": "yt-gXvJOCcOX_w",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=gXvJOCcOX_w",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/gXvJOCcOX_w",
+      "title": "Boulevard Bisaya Parody - Vic Desucatan",
+      "creator": {
+        "name": "Vic Desucatan",
+        "handle": "@vicdesucatan",
+        "url": "https://www.youtube.com/channel/UCQLukufDLmwOg5XbODMIuYw"
+      },
+      "thumbnailUrl": "https://i4.ytimg.com/vi/gXvJOCcOX_w/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#comedy"
+      ],
+      "metrics": {
+        "views": 154113,
+        "likes": 468,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 69,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @vicdesucatan",
+        "Keyword: bisaya"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-10-01T01:27:56+00:00",
+      "addedAt": "2026-11-27T13:33:26.406Z"
+    },
+    {
+      "id": "yt-y82iSo5Hcb8",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=y82iSo5Hcb8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/y82iSo5Hcb8",
+      "title": "Spot Report | DZMM Teleradyo | (27 November 2026)",
+      "creator": {
+        "name": "ABS-CBN News",
+        "handle": "@ABSCBNNews",
+        "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/y82iSo5Hcb8/hqdefault.jpg",
+      "primaryLanguage": "en",
+      "languages": [
+        "en",
+        "tl"
+      ],
+      "tags": [
+        "#philippines",
+        "#newsph"
+      ],
+      "metrics": {
+        "views": 1410,
+        "likes": 14,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 67,
+      "isRising": true,
+      "discoverySignals": [
+        "YouTube RSS: @ABSCBNNews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T13:04:06+00:00",
+      "addedAt": "2026-11-27T13:33:29.243Z"
+    },
+    {
+      "id": "yt-jG9TtUxDdTU",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/shorts/jG9TtUxDdTU",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/jG9TtUxDdTU",
+      "title": "Sayaw Pinaka Sikad hahahaha",
+      "creator": {
+        "name": "Vic Desucatan",
+        "handle": "@vicdesucatan",
+        "url": "https://www.youtube.com/channel/UCQLukufDLmwOg5XbODMIuYw"
+      },
+      "thumbnailUrl": "https://i3.ytimg.com/vi/jG9TtUxDdTU/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#comedy"
+      ],
+      "metrics": {
+        "views": 15342,
+        "likes": 156,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 56,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @vicdesucatan"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-10-01T22:16:46+00:00",
+      "addedAt": "2026-11-27T13:33:26.406Z"
+    },
+    {
+      "id": "yt-xWa8KLldIS8",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=xWa8KLldIS8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/xWa8KLldIS8",
+      "title": "TV PATROL: Kapamilya stars nagningning sa Tatak Pinoy outfits sa Star Magical Christmas 2026",
+      "creator": {
+        "name": "ABS-CBN News",
+        "handle": "@ABSCBNNews",
+        "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/xWa8KLldIS8/hqdefault.jpg",
+      "primaryLanguage": "en",
+      "languages": [
+        "en",
+        "tl"
+      ],
+      "tags": [
+        "#philippines",
+        "#newsph"
+      ],
+      "metrics": {
+        "views": 182,
+        "likes": 6,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 56,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @ABSCBNNews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T13:07:05+00:00",
+      "addedAt": "2026-11-27T13:33:29.243Z"
+    },
+    {
+      "id": "yt-d_fzxVW2wR4",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=d_fzxVW2wR4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/d_fzxVW2wR4",
+      "title": "Pasko sa OFW - Vic Desucatan",
+      "creator": {
+        "name": "Vic Desucatan",
+        "handle": "@vicdesucatan",
+        "url": "https://www.youtube.com/channel/UCQLukufDLmwOg5XbODMIuYw"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/d_fzxVW2wR4/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#comedy"
+      ],
+      "metrics": {
+        "views": 9736,
+        "likes": 77,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 52,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @vicdesucatan"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-09-28T07:32:17+00:00",
+      "addedAt": "2026-11-27T13:33:26.406Z"
+    },
+    {
+      "id": "yt-g3p5pXrKNSk",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=g3p5pXrKNSk",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/g3p5pXrKNSk",
+      "title": "TV PATROL: 6 sugatan sa karambola ng 5 sasakyan sa Maco, Davao de Oro",
+      "creator": {
+        "name": "ABS-CBN News",
+        "handle": "@ABSCBNNews",
+        "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
+      },
+      "thumbnailUrl": "https://i4.ytimg.com/vi/g3p5pXrKNSk/hqdefault.jpg",
+      "primaryLanguage": "en",
+      "languages": [
+        "en",
+        "tl",
+        "ceb"
+      ],
+      "tags": [
+        "#philippines",
+        "#newsph"
+      ],
+      "metrics": {
+        "views": 86,
+        "likes": 2,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 51,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @ABSCBNNews",
+        "Keyword: davao"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T13:04:23+00:00",
+      "addedAt": "2026-11-27T13:33:29.243Z"
+    },
+    {
+      "id": "yt-DaHcym4x2DM",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=DaHcym4x2DM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/DaHcym4x2DM",
+      "title": "VP Sara, inamin na nangutang ng pera para sa kaniyang mga biyahe, paghahanda... | GMA News",
+      "creator": {
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/DaHcym4x2DM/hqdefault.jpg",
+      "primaryLanguage": "tl",
+      "languages": [
+        "tl",
+        "en"
+      ],
+      "tags": [
+        "#tagalog",
+        "#philippines"
+      ],
+      "metrics": {
+        "views": 31,
+        "likes": 4,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 48,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @gmanews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T13:11:42+00:00",
+      "addedAt": "2026-11-27T13:33:28.379Z"
+    },
+    {
+      "id": "yt-v-FH5CmsElo",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=v-FH5CmsElo",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/v-FH5CmsElo",
+      "title": "VP Sara Duterte sa pag-attend ni FPRRD sa ICC trial - 'I think it's unfair to demand...| GMA News",
+      "creator": {
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
+      },
+      "thumbnailUrl": "https://i3.ytimg.com/vi/v-FH5CmsElo/hqdefault.jpg",
+      "primaryLanguage": "tl",
+      "languages": [
+        "tl",
+        "en"
+      ],
+      "tags": [
+        "#tagalog",
+        "#philippines"
+      ],
+      "metrics": {
+        "views": 36,
+        "likes": 3,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 48,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @gmanews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T13:09:34+00:00",
+      "addedAt": "2026-11-27T13:33:28.379Z"
+    },
+    {
+      "id": "yt-ufWA50pCh_w",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=ufWA50pCh_w",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ufWA50pCh_w",
+      "title": "BAILE - Medelito Baculpo (Vispop 11 Semi-Finalist)",
+      "creator": {
+        "name": "Artist Ko",
+        "handle": "@artistkocebu",
+        "url": "https://www.youtube.com/channel/UCaJaKbv8Ia7Fyg__G5SXrtg"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/ufWA50pCh_w/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#vispop",
+        "#cebuano",
+        "#bisaya"
+      ],
+      "metrics": {
+        "views": 2553,
+        "likes": 46,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 45,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @artistkocebu",
+        "Keyword: vispop",
+        "Keyword: bai"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2023-08-13T01:00:23+00:00",
+      "addedAt": "2026-11-27T13:33:26.678Z"
+    },
+    {
+      "id": "yt-U8ZEYi3uWHg",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=U8ZEYi3uWHg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/U8ZEYi3uWHg",
+      "title": "UST officially kicks off Paskuhan season with lighting ceremony | GMA News",
+      "creator": {
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/U8ZEYi3uWHg/hqdefault.jpg",
+      "primaryLanguage": "tl",
+      "languages": [
+        "tl",
+        "en"
+      ],
+      "tags": [
+        "#tagalog",
+        "#philippines"
+      ],
+      "metrics": {
+        "views": 19,
+        "likes": 0,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 43,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @gmanews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T13:12:01+00:00",
+      "addedAt": "2026-11-27T13:33:28.379Z"
+    },
+    {
+      "id": "yt-AB3uTmTPmCo",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=AB3uTmTPmCo",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/AB3uTmTPmCo",
+      "title": "100+ Adjectives | Learn Basic Bisaya",
+      "creator": {
+        "name": "Cebuano101",
+        "handle": "@cebuano101",
+        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/AB3uTmTPmCo/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebuano",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 994,
+        "likes": 29,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 40,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @cebuano101",
+        "Keyword: bisaya"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-10-31T01:30:21+00:00",
+      "addedAt": "2026-11-27T13:33:27.243Z"
+    },
+    {
+      "id": "yt-mjEjrlA2Aec",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=mjEjrlA2Aec",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/mjEjrlA2Aec",
+      "title": "INDAY KO - Leonardo Borres (Vispop 11 Semi-Finalist)",
+      "creator": {
+        "name": "Artist Ko",
+        "handle": "@artistkocebu",
+        "url": "https://www.youtube.com/channel/UCaJaKbv8Ia7Fyg__G5SXrtg"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/mjEjrlA2Aec/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#vispop",
+        "#cebuano",
+        "#bisaya"
+      ],
+      "metrics": {
+        "views": 1063,
+        "likes": 17,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 39,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @artistkocebu",
+        "Keyword: vispop"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2023-08-13T01:00:29+00:00",
+      "addedAt": "2026-11-27T13:33:26.678Z"
+    },
+    {
+      "id": "yt-ztrhRyd3huM",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/shorts/ztrhRyd3huM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ztrhRyd3huM",
+      "title": "Kiko Pangilinan, sinabing pinag-uusapan ng DA ang muling pagbebenta ng NFA rice | GMA News",
+      "creator": {
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
+      },
+      "thumbnailUrl": "https://i3.ytimg.com/vi/ztrhRyd3huM/hqdefault.jpg",
+      "primaryLanguage": "tl",
+      "languages": [
+        "tl",
+        "en"
+      ],
+      "tags": [
+        "#tagalog",
+        "#philippines"
+      ],
+      "metrics": {
+        "views": 7,
+        "likes": 0,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 39,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @gmanews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-27T13:09:59+00:00",
+      "addedAt": "2026-11-27T13:33:28.379Z"
+    },
+    {
+      "id": "yt-w1fv_56DKqY",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=w1fv_56DKqY",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/w1fv_56DKqY",
+      "title": "BISEKLETA - Roniel Lois Cabalhug (Vispop 11 Semi-Finalist)",
+      "creator": {
+        "name": "Artist Ko",
+        "handle": "@artistkocebu",
+        "url": "https://www.youtube.com/channel/UCaJaKbv8Ia7Fyg__G5SXrtg"
+      },
+      "thumbnailUrl": "https://i4.ytimg.com/vi/w1fv_56DKqY/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#vispop",
+        "#cebuano",
+        "#bisaya"
+      ],
+      "metrics": {
+        "views": 871,
+        "likes": 22,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 38,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @artistkocebu",
+        "Keyword: vispop"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2023-08-13T01:00:22+00:00",
+      "addedAt": "2026-11-27T13:33:26.678Z"
+    },
+    {
+      "id": "yt-xYuQiJqysWs",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=xYuQiJqysWs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/xYuQiJqysWs",
+      "title": "SALIG LANG - Ramiro Magbitang (Vispop 11 Semi-Finalist)",
+      "creator": {
+        "name": "Artist Ko",
+        "handle": "@artistkocebu",
+        "url": "https://www.youtube.com/channel/UCaJaKbv8Ia7Fyg__G5SXrtg"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/xYuQiJqysWs/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#vispop",
+        "#cebuano",
+        "#bisaya"
+      ],
+      "metrics": {
+        "views": 499,
+        "likes": 7,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 33,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @artistkocebu",
+        "Keyword: vispop"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2023-08-13T01:00:22+00:00",
+      "addedAt": "2026-11-27T13:33:26.678Z"
+    },
+    {
+      "id": "yt-lvUu4srHXhs",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=lvUu4srHXhs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/lvUu4srHXhs",
+      "title": "How to Conjugate 5 Cebuano Verbs | Think, Forget,  Wash hands, Stop, Continue",
+      "creator": {
+        "name": "Cebuano101",
+        "handle": "@cebuano101",
+        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/lvUu4srHXhs/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebuano",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 264,
+        "likes": 8,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 33,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @cebuano101",
+        "Keyword: cebuano",
+        "Keyword: cebu"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-23T04:38:22+00:00",
+      "addedAt": "2026-11-27T13:33:27.243Z"
+    },
+    {
+      "id": "yt-E3kA0UDhK-Y",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=E3kA0UDhK-Y",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/E3kA0UDhK-Y",
+      "title": "How to Conjugate 5 Cebuano Verbs | Drop, Turn, Roam, Call & Touch",
+      "creator": {
+        "name": "Cebuano101",
+        "handle": "@cebuano101",
+        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/E3kA0UDhK-Y/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebuano",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 321,
+        "likes": 13,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 33,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @cebuano101",
+        "Keyword: cebuano",
+        "Keyword: cebu"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-14T23:00:39+00:00",
+      "addedAt": "2026-11-27T13:33:27.243Z"
+    },
+    {
+      "id": "yt--F0xcBtBt0E",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=-F0xcBtBt0E",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/-F0xcBtBt0E",
+      "title": "How to Conjugate 5 Cebuano Verbs | Pooping,  Go with, Laugh, Help",
+      "creator": {
+        "name": "Cebuano101",
+        "handle": "@cebuano101",
+        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/-F0xcBtBt0E/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebuano",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 318,
+        "likes": 8,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 32,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @cebuano101",
+        "Keyword: cebuano",
+        "Keyword: cebu"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-18T12:42:19+00:00",
+      "addedAt": "2026-11-27T13:33:27.243Z"
     }
   ]
 }

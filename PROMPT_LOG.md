@@ -85,3 +85,39 @@ Follow-up clarification:
 
 ### Suggested Commit Message
 `feat: scaffold Phase 1 Vite + React + Tailwind Cebuano-first UI`
+
+---
+
+## Entry #003 — Phase 2 Live YouTube Shorts Pipeline & GitHub Pages Setup (2026-11-27)
+
+### Triggering Prompt(s)
+> `/grill-me /plan` let's plan phase 2 first and what would be included in it
+
+Design decisions from `/grill-me`:
+- Host live on **GitHub Pages** via GitHub Actions while keeping local testing (`npm.cmd run dev` + `npm.cmd run sync:videos`).
+- Use **YouTube Data API v3** (`YOUTUBE_API_KEY` secret / local `.env`) as primary source **plus automatic keyless YouTube RSS fallback**.
+- Remove broken Phase 1 demo links; add `data/curated-videos.json` for real TikTok, Instagram Reels, Facebook Reels, X, and Threads links preserved across syncs.
+- Run deploy-time sync **every 8 hours** (`0 */8 * * *`) + on push + manual button, with **zero bot commits** back to `main`.
+- Use a Cebuano-heavy + PH multi-language query split (4 Cebuano + 1 Tagalog + 1 Hiligaynon + 1 PH English).
+- Play YouTube Shorts inside a vertical `youtube-nocookie.com` modal player alongside a direct outbound fallback link and graceful fallback cards for restricted platforms.
+
+Follow-up approval:
+> sounds good let's build it
+
+### Summary of Changes
+- Added `data/sources.json`, `data/curated-videos.json`, `.env.example`, and `scripts/sync-youtube.mjs` + `scripts/lib/youtube-parser.mjs` (`npm.cmd run sync:videos`).
+- Replaced Phase 1 placeholder demo links in `public/data/videos.json` with a live synced YouTube snapshot featuring real URLs, real thumbnails, and playable embed URLs.
+- Added `.github/workflows/deploy.yml` for 8-hour scheduled + push + manual deploy-time sync & GitHub Pages deployment.
+- Updated `VideoModal.tsx` with a centered `9:16` vertical player and fallback guidance, and updated `App.tsx` with a green `Live Feed` status bar and friendly empty-platform CTA.
+- Added `docs/SETUP_GUIDE.md` with click-by-click instructions for GitHub Pages and free `YOUTUBE_API_KEY` setup.
+- Added `scripts/lib/youtube-parser.test.mjs` and expanded `src/App.test.tsx`.
+
+### Files Affected
+- `.env.example`, `.github/workflows/deploy.yml`, `docs/SETUP_GUIDE.md`
+- `data/sources.json`, `data/curated-videos.json`, `public/data/videos.json`
+- `scripts/sync-youtube.mjs`, `scripts/lib/youtube-parser.mjs`, `scripts/lib/youtube-parser.test.mjs`
+- `package.json`, `src/types/video.ts`, `src/hooks/useFeedData.ts`, `src/components/VideoModal.tsx`, `src/App.tsx`, `src/App.test.tsx`
+- `README.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`feat: add Phase 2 live YouTube Shorts sync pipeline and GitHub Pages deploy`

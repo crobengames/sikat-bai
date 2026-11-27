@@ -1,0 +1,90 @@
+{
+  "youtubeQueries": [
+    {
+      "query": "#bisaya #shorts",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "signals": ["#bisaya", "YouTube Shorts search"]
+    },
+    {
+      "query": "#cebuano #shorts",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "signals": ["#cebuano", "YouTube Shorts search"]
+    },
+    {
+      "query": "#cebu #shorts",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "signals": ["#cebu", "YouTube Shorts search"]
+    },
+    {
+      "query": "bisaya comedy OR vispop #shorts",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "signals": ["Bisaya/Vispop query", "YouTube Shorts search"]
+    },
+    {
+      "query": "#tagalog #shorts philippines",
+      "primaryLanguage": "tl",
+      "languages": ["tl"],
+      "signals": ["#tagalog", "YouTube Shorts search"]
+    },
+    {
+      "query": "#hiligaynon OR #ilonggo #shorts",
+      "primaryLanguage": "hil",
+      "languages": ["hil"],
+      "signals": ["#hiligaynon", "YouTube Shorts search"]
+    },
+    {
+      "query": "#philippines #shorts viral",
+      "primaryLanguage": "en",
+      "languages": ["en"],
+      "signals": ["PH English Shorts", "YouTube Shorts search"]
+    }
+  ],
+  "youtubeRssChannels": [
+    {
+      "handle": "@vicdesucatan",
+      "name": "Vic Desucatan",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "tags": ["#bisaya", "#cebuano", "#comedy"]
+    },
+    {
+      "handle": "@artistkocebu",
+      "name": "Artist Ko (Vispop)",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "tags": ["#vispop", "#cebuano", "#bisaya"]
+    },
+    {
+      "handle": "@cebuano101",
+      "name": "Cebuano101",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebuano", "#bisaya", "#cebu"]
+    },
+    {
+      "handle": "@TheChuiShow",
+      "name": "The Chui Show",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebufood", "#bisaya", "#cebu"]
+    },
+    {
+      "handle": "@gmanews",
+      "name": "GMA Integrated News",
+      "primaryLanguage": "tl",
+      "languages": ["tl", "en"],
+      "tags": ["#tagalog", "#philippines"]
+    },
+    {
+      "handle": "@ABSCBNNews",
+      "name": "ABS-CBN News",
+      "primaryLanguage": "en",
+      "languages": ["en", "tl"],
+      "tags": ["#philippines", "#newsph"]
+    }
+  ]
+}

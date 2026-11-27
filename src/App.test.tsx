@@ -174,4 +174,56 @@ describe('App', () => {
       screen.getByRole('link', { name: /Open on YouTube Shorts/i }),
     ).toHaveAttribute('href', 'https://www.youtube.com/shorts/demo1');
   });
+
+  it('renders live feed status, vertical YouTube iframe embed, and empty-platform CTA', async () => {
+    const liveFeed: VideosFeedResponse = {
+      updatedAt: '2026-11-27T11:00:00Z',
+      isSampleData: false,
+      syncMode: 'rss_fallback',
+      videos: [
+        {
+          ...MOCK_FEED.videos[0],
+          embedUrl: 'https://www.youtube-nocookie.com/embed/demo1',
+          thumbnailUrl: 'https://i.ytimg.com/vi/demo1/hqdefault.jpg',
+        },
+      ],
+    };
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes('languages.json')) {
+          return new Response(JSON.stringify(MOCK_LANGUAGES), { status: 200 });
+        }
+        return new Response(JSON.stringify(liveFeed), { status: 200 });
+      }),
+    );
+
+    render(<App />);
+
+    expect(await screen.findByText(/Live Feed/i)).toBeInTheDocument();
+    expect(screen.getByText(/Source: YouTube RSS Fallback/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Phase 1 Demo Feed/i)).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Preview Cebuano Midnight Lechon Run' }),
+    );
+    const iframe = screen.getByTitle('Cebuano Midnight Lechon Run');
+    expect(iframe).toHaveAttribute(
+      'src',
+      'https://www.youtube-nocookie.com/embed/demo1',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Close preview modal/i }));
+
+    fireEvent.click(screen.getByRole('button', { name: /Threads/i }));
+    expect(
+      screen.getByText(/No live videos for Threads yet/i),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /View All Platforms/i }));
+    expect(
+      screen.getByRole('button', { name: 'Cebuano Midnight Lechon Run' }),
+    ).toBeInTheDocument();
+  });
 });

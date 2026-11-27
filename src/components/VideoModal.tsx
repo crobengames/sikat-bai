@@ -45,6 +45,8 @@ export function VideoModal({
 
   const platform = PLATFORM_MAP[video.platform];
   const upvoteTotal = video.metrics.communityUpvotes + (isUpvoted ? 1 : 0);
+  const isVerticalEmbed =
+    video.platform === 'youtube_shorts' || video.platform === 'tiktok';
 
   return (
     <div
@@ -93,16 +95,28 @@ export function VideoModal({
         </p>
 
         {/* Embed or Graceful Fallback Card */}
-        <div className="mt-4 overflow-hidden rounded-xl border border-light-border dark:border-brand-charcoal">
+        <div className="mt-4 overflow-hidden rounded-xl border border-light-border bg-light-canvas dark:border-brand-charcoal dark:bg-dark-canvas">
           {video.embedUrl ? (
-            <div className="aspect-video w-full bg-black">
-              <iframe
-                src={video.embedUrl}
-                title={video.title}
-                className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            <div className="p-3">
+              <div
+                className={
+                  isVerticalEmbed
+                    ? 'mx-auto aspect-[9/16] max-h-[65vh] w-full max-w-[360px] overflow-hidden rounded-xl bg-black shadow-md'
+                    : 'aspect-video w-full overflow-hidden rounded-xl bg-black shadow-md'
+                }
+              >
+                <iframe
+                  src={video.embedUrl}
+                  title={video.title}
+                  className="h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <p className="mt-2.5 text-center text-[11px] text-[#666666] dark:text-[#b3b3b3]">
+                Player blocked by browser or creator? Use the direct button below to watch on{' '}
+                {platform.name}.
+              </p>
             </div>
           ) : (
             <div

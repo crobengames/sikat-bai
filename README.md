@@ -9,24 +9,23 @@ An open-source web application that tracks trending short-form videos across **T
 
 ## Project Status
 
-**Phase 1 — Interactive Frontend MVP (Sample Data)**
+**Phase 2 — Live YouTube Shorts Pipeline & GitHub Pages Deploy**
 
-- Interactive dark-first media hub with light-mode toggle (`#ff6600ff`, `#00aa00ff`, `#3771c8ff`, `#434343ff`)
-- Cebuano (`ceb`) default language filter + multi-language & 6-platform filters, search, sorting, local upvotes, and graceful fallback previews
-- Next up (**Phase 2**): Automated YouTube Shorts fetcher via GitHub Actions + live hosting
+- Automated YouTube Shorts sync via **YouTube Data API v3** (`YOUTUBE_API_KEY` secret) with automatic **keyless YouTube RSS fallback** (`scripts/sync-youtube.mjs`)
+- Curated multi-platform store (`data/curated-videos.json`) preserved across every sync
+- Scheduled **8-hour GitHub Actions** build & deploy to **GitHub Pages** with zero noisy bot commits to `main`
+- Real thumbnails + vertical in-modal YouTube embed player + graceful fallback cards
+- Next up (**Phase 3**): Community video submission workflow via GitHub Issues & Pull Requests
 
 ---
 
-## Running Locally
+## Setup & Running Locally
 
-1. Open a terminal in the project folder (`d:\Projects\Antigravity Web App\sikat-bai`).
-2. Install packages:
-   - **Windows (PowerShell):** `npm.cmd install`
-   - **macOS / Linux:** `npm install`
-3. Start the local dev server:
-   - **Windows (PowerShell):** `npm.cmd run dev`
-   - **macOS / Linux:** `npm run dev`
-4. Open the `http://localhost:...` link printed in the terminal.
+- **Deploy live & enable YouTube Data API v3:** Follow the step-by-step non-developer walkthrough in [`docs/SETUP_GUIDE.md`](./docs/SETUP_GUIDE.md).
+- **Run locally in VS Code terminal:**
+  1. Install packages: `npm.cmd install` (Windows PowerShell) or `npm install` (macOS/Linux)
+  2. *(Optional)* Refresh live video data: `npm.cmd run sync:videos` (or `npm run sync:videos`)
+  3. Start dev server: `npm.cmd run dev` (or `npm run dev`) and open the `http://localhost:...` link printed in the terminal.
 
 ---
 

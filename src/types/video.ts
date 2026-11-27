@@ -48,9 +48,16 @@ export interface VideoItem {
   addedAt: string;
 }
 
+export type SyncMode =
+  | 'youtube_api'
+  | 'rss_fallback'
+  | 'curated_only'
+  | 'sample';
+
 export interface VideosFeedResponse {
   updatedAt: string;
   isSampleData?: boolean;
+  syncMode?: SyncMode;
   videos: VideoItem[];
 }
 

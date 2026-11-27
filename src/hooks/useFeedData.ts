@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { LanguageOption, VideoItem, VideosFeedResponse } from '../types/video';
+import type {
+  LanguageOption,
+  SyncMode,
+  VideoItem,
+  VideosFeedResponse,
+} from '../types/video';
 
 interface FeedState {
   videos: VideoItem[];
   languages: LanguageOption[];
   updatedAt: string | null;
   isSampleData: boolean;
+  syncMode: SyncMode | null;
   isLoading: boolean;
   error: string | null;
 }
@@ -16,6 +22,7 @@ export function useFeedData() {
     languages: [],
     updatedAt: null,
     isSampleData: false,
+    syncMode: null,
     isLoading: true,
     error: null,
   });
@@ -40,6 +47,7 @@ export function useFeedData() {
         languages: Array.isArray(languagesData) ? languagesData : [],
         updatedAt: feedData.updatedAt ?? null,
         isSampleData: Boolean(feedData.isSampleData),
+        syncMode: feedData.syncMode ?? null,
         isLoading: false,
         error: null,
       });
