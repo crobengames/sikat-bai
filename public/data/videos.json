@@ -1,0 +1,351 @@
+{
+  "updatedAt": "2026-11-27T12:00:00Z",
+  "isSampleData": true,
+  "videos": [
+    {
+      "id": "yt-ceb-01",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/shorts/sikat-bai-demo-01",
+      "title": "Carbon Market Midnight Lechon & Tuslob-Buwa Run — Asa Pinaka-Sulit sa Cebu?",
+      "creator": {
+        "name": "Kuya Jun Cebu Eats",
+        "handle": "@kuyajuncebu",
+        "url": "https://www.youtube.com/@kuyajuncebu"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebufood", "#bisaya", "#cebu", "#tuslobbuwa"],
+      "metrics": {
+        "views": 412800,
+        "likes": 36400,
+        "comments": 1420,
+        "shares": 4900,
+        "communityUpvotes": 148
+      },
+      "trendingScore": 98,
+      "isRising": true,
+      "durationSeconds": 49,
+      "discoverySignals": ["#cebufood", "#bisaya", "Cebuano creator watchlist"],
+      "source": "youtube_api",
+      "publishedAt": "2026-11-27T04:30:00Z",
+      "addedAt": "2026-11-27T06:00:00Z"
+    },
+    {
+      "id": "tt-ceb-02",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@bisayabytes/video/7400000000000000002",
+      "title": "Kanang Nag-Order Ka ug Iced Coffee Pero Init diay sa Jeep sa Colon",
+      "creator": {
+        "name": "Tindera Tales Bisaya",
+        "handle": "@bisayabytes",
+        "url": "https://www.tiktok.com/@bisayabytes"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "tags": ["#bisayahumor", "#cebuano", "#colon", "#relatable"],
+      "metrics": {
+        "views": 685000,
+        "likes": 81200,
+        "comments": 2310,
+        "shares": 14800,
+        "communityUpvotes": 136
+      },
+      "trendingScore": 95,
+      "isRising": true,
+      "durationSeconds": 34,
+      "discoverySignals": ["#bisayahumor", "#cebuano", "Community tag"],
+      "source": "community_submission",
+      "submittedBy": "bai_curator",
+      "publishedAt": "2026-11-27T01:15:00Z",
+      "addedAt": "2026-11-27T05:10:00Z"
+    },
+    {
+      "id": "ig-ceb-03",
+      "platform": "instagram_reels",
+      "url": "https://www.instagram.com/reel/sikat-bai-demo-03/",
+      "title": "Sunrise Hike sa Osmena Peak hangtod Kawasan Falls — 60s Travel Guide",
+      "creator": {
+        "name": "Sugbo Trails",
+        "handle": "@sugbotrails",
+        "url": "https://www.instagram.com/sugbotrails/"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebu", "#osmenapeak", "#bisayatravel", "#southcebu"],
+      "metrics": {
+        "views": 229500,
+        "likes": 24100,
+        "comments": 680,
+        "shares": 5200,
+        "communityUpvotes": 119
+      },
+      "trendingScore": 91,
+      "isRising": false,
+      "durationSeconds": 58,
+      "discoverySignals": ["#cebu", "#bisayatravel", "Cebuano creator watchlist"],
+      "source": "curated_watchlist",
+      "submittedBy": "sugbo_explorer",
+      "publishedAt": "2026-11-26T16:00:00Z",
+      "addedAt": "2026-11-26T18:20:00Z"
+    },
+    {
+      "id": "fb-ceb-04",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/sikat-bai-demo-04",
+      "title": "Mama vs. Lazada Parcel Delivery: Bisaya Household Classic",
+      "creator": {
+        "name": "Dodong Comedy Hub",
+        "handle": "@dodongcomedy",
+        "url": "https://www.facebook.com/dodongcomedy"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "tags": ["#bisaya", "#bisayahumor", "#davao", "#familycomedy"],
+      "metrics": {
+        "views": 540200,
+        "likes": 47900,
+        "comments": 3180,
+        "shares": 19400,
+        "communityUpvotes": 112
+      },
+      "trendingScore": 89,
+      "isRising": true,
+      "durationSeconds": 42,
+      "discoverySignals": ["#bisayahumor", "#davao", "Community submission"],
+      "source": "community_submission",
+      "submittedBy": "davao_viewer",
+      "publishedAt": "2026-11-26T11:45:00Z",
+      "addedAt": "2026-11-26T14:00:00Z"
+    },
+    {
+      "id": "yt-ceb-05",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/shorts/sikat-bai-demo-05",
+      "title": "Basic Guitar Chords sa Classic Vispop Songs (Bisaya Jamming Session)",
+      "creator": {
+        "name": "Inday Acoustic PH",
+        "handle": "@indayacoustic",
+        "url": "https://www.youtube.com/@indayacoustic"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#vispop", "#bisaya", "#cebuano", "#music"],
+      "metrics": {
+        "views": 184300,
+        "likes": 19800,
+        "comments": 890,
+        "shares": 2150,
+        "communityUpvotes": 97
+      },
+      "trendingScore": 86,
+      "isRising": false,
+      "durationSeconds": 55,
+      "discoverySignals": ["#vispop", "#cebuano", "YouTube Shorts query"],
+      "source": "youtube_api",
+      "publishedAt": "2026-11-25T20:10:00Z",
+      "addedAt": "2026-11-26T00:00:00Z"
+    },
+    {
+      "id": "x-ceb-06",
+      "platform": "x",
+      "url": "https://x.com/cebudevnotes/status/1860000000000000006",
+      "title": "100% Free-Tier Hosting Tip para sa mga Studyante nga Web Builders sa Cebu",
+      "creator": {
+        "name": "Cebu Dev Notes",
+        "handle": "@cebudevnotes",
+        "url": "https://x.com/cebudevnotes"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebudev", "#bisaya", "#webdev", "#techph"],
+      "metrics": {
+        "views": 96400,
+        "likes": 7400,
+        "comments": 310,
+        "shares": 1920,
+        "communityUpvotes": 88
+      },
+      "trendingScore": 82,
+      "isRising": true,
+      "durationSeconds": 47,
+      "discoverySignals": ["#cebudev", "#bisaya", "Community submission"],
+      "source": "community_submission",
+      "submittedBy": "bisaya_coder",
+      "publishedAt": "2026-11-27T07:20:00Z",
+      "addedAt": "2026-11-27T08:15:00Z"
+    },
+    {
+      "id": "th-ceb-07",
+      "platform": "threads",
+      "url": "https://www.threads.net/@kaon_ta_bai/post/sikat-bai-demo-07",
+      "title": "Pungko-Pungko Sa Fuente: Unsay Una Nimo Kuhaon — Ginabot o Ngohiong?",
+      "creator": {
+        "name": "Kaon Ta Bai",
+        "handle": "@kaon_ta_bai",
+        "url": "https://www.threads.net/@kaon_ta_bai"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "tags": ["#kaontabai", "#pungkopungko", "#cebufood", "#bisaya"],
+      "metrics": {
+        "views": 74200,
+        "likes": 6120,
+        "comments": 945,
+        "shares": 830,
+        "communityUpvotes": 79
+      },
+      "trendingScore": 78,
+      "isRising": false,
+      "durationSeconds": 28,
+      "discoverySignals": ["#cebufood", "#bisaya", "Curated watchlist"],
+      "source": "curated_watchlist",
+      "submittedBy": "cebu_foodie",
+      "publishedAt": "2026-11-25T12:00:00Z",
+      "addedAt": "2026-11-25T15:30:00Z"
+    },
+    {
+      "id": "tt-ceb-08",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@sinulogbeat/video/7400000000000000008",
+      "title": "Sinulog Drumline Practice sa Barangay — Kusog Kaayo ang Vibe!",
+      "creator": {
+        "name": "Sinulog Beat",
+        "handle": "@sinulogbeat",
+        "url": "https://www.tiktok.com/@sinulogbeat"
+      },
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "tl"],
+      "tags": ["#sinulog", "#cebu", "#bisaya", "#festival"],
+      "metrics": {
+        "views": 318000,
+        "likes": 41500,
+        "comments": 1190,
+        "shares": 6740,
+        "communityUpvotes": 104
+      },
+      "trendingScore": 87,
+      "isRising": false,
+      "durationSeconds": 39,
+      "discoverySignals": ["#sinulog", "#cebu", "#bisaya"],
+      "source": "curated_watchlist",
+      "submittedBy": "pit_senyor",
+      "publishedAt": "2026-11-24T18:30:00Z",
+      "addedAt": "2026-11-25T02:00:00Z"
+    },
+    {
+      "id": "tt-tl-09",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@manilabites/video/7400000000000000009",
+      "title": "20-Peso Merienda Challenge sa Quiapo — Kaya Ba sa Budget?",
+      "creator": {
+        "name": "Manila Bites",
+        "handle": "@manilabites",
+        "url": "https://www.tiktok.com/@manilabites"
+      },
+      "primaryLanguage": "tl",
+      "languages": ["tl", "en"],
+      "tags": ["#tagalog", "#foodph", "#merienda", "#manila"],
+      "metrics": {
+        "views": 510000,
+        "likes": 53200,
+        "comments": 1640,
+        "shares": 8200,
+        "communityUpvotes": 92
+      },
+      "trendingScore": 90,
+      "isRising": true,
+      "durationSeconds": 45,
+      "discoverySignals": ["#tagalog", "#foodph"],
+      "source": "community_submission",
+      "submittedBy": "tagalog_trends",
+      "publishedAt": "2026-11-27T02:45:00Z",
+      "addedAt": "2026-11-27T06:30:00Z"
+    },
+    {
+      "id": "yt-tl-10",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/shorts/sikat-bai-demo-10",
+      "title": "Bakit Sobrang Init Kahit Ber Months Na? Quick Weather Explainer",
+      "creator": {
+        "name": "Agham Sa Kalye",
+        "handle": "@aghamsakalye",
+        "url": "https://www.youtube.com/@aghamsakalye"
+      },
+      "primaryLanguage": "tl",
+      "languages": ["tl"],
+      "tags": ["#tagalog", "#pinoyscience", "#weatherph"],
+      "metrics": {
+        "views": 265000,
+        "likes": 21400,
+        "comments": 760,
+        "shares": 3900,
+        "communityUpvotes": 81
+      },
+      "trendingScore": 84,
+      "isRising": false,
+      "durationSeconds": 59,
+      "discoverySignals": ["#tagalog", "YouTube Shorts query"],
+      "source": "youtube_api",
+      "publishedAt": "2026-11-25T09:00:00Z",
+      "addedAt": "2026-11-25T13:00:00Z"
+    },
+    {
+      "id": "fb-hil-11",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/sikat-bai-demo-11",
+      "title": "Namit Gid! La Paz Batchoy Recipe nga Pwede sa Balay",
+      "creator": {
+        "name": "Iloilo Kusina",
+        "handle": "@iloilokusina",
+        "url": "https://www.facebook.com/iloilokusina"
+      },
+      "primaryLanguage": "hil",
+      "languages": ["hil", "en"],
+      "tags": ["#hiligaynon", "#iloilo", "#batchoy", "#namitgid"],
+      "metrics": {
+        "views": 193000,
+        "likes": 18200,
+        "comments": 590,
+        "shares": 4450,
+        "communityUpvotes": 76
+      },
+      "trendingScore": 80,
+      "isRising": true,
+      "durationSeconds": 51,
+      "discoverySignals": ["#hiligaynon", "#namitgid"],
+      "source": "community_submission",
+      "submittedBy": "ilonggo_cook",
+      "publishedAt": "2026-11-26T14:20:00Z",
+      "addedAt": "2026-11-26T17:45:00Z"
+    },
+    {
+      "id": "x-en-12",
+      "platform": "x",
+      "url": "https://x.com/ph_creators_hub/status/1860000000000000012",
+      "title": "How Regional PH Creators Are Crossing 1M Views Without Paid Ads",
+      "creator": {
+        "name": "PH Creators Hub",
+        "handle": "@ph_creators_hub",
+        "url": "https://x.com/ph_creators_hub"
+      },
+      "primaryLanguage": "en",
+      "languages": ["en", "ceb"],
+      "tags": ["#creatorph", "#regional", "#shortform"],
+      "metrics": {
+        "views": 142000,
+        "likes": 9850,
+        "comments": 412,
+        "shares": 2840,
+        "communityUpvotes": 85
+      },
+      "trendingScore": 83,
+      "isRising": false,
+      "durationSeconds": 54,
+      "discoverySignals": ["#creatorph", "Cross-tagged en + ceb"],
+      "source": "curated_watchlist",
+      "submittedBy": "open_curator",
+      "publishedAt": "2026-11-26T08:00:00Z",
+      "addedAt": "2026-11-26T10:00:00Z"
+    }
+  ]
+}

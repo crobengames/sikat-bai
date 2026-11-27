@@ -1,0 +1,207 @@
+import { useMemo, useState } from 'react';
+import { AlertCircle, RefreshCw, Sparkles, X } from 'lucide-react';
+import { FilterBar } from './components/FilterBar';
+import { Header } from './components/Header';
+import { InfoModal, type InfoModalMode } from './components/InfoModal';
+import { VideoCard } from './components/VideoCard';
+import { VideoModal } from './components/VideoModal';
+import { useFeedData } from './hooks/useFeedData';
+import { useTheme } from './hooks/useTheme';
+import { useUpvotes } from './hooks/useUpvotes';
+import type { PlatformId, SortOption, VideoItem } from './types/video';
+import { filterAndSortVideos } from './utils/filterVideos';
+
+export function App() {
+  const { theme, toggleTheme } = useTheme();
+  const { upvotedIds, toggleUpvote, isUpvoted } = useUpvotes();
+  const {
+    videos,
+    languages,
+    updatedAt,
+    isSampleData,
+    isLoading,
+    error,
+    reload,
+  } = useFeedData();
+
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('ceb');
+  const [selectedPlatform, setSelectedPlatform] = useState<PlatformId | 'all'>('all');
+  const [sortBy, setSortBy] = useState<SortOption>('trending');
+  const [query, setQuery] = useState<string>('');
+  const [showSampleBanner, setShowSampleBanner] = useState<boolean>(true);
+  const [previewVideo, setPreviewVideo] = useState<VideoItem | null>(null);
+  const [infoModalMode, setInfoModalMode] = useState<InfoModalMode>(null);
+
+  const filteredVideos = useMemo(
+    () =>
+      filterAndSortVideos(videos, {
+        language: selectedLanguage,
+        platform: selectedPlatform,
+        query,
+        sort: sortBy,
+        upvotedIds,
+      }),
+    [videos, selectedLanguage, selectedPlatform, query, sortBy, upvotedIds],
+  );
+
+  const hasActiveFilters =
+    selectedLanguage !== 'ceb' ||
+    selectedPlatform !== 'all' ||
+    sortBy !== 'trending' ||
+    query.trim().length > 0;
+
+  const resetFilters = () => {
+    setSelectedLanguage('ceb');
+    setSelectedPlatform('all');
+    setSortBy('trending');
+    setQuery('');
+  };
+
+  return (
+    <div className="min-h-screen bg-light-canvas text-brand-charcoal transition-colors dark:bg-dark-canvas dark:text-[#f5f5f5]">
+      <Header
+        query={query}
+        onQueryChange={setQuery}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenAbout={() => setInfoModalMode('about')}
+        onOpenSubmit={() => setInfoModalMode('submit')}
+      />
+
+      <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
+        {isSampleData && showSampleBanner && (
+          <div className="flex items-start justify-between gap-3 rounded-2xl border border-brand-orange/30 bg-brand-orange/10 px-4 py-3 text-xs text-[#1f1f1f] dark:text-[#f5f5f5]">
+            <div className="flex items-start gap-2.5">
+              <Sparkles
+                className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange dark:text-brand-orange-tint"
+                aria-hidden="true"
+              />
+              <p className="leading-relaxed">
+                <strong>Phase 1 Demo Feed:</strong> You are viewing curated
+                sample data across all 6 platforms (defaulting to{' '}
+                <strong>Cebuano</strong>). Live YouTube Shorts syncing via
+                GitHub Actions arrives in Phase 2.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowSampleBanner(false)}
+              aria-label="Dismiss sample data notice"
+              className="rounded-lg p-1 text-[#666666] hover:bg-black/5 dark:text-[#b3b3b3] dark:hover:bg-white/10"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        <FilterBar
+          videos={videos}
+          languages={languages}
+          selectedLanguage={selectedLanguage}
+          onSelectLanguage={setSelectedLanguage}
+          selectedPlatform={selectedPlatform}
+          onSelectPlatform={setSelectedPlatform}
+          sortBy={sortBy}
+          onSelectSort={setSortBy}
+          filteredCount={filteredVideos.length}
+          hasActiveFilters={hasActiveFilters}
+          onResetFilters={resetFilters}
+        />
+
+        {isLoading && (
+          <div
+            aria-label="Loading videos"
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          >
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-[420px] animate-pulse rounded-2xl border border-light-border bg-light-card dark:border-brand-charcoal dark:bg-dark-card"
+              />
+            ))}
+          </div>
+        )}
+
+        {!isLoading && error && (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#ef4444]/40 bg-[#ef4444]/10 p-8 text-center">
+            <AlertCircle className="mb-2 h-8 w-8 text-[#ef4444]" aria-hidden="true" />
+            <p className="text-sm font-semibold">{error}</p>
+            <button
+              type="button"
+              onClick={() => void reload()}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-brand-orange px-4 py-2 text-xs font-semibold text-white hover:bg-brand-orange-hover"
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Retry</span>
+            </button>
+          </div>
+        )}
+
+        {!isLoading && !error && filteredVideos.length === 0 && (
+          <div className="rounded-2xl border border-light-border bg-light-card p-10 text-center dark:border-brand-charcoal dark:bg-dark-card">
+            <p className="text-base font-bold text-[#1f1f1f] dark:text-[#f5f5f5]">
+              No videos match your current filters
+            </p>
+            <p className="mt-1 text-xs text-[#666666] dark:text-[#b3b3b3]">
+              Try switching to All Platforms, clearing your search, or viewing All Languages.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-4 rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blue-hover"
+            >
+              Reset to Cebuano Default
+            </button>
+          </div>
+        )}
+
+        {!isLoading && !error && filteredVideos.length > 0 && (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredVideos.map((video, index) => (
+              <VideoCard
+                key={video.id}
+                video={video}
+                rank={index + 1}
+                isUpvoted={isUpvoted(video.id)}
+                onToggleUpvote={toggleUpvote}
+                onPreview={setPreviewVideo}
+              />
+            ))}
+          </div>
+        )}
+      </main>
+
+      <footer className="mt-10 border-t border-light-border py-6 text-center text-xs text-[#666666] dark:border-brand-charcoal dark:text-[#b3b3b3]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
+          <p>
+            <strong>sikat-bai</strong> • Open-source, 99.9% vibe-coded experiment (MIT License)
+          </p>
+          <div className="flex items-center gap-3">
+            {updatedAt && (
+              <span>
+                Snapshot: {new Date(updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </span>
+            )}
+            <div className="flex items-center gap-1.5" aria-label="Brand color palette">
+              <span className="h-3 w-3 rounded-full bg-brand-orange" title="#ff6600" />
+              <span className="h-3 w-3 rounded-full bg-brand-green" title="#00aa00" />
+              <span className="h-3 w-3 rounded-full bg-brand-blue" title="#3771c8" />
+              <span className="h-3 w-3 rounded-full bg-brand-charcoal" title="#434343" />
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <VideoModal
+        video={previewVideo}
+        isUpvoted={previewVideo ? isUpvoted(previewVideo.id) : false}
+        onToggleUpvote={toggleUpvote}
+        onClose={() => setPreviewVideo(null)}
+      />
+
+      <InfoModal mode={infoModalMode} onClose={() => setInfoModalMode(null)} />
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,26 @@
+[
+  {
+    "code": "ceb",
+    "label": "Cebuano",
+    "nativeLabel": "Sinugboanon / Bisaya",
+    "isDefault": true
+  },
+  {
+    "code": "tl",
+    "label": "Tagalog",
+    "nativeLabel": "Filipino / Tagalog",
+    "isDefault": false
+  },
+  {
+    "code": "hil",
+    "label": "Hiligaynon",
+    "nativeLabel": "Ilonggo",
+    "isDefault": false
+  },
+  {
+    "code": "en",
+    "label": "English",
+    "nativeLabel": "English",
+    "isDefault": false
+  }
+]

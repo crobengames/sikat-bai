@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-orange: #ff6600;
+  --color-brand-orange-hover: #e55c00;
+  --color-brand-orange-tint: #ff944d;
+  --color-brand-green: #00aa00;
+  --color-brand-green-hover: #009900;
+  --color-brand-green-tint: #4ade80;
+  --color-brand-blue: #3771c8;
+  --color-brand-blue-hover: #2f62b0;
+  --color-brand-blue-tint: #6ea3f0;
+  --color-brand-charcoal: #434343;
+  --color-dark-canvas: #121212;
+  --color-dark-card: #1c1c1c;
+  --color-dark-elevated: #262626;
+  --color-light-canvas: #f7f7f5;
+  --color-light-card: #ffffff;
+  --color-light-border: #e5e5e5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #ff6600;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3771c8;
+    outline-offset: 2px;
+  }
+}

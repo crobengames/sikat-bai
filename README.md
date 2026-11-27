@@ -9,7 +9,24 @@ An open-source web application that tracks trending short-form videos across **T
 
 ## Project Status
 
-**Phase 0 — Initial Repository Foundation** (documentation, agent rules, project context, prompt log, `.gitignore`, and license; no application source code yet).
+**Phase 1 — Interactive Frontend MVP (Sample Data)**
+
+- Interactive dark-first media hub with light-mode toggle (`#ff6600ff`, `#00aa00ff`, `#3771c8ff`, `#434343ff`)
+- Cebuano (`ceb`) default language filter + multi-language & 6-platform filters, search, sorting, local upvotes, and graceful fallback previews
+- Next up (**Phase 2**): Automated YouTube Shorts fetcher via GitHub Actions + live hosting
+
+---
+
+## Running Locally
+
+1. Open a terminal in the project folder (`d:\Projects\Antigravity Web App\sikat-bai`).
+2. Install packages:
+   - **Windows (PowerShell):** `npm.cmd install`
+   - **macOS / Linux:** `npm install`
+3. Start the local dev server:
+   - **Windows (PowerShell):** `npm.cmd run dev`
+   - **macOS / Linux:** `npm run dev`
+4. Open the `http://localhost:...` link printed in the terminal.
 
 ---
 

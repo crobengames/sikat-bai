@@ -56,3 +56,32 @@ Follow-up clarification:
 
 ### Suggested Commit Message
 `chore: initial repository foundation, context, and agent rules`
+
+---
+
+## Entry #002 — Phase 1 Interactive Frontend MVP (2026-11-27)
+
+### Triggering Prompt(s)
+> added the initial commit let's proceed to the next step
+
+### Summary of Changes
+- Scaffolded the **Vite + React + TypeScript + Tailwind CSS v4** frontend in `sikat-bai`.
+- Configured the dark-first media-hub theme with a persistent light-mode toggle and mapped all brand & complementary color tokens (`#ff6600`, `#00aa00`, `#3771c8`, `#434343`) in `src/index.css`.
+- Added Phase 1 static JSON sample data (`public/data/languages.json`, `public/data/videos.json`) covering Cebuano (`ceb`, default), Tagalog (`tl`), Hiligaynon (`hil`), and English (`en`) across all 6 platforms (`youtube_shorts`, `tiktok`, `instagram_reels`, `facebook_reels`, `x`, `threads`).
+- Implemented `Header`, `FilterBar`, `VideoCard` (with graceful fallback posters), `VideoModal` (supporting iframe embeds and fallback details + outbound links), `InfoModal`, and local upvote persistence.
+- Added unit and component integration tests with Vitest + React Testing Library (`src/utils/filterVideos.test.ts`, `src/App.test.tsx`).
+- Updated `README.md` with Phase 1 status and plain-English local setup instructions.
+
+### Files Affected
+- `package.json`, `package-lock.json`
+- `index.html`, `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `eslint.config.js`
+- `public/data/languages.json`, `public/data/videos.json`
+- `src/index.css`, `src/main.tsx`, `src/vite-env.d.ts`, `src/App.tsx`
+- `src/types/video.ts`, `src/constants/platforms.ts`, `src/utils/format.ts`, `src/utils/filterVideos.ts`
+- `src/hooks/useTheme.ts`, `src/hooks/useUpvotes.ts`, `src/hooks/useFeedData.ts`
+- `src/components/PlatformIcon.tsx`, `src/components/Header.tsx`, `src/components/FilterBar.tsx`, `src/components/VideoCard.tsx`, `src/components/VideoModal.tsx`, `src/components/InfoModal.tsx`
+- `src/test/setup.ts`, `src/utils/filterVideos.test.ts`, `src/App.test.tsx`
+- `README.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`feat: scaffold Phase 1 Vite + React + Tailwind Cebuano-first UI`
