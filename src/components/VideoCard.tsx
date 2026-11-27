@@ -39,7 +39,7 @@ export function VideoCard({
   const duration = formatDuration(video.durationSeconds);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-light-border bg-light-card transition duration-200 hover:-translate-y-0.5 hover:border-brand-orange/60 hover:shadow-lg dark:border-brand-charcoal dark:bg-dark-card dark:hover:bg-dark-elevated">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-light-border bg-light-card transition duration-200 hover:-translate-y-0.5 hover:border-brand-blue/60 hover:shadow-lg dark:border-brand-charcoal dark:bg-dark-card dark:hover:bg-dark-elevated">
       {/* Vertical 4:5 Poster or Thumbnail */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-dark-canvas">
         {showThumbnail ? (
@@ -71,7 +71,7 @@ export function VideoCard({
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm ${
               rank <= 3
-                ? 'bg-brand-orange text-white'
+                ? 'bg-brand-blue text-white'
                 : 'bg-black/70 text-white backdrop-blur-sm'
             }`}
           >
@@ -108,7 +108,7 @@ export function VideoCard({
           aria-label={`Preview ${video.title}`}
           className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition group-hover:bg-black/35 group-hover:opacity-100 focus-visible:bg-black/45 focus-visible:opacity-100"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-4 py-2 text-xs font-bold text-white shadow-md">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-blue px-4 py-2 text-xs font-bold text-white shadow-md">
             <Play className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Preview</span>
           </span>
@@ -121,7 +121,7 @@ export function VideoCard({
           <button
             type="button"
             onClick={() => onPreview(video)}
-            className="line-clamp-2 text-left text-sm leading-snug font-bold text-[#1f1f1f] transition hover:text-brand-orange dark:text-[#f5f5f5] dark:hover:text-brand-orange-tint"
+            className="line-clamp-2 text-left text-sm leading-snug font-bold text-[#1f1f1f] transition hover:text-brand-blue dark:text-[#f5f5f5] dark:hover:text-brand-blue-tint"
           >
             {video.title}
           </button>
@@ -145,7 +145,7 @@ export function VideoCard({
                   key={langCode}
                   className={`rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase ${
                     isPrimary
-                      ? 'bg-brand-blue/15 text-brand-blue dark:bg-brand-blue/25 dark:text-brand-blue-tint'
+                      ? 'bg-brand-orange/15 text-brand-orange dark:bg-brand-orange/25 dark:text-brand-orange-tint'
                       : 'bg-black/5 text-[#666666] dark:bg-white/10 dark:text-[#b3b3b3]'
                   }`}
                 >
@@ -198,7 +198,7 @@ export function VideoCard({
             <button
               type="button"
               onClick={() => onPreview(video)}
-              className="flex-1 rounded-xl border border-light-border bg-light-canvas px-3 py-1.5 text-xs font-semibold text-brand-charcoal transition hover:border-brand-blue hover:text-brand-blue dark:border-brand-charcoal dark:bg-dark-canvas dark:text-[#f5f5f5] dark:hover:border-brand-blue-tint dark:hover:text-brand-blue-tint"
+              className="flex-1 rounded-xl border border-light-border bg-light-canvas px-3 py-1.5 text-xs font-semibold text-brand-charcoal transition hover:border-brand-orange hover:text-brand-orange dark:border-brand-charcoal dark:bg-dark-canvas dark:text-[#f5f5f5] dark:hover:border-brand-orange-tint dark:hover:text-brand-orange-tint"
             >
               Preview
             </button>
@@ -206,7 +206,7 @@ export function VideoCard({
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-brand-orange px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-orange-hover"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-brand-blue px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-blue-hover"
             >
               <span>Watch</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

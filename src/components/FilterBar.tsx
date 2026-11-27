@@ -50,7 +50,7 @@ export function FilterBar({
       {/* Language Filter Row */}
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-semibold tracking-wide text-[#666666] uppercase dark:text-[#b3b3b3]">
-          <Globe className="h-3.5 w-3.5 text-brand-blue dark:text-brand-blue-tint" aria-hidden="true" />
+          <Globe className="h-3.5 w-3.5 text-brand-orange dark:text-brand-orange-tint" aria-hidden="true" />
           Language:
         </span>
 
@@ -65,8 +65,8 @@ export function FilterBar({
               onClick={() => onSelectLanguage(lang.code)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                 isActive
-                  ? 'bg-brand-blue text-white shadow-sm'
-                  : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-blue hover:text-brand-blue dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-blue-tint dark:hover:text-brand-blue-tint'
+                  ? 'bg-brand-orange text-white shadow-sm'
+                  : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-orange hover:text-brand-orange dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-orange-tint dark:hover:text-brand-orange-tint'
               }`}
             >
               <span>{lang.label}</span>
@@ -89,8 +89,8 @@ export function FilterBar({
           onClick={() => onSelectLanguage('all')}
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
             selectedLanguage === 'all'
-              ? 'bg-brand-blue text-white shadow-sm'
-              : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-blue hover:text-brand-blue dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-blue-tint dark:hover:text-brand-blue-tint'
+              ? 'bg-brand-orange text-white shadow-sm'
+              : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-orange hover:text-brand-orange dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-orange-tint dark:hover:text-brand-orange-tint'
           }`}
         >
           <span>All Languages</span>
@@ -115,8 +115,8 @@ export function FilterBar({
             onClick={() => onSelectPlatform('all')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
               selectedPlatform === 'all'
-                ? 'bg-brand-orange text-white shadow-sm'
-                : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-orange hover:text-brand-orange dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-orange-tint dark:hover:text-brand-orange-tint'
+                ? 'bg-brand-blue text-white shadow-sm'
+                : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-blue hover:text-brand-blue dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-blue-tint dark:hover:text-brand-blue-tint'
             }`}
           >
             <span>All Platforms</span>
@@ -136,8 +136,8 @@ export function FilterBar({
                 onClick={() => onSelectPlatform(platform.id)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition ${
                   isActive
-                    ? 'bg-brand-orange text-white shadow-sm'
-                    : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-orange hover:text-brand-orange dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-orange-tint dark:hover:text-brand-orange-tint'
+                    ? 'bg-brand-blue text-white shadow-sm'
+                    : 'border border-light-border bg-light-canvas text-brand-charcoal hover:border-brand-blue hover:text-brand-blue dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5] dark:hover:border-brand-blue-tint dark:hover:text-brand-blue-tint'
                 }`}
               >
                 <PlatformIcon platform={platform.id} className="h-3.5 w-3.5" />
@@ -161,7 +161,7 @@ export function FilterBar({
               id="sort-select"
               value={sortBy}
               onChange={(event) => onSelectSort(event.target.value as SortOption)}
-              className="rounded-xl border border-light-border bg-light-canvas px-3 py-1.5 text-xs font-semibold text-brand-charcoal focus:border-brand-blue focus:outline-none dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5]"
+              className="rounded-xl border border-light-border bg-light-canvas px-3 py-1.5 text-xs font-semibold text-brand-charcoal focus:border-brand-orange focus:outline-none dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5]"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -180,7 +180,7 @@ export function FilterBar({
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold text-brand-blue hover:bg-brand-blue/10 dark:text-brand-blue-tint"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold text-brand-orange hover:bg-brand-orange/10 dark:text-brand-orange-tint"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 <span>Reset filters</span>

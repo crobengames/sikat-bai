@@ -15,7 +15,7 @@ export const PLATFORMS: PlatformMeta[] = [
     name: 'YouTube Shorts',
     shortName: 'YT Shorts',
     posterGradient: 'from-[#3a120a] via-[#1c1c1c] to-[#121212]',
-    badgeColor: '#ff6600',
+    badgeColor: '#3771c8',
     embedNote: 'Supports official iframe embeds when a live YouTube video ID is connected.',
   },
   {
@@ -23,7 +23,7 @@ export const PLATFORMS: PlatformMeta[] = [
     name: 'TikTok',
     shortName: 'TikTok',
     posterGradient: 'from-[#0d2b2b] via-[#1c1c1c] to-[#121212]',
-    badgeColor: '#3771c8',
+    badgeColor: '#ff6600',
     embedNote: 'TikTok embeds may be rate-limited or blocked by browser privacy shields.',
   },
   {
@@ -31,7 +31,7 @@ export const PLATFORMS: PlatformMeta[] = [
     name: 'Instagram Reels',
     shortName: 'IG Reels',
     posterGradient: 'from-[#34162b] via-[#1c1c1c] to-[#121212]',
-    badgeColor: '#ff6600',
+    badgeColor: '#3771c8',
     embedNote: 'Instagram often blocks third-party embeds or prompts for login.',
   },
   {
@@ -39,7 +39,7 @@ export const PLATFORMS: PlatformMeta[] = [
     name: 'Facebook Reels',
     shortName: 'FB Reels',
     posterGradient: 'from-[#102442] via-[#1c1c1c] to-[#121212]',
-    badgeColor: '#3771c8',
+    badgeColor: '#ff6600',
     embedNote: 'Facebook Reels frequently block embedded playback in browsers.',
   },
   {

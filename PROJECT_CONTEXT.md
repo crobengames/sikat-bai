@@ -110,9 +110,9 @@ The UI is a **dark-first media hub** (with a light-mode toggle) designed so vert
 
 | Role | Hex | RGBA Hex | Usage |
 | :--- | :--- | :--- | :--- |
-| **Brand Orange (User)** | `#ff6600` | `#ff6600ff` | Primary brand accent, "Sikat" / hot trending indicators, primary CTAs |
+| **Brand Blue (User)** | `#3771c8` | `#3771c8ff` | Primary brand accent, "Sikat" / top rank badges, active platform filters, primary CTAs |
 | **Brand Green (User)** | `#00aa00` | `#00aa00ff` | Rising / fresh / verified badges, positive momentum indicators |
-| **Brand Blue (User)** | `#3771c8` | `#3771c8ff` | Active language & platform filters, interactive links, info badges |
+| **Brand Orange (User)** | `#ff6600` | `#ff6600ff` | Active language filters, primary language chips, focus rings, secondary accents |
 | **Brand Charcoal (User)** | `#434343` | `#434343ff` | Dark-mode borders/dividers & subtle controls; light-mode primary text |
 | **Dark Canvas** | `#121212` | `#121212ff` | App background in dark mode |
 | **Dark Card Surface** | `#1c1c1c` | `#1c1c1cff` | Video cards, filter bars, and panels in dark mode |

@@ -121,3 +121,25 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `feat: add Phase 2 live YouTube Shorts sync pipeline and GitHub Pages deploy`
+
+---
+
+## Entry #004 — Swap `#ff6600` and `#3771c8` Theme Roles (2026-11-27)
+
+### Triggering Prompt(s)
+> this is nice. I can see it working now. However I want to change the colors in the site. Let's swap the ff6600ff and 3771c8ff. I wanna see if it's even better.
+
+### Summary of Changes
+- Swapped the visual roles of **Brand Orange (`#ff6600`)** and **Brand Blue (`#3771c8`)** across the entire UI while keeping CSS token names accurate (`--color-brand-orange: #ff6600`, `--color-brand-blue: #3771c8`).
+- **Brand Blue (`#3771c8`)** now leads the header logo badge, BETA pill, favicon, top `#1–#3` rank badges, active platform filters, card hover highlights, and primary CTAs (`Submit Video`, `Watch`, `Open on [Platform]`, `Retry`).
+- **Brand Orange (`#ff6600`)** now highlights active language filters (`Cebuano`, etc.), primary language chips (`ceb`), keyboard focus outlines, and secondary/accent actions (`Preview`, `About`, `Reset filters`, `View All Platforms`, `Got it`).
+- Updated color role descriptions in `PROJECT_CONTEXT.md` and `README.md`.
+
+### Files Affected
+- `index.html`, `src/index.css`
+- `src/components/Header.tsx`, `src/components/FilterBar.tsx`, `src/components/VideoCard.tsx`, `src/components/VideoModal.tsx`, `src/components/InfoModal.tsx`
+- `src/App.tsx`, `src/constants/platforms.ts`
+- `PROJECT_CONTEXT.md`, `README.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`style: swap #ff6600 and #3771c8 theme roles`

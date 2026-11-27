@@ -50,9 +50,9 @@ An open-source web application that tracks trending short-form videos across **T
 
 | Role | Hex (RGBA) | Hex | Usage |
 | :--- | :--- | :--- | :--- |
-| **Brand Orange** | `#ff6600ff` | `#ff6600` | Primary brand accent, trending highlights, primary CTAs |
+| **Brand Blue** | `#3771c8ff` | `#3771c8` | Primary brand accent, top rank badges, platform filters, primary CTAs |
 | **Brand Green** | `#00aa00ff` | `#00aa00` | Rising/fresh/verified badges, positive momentum |
-| **Brand Blue** | `#3771c8ff` | `#3771c8` | Active language/platform filters, interactive links |
+| **Brand Orange** | `#ff6600ff` | `#ff6600` | Active language filters, focus rings, secondary accents |
 | **Brand Charcoal** | `#434343ff` | `#434343` | Dark-mode borders & subtle controls; light-mode primary text |
 
 See [`PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md) for the complete dark-first and light-toggle complementary token set.

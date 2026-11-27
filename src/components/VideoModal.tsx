@@ -62,12 +62,12 @@ export function VideoModal({
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-blue/15 px-2.5 py-1 text-xs font-semibold text-brand-blue dark:bg-brand-blue/25 dark:text-brand-blue-tint">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-orange/15 px-2.5 py-1 text-xs font-semibold text-brand-orange dark:bg-brand-orange/25 dark:text-brand-orange-tint">
               <PlatformIcon platform={video.platform} className="h-3.5 w-3.5" />
               <span>{platform.name}</span>
             </span>
             <span className="text-xs text-[#666666] dark:text-[#b3b3b3]">
-              Trending Score: <strong className="text-brand-orange dark:text-brand-orange-tint">{video.trendingScore}</strong>
+              Trending Score: <strong className="text-brand-blue dark:text-brand-blue-tint">{video.trendingScore}</strong>
             </span>
           </div>
 
@@ -169,7 +169,7 @@ export function VideoModal({
         {/* Metrics Grid */}
         <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-light-border bg-light-canvas p-3 text-xs sm:grid-cols-4 dark:border-brand-charcoal dark:bg-dark-canvas">
           <div className="flex items-center gap-1.5 text-[#666666] dark:text-[#b3b3b3]">
-            <Eye className="h-4 w-4 text-brand-blue dark:text-brand-blue-tint" aria-hidden="true" />
+            <Eye className="h-4 w-4 text-brand-orange dark:text-brand-orange-tint" aria-hidden="true" />
             <span>
               <strong className="text-[#1f1f1f] dark:text-[#f5f5f5]">
                 {formatCompactNumber(video.metrics.views)}
@@ -178,7 +178,7 @@ export function VideoModal({
             </span>
           </div>
           <div className="flex items-center gap-1.5 text-[#666666] dark:text-[#b3b3b3]">
-            <Heart className="h-4 w-4 text-brand-orange dark:text-brand-orange-tint" aria-hidden="true" />
+            <Heart className="h-4 w-4 text-brand-blue dark:text-brand-blue-tint" aria-hidden="true" />
             <span>
               <strong className="text-[#1f1f1f] dark:text-[#f5f5f5]">
                 {formatCompactNumber(video.metrics.likes)}
@@ -226,7 +226,7 @@ export function VideoModal({
             href={video.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-orange px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-orange-hover"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-blue px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-blue-hover"
           >
             <span>Open on {platform.name}</span>
             <ExternalLink className="h-4 w-4" aria-hidden="true" />

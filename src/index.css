@@ -27,12 +27,12 @@
   }
 
   ::selection {
-    background-color: #ff6600;
+    background-color: #3771c8;
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid #3771c8;
+    outline: 2px solid #ff6600;
     outline-offset: 2px;
   }
 }

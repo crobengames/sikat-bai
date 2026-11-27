@@ -80,10 +80,10 @@ export function App() {
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
         {isSampleData && showSampleBanner && (
-          <div className="flex items-start justify-between gap-3 rounded-2xl border border-brand-orange/30 bg-brand-orange/10 px-4 py-3 text-xs text-[#1f1f1f] dark:text-[#f5f5f5]">
+          <div className="flex items-start justify-between gap-3 rounded-2xl border border-brand-blue/30 bg-brand-blue/10 px-4 py-3 text-xs text-[#1f1f1f] dark:text-[#f5f5f5]">
             <div className="flex items-start gap-2.5">
               <Sparkles
-                className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange dark:text-brand-orange-tint"
+                className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue dark:text-brand-blue-tint"
                 aria-hidden="true"
               />
               <p className="leading-relaxed">
@@ -165,7 +165,7 @@ export function App() {
             <button
               type="button"
               onClick={() => void reload()}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-brand-orange px-4 py-2 text-xs font-semibold text-white hover:bg-brand-orange-hover"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white hover:bg-brand-blue-hover"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Retry</span>
@@ -192,14 +192,14 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setSelectedPlatform('all')}
-                    className="rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blue-hover"
+                    className="rounded-xl bg-brand-orange px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-orange-hover"
                   >
                     View All Platforms
                   </button>
                   <button
                     type="button"
                     onClick={() => setInfoModalMode('submit')}
-                    className="rounded-xl border border-light-border bg-light-canvas px-4 py-2 text-xs font-semibold text-brand-charcoal transition hover:border-brand-orange hover:text-brand-orange dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5]"
+                    className="rounded-xl border border-light-border bg-light-canvas px-4 py-2 text-xs font-semibold text-brand-charcoal transition hover:border-brand-blue hover:text-brand-blue dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5]"
                   >
                     How to Submit
                   </button>
@@ -216,7 +216,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-4 rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blue-hover"
+                  className="mt-4 rounded-xl bg-brand-orange px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-orange-hover"
                 >
                   Reset to Cebuano Default
                 </button>
@@ -253,9 +253,9 @@ export function App() {
               </span>
             )}
             <div className="flex items-center gap-1.5" aria-label="Brand color palette">
-              <span className="h-3 w-3 rounded-full bg-brand-orange" title="#ff6600" />
-              <span className="h-3 w-3 rounded-full bg-brand-green" title="#00aa00" />
               <span className="h-3 w-3 rounded-full bg-brand-blue" title="#3771c8" />
+              <span className="h-3 w-3 rounded-full bg-brand-green" title="#00aa00" />
+              <span className="h-3 w-3 rounded-full bg-brand-orange" title="#ff6600" />
               <span className="h-3 w-3 rounded-full bg-brand-charcoal" title="#434343" />
             </div>
           </div>

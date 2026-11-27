@@ -9,9 +9,9 @@ interface InfoModalProps {
 }
 
 const BRAND_SWATCHES = [
-  { hex: '#ff6600', label: 'Brand Orange — Trending & CTAs' },
+  { hex: '#3771c8', label: 'Brand Blue — Primary Brand, Trending & CTAs' },
   { hex: '#00aa00', label: 'Brand Green — Rising & Upvotes' },
-  { hex: '#3771c8', label: 'Brand Blue — Language Filters & Links' },
+  { hex: '#ff6600', label: 'Brand Orange — Language Filters & Accents' },
   { hex: '#434343', label: 'Brand Charcoal — Borders & Surfaces' },
 ];
 
@@ -48,7 +48,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-2">
             {mode === 'about' ? (
-              <Code2 className="h-5 w-5 text-brand-orange" aria-hidden="true" />
+              <Code2 className="h-5 w-5 text-brand-blue" aria-hidden="true" />
             ) : (
               <GitPullRequest className="h-5 w-5 text-brand-green" aria-hidden="true" />
             )}
@@ -137,7 +137,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
                 .
               </li>
             </ol>
-            <p className="rounded-xl border border-brand-blue/30 bg-brand-blue/10 p-3 text-xs text-brand-blue dark:text-brand-blue-tint">
+            <p className="rounded-xl border border-brand-orange/30 bg-brand-orange/10 p-3 text-xs text-brand-orange dark:text-brand-orange-tint">
               Currently in <strong>Phase 1</strong>: you are browsing sample
               demo data while the UI and filters are tested.
             </p>
@@ -148,7 +148,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-blue-hover"
+            className="rounded-xl bg-brand-orange px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-orange-hover"
           >
             Got it
           </button>
