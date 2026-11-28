@@ -190,6 +190,12 @@
       }
     ]
   },
+  "archiveRules": {
+    "enabled": true,
+    "retentionDays": 14,
+    "maxPerPlatform": 60,
+    "maxTotalVideos": 180
+  },
   "qualityRules": {
     "minSearchViews": 1000,
     "minWatchlistViews": 0,

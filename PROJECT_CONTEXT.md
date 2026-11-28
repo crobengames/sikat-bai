@@ -44,7 +44,7 @@ flowchart TD
 
 - **Frontend:** `Vite` + `React` + `TypeScript` + `Tailwind CSS`.
 - **Static Data Store:** JSON files committed or deployed under `public/data/` (e.g., `videos.json`, `creators.json`, `languages.json`). No backend database is required.
-- **Scheduled Sync:** GitHub Actions run periodically (using secrets stored strictly in GitHub Actions Secrets, never in frontend code) to fetch new videos from free APIs like YouTube Data API v3, normalize records, compute trending scores, and update `public/data/`.
+- **Scheduled Sync:** GitHub Actions run periodically (using secrets stored strictly in GitHub Actions Secrets, never in frontend code) to fetch new videos from free APIs like YouTube Data API v3 and optional Apify connectors, merge them with a **14-day rolling archive** (`archiveRules`: capped at 60/platform and 180 total with automatic score decay), normalize records, and update `public/data/`.
 - **Community Curation:** Users submit trending links and language tags via GitHub Issue templates or Pull Requests.
 - **Pluggable Adapters:** Ingestion scripts should use a clean provider interface so additional platform connectors can be added later without rewriting the UI.
 

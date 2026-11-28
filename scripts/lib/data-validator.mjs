@@ -232,6 +232,34 @@ export function validateSourcesData(sources, validLanguageCodes = ['ceb', 'tl', 
     }
   }
 
+  if (sources.archiveRules !== undefined) {
+    const ar = sources.archiveRules;
+    if (!ar || typeof ar !== 'object' || Array.isArray(ar)) {
+      errors.push('sources.archiveRules must be an object.');
+    } else {
+      if (typeof ar.enabled !== 'boolean') {
+        errors.push('archiveRules.enabled must be a boolean.');
+      }
+      if (typeof ar.retentionDays !== 'number' || ar.retentionDays < 1 || ar.retentionDays > 90) {
+        errors.push('archiveRules.retentionDays must be between 1 and 90.');
+      }
+      if (
+        typeof ar.maxPerPlatform !== 'number' ||
+        ar.maxPerPlatform < 1 ||
+        ar.maxPerPlatform > 500
+      ) {
+        errors.push('archiveRules.maxPerPlatform must be between 1 and 500.');
+      }
+      if (
+        typeof ar.maxTotalVideos !== 'number' ||
+        ar.maxTotalVideos < 1 ||
+        ar.maxTotalVideos > 1000
+      ) {
+        errors.push('archiveRules.maxTotalVideos must be between 1 and 1000.');
+      }
+    }
+  }
+
   if (sources.qualityRules !== undefined) {
     const qr = sources.qualityRules;
     if (!qr || typeof qr !== 'object' || Array.isArray(qr)) {

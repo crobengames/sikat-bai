@@ -353,3 +353,32 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `chore: rebalance daily Apify caps to 20 Facebook Reels and 12 TikTok items`
+
+
+---
+
+## Entry #013 — Unified 14-Day Rolling Feed Archive Across All Platforms (2026-11-28)
+
+### Triggering Prompt(s)
+> "Let's do your suggestion for tiktok/facebook but for all platforms"
+
+### Summary of Changes
+- Added a unified **14-day rolling feed archive** across all platforms (`youtube_shorts`, `tiktok`, `facebook_reels`, and any future connectors) at \$0 extra API/Apify cost:
+  - Added `archiveRules` (`enabled: true`, `retentionDays: 14`, `maxPerPlatform: 60`, `maxTotalVideos: 180`) in `data/sources.json` and schema validation in `scripts/lib/data-validator.mjs` / `scripts/validate-data.mjs`.
+  - Created `scripts/lib/rolling-archive.mjs` with `mergeWithRollingArchive`, `rescoreArchivedVideo` (recalculates time-decay `trendingScore`, `viewsPerHour`, and `isRising` across platforms), and `hydrateAndPruneLocalThumbnails` (preserves thumbnails referenced by surviving archived videos and removes unreferenced stale files).
+  - Removed eager pre-deletion of local thumbnails in `scripts/connectors/tiktok-connector.mjs` and `scripts/connectors/facebook-connector.mjs` so multi-day archived cards retain their cached cover images until pruned post-merge.
+  - Updated `scripts/sync-youtube.mjs` to persist `.cache/feed-archive.json` (seeding from existing `public/data/videos.json` on first run), apply rolling archive merging + thumbnail pruning, and derive `activeConnectors` / `syncMode` from both fresh and surviving rolling items.
+  - Updated `.github/workflows/deploy.yml` cache key to `feed-cache-...` (with `tiktok-cache-` fallback restore-key for seamless transition).
+  - Updated `docs/SETUP_GUIDE.md`, `PROJECT_CONTEXT.md`, `scripts/lib/data-validator.test.mjs`, `scripts/connectors/tiktok-connector.test.mjs`, `scripts/connectors/facebook-connector.test.mjs`, and created `scripts/lib/rolling-archive.test.mjs`.
+
+### Files Affected
+- `data/sources.json`, `.github/workflows/deploy.yml`
+- `scripts/lib/rolling-archive.mjs`, `scripts/lib/rolling-archive.test.mjs`
+- `scripts/connectors/tiktok-connector.mjs`, `scripts/connectors/tiktok-connector.test.mjs`
+- `scripts/connectors/facebook-connector.mjs`, `scripts/connectors/facebook-connector.test.mjs`
+- `scripts/sync-youtube.mjs`, `scripts/validate-data.mjs`
+- `scripts/lib/data-validator.mjs`, `scripts/lib/data-validator.test.mjs`
+- `docs/SETUP_GUIDE.md`, `PROJECT_CONTEXT.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`feat: add 14-day rolling feed archive with score decay and caps across all platforms`

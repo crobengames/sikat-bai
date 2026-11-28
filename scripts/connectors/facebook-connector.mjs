@@ -1,9 +1,7 @@
 import {
   existsSync,
   mkdirSync,
-  readdirSync,
   readFileSync,
-  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -64,19 +62,6 @@ function hydrateCachedVideos(cachedVideos, thumbnailsDir, qualityRules, now) {
   return filterQualityVideos(hydrated, qualityRules, now);
 }
 
-function cleanOldThumbnails(thumbnailsDir) {
-  if (!existsSync(thumbnailsDir)) {
-    return;
-  }
-  for (const entry of readdirSync(thumbnailsDir)) {
-    try {
-      unlinkSync(join(thumbnailsDir, entry));
-    } catch {
-      // Ignore transient unlink issues
-    }
-  }
-}
-
 function resolveImageExtension(contentType) {
   const lower = String(contentType ?? '').toLowerCase();
   if (lower.includes('image/webp')) {
@@ -94,7 +79,6 @@ async function cacheThumbnailsLocally(videos, thumbnailsDir, fetchImpl) {
   }
 
   mkdirSync(thumbnailsDir, { recursive: true });
-  cleanOldThumbnails(thumbnailsDir);
 
   const updatedVideos = [];
   for (const video of videos) {

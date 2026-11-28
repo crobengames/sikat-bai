@@ -140,7 +140,8 @@ describe('facebook-connector', () => {
     expect(first.stats.rejectedCount).toBe(1);
     expect(first.videos[0].thumbnailUrl).toBe('./data/thumbnails/facebook/fb-1690132629510778.jpg');
     expect(existsSync(join(thumbnailsDir, 'fb-1690132629510778.jpg'))).toBe(true);
-    expect(existsSync(join(thumbnailsDir, 'stale-old.jpg'))).toBe(false);
+    // Connectors keep existing thumbnails intact so rolling-archive handles pruning after merge
+    expect(existsSync(join(thumbnailsDir, 'stale-old.jpg'))).toBe(true);
     expect(existsSync(cacheFilePath)).toBe(true);
     expect(fetchMock).toHaveBeenCalledTimes(2);
 

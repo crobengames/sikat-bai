@@ -64,6 +64,12 @@ describe('data-validator', () => {
             },
           ],
         },
+        archiveRules: {
+          enabled: true,
+          retentionDays: 14,
+          maxPerPlatform: 60,
+          maxTotalVideos: 180,
+        },
         qualityRules: {
           minSearchViews: 1000,
           minWatchlistViews: 0,
@@ -98,6 +104,18 @@ describe('data-validator', () => {
           maxItemsPerRun: 500,
           resultsLimit: 50,
           pages: [{ url: 'http://facebook.com/sugboph', name: '', primaryLanguage: 'xx', languages: ['xx'] }],
+        },
+        archiveRules: {
+          enabled: 'yes',
+          retentionDays: 0,
+          maxPerPlatform: 999,
+          maxTotalVideos: 0,
+        },
+        archiveRules: {
+          enabled: true,
+          retentionDays: 14,
+          maxPerPlatform: 60,
+          maxTotalVideos: 180,
         },
         qualityRules: {
           minSearchViews: -5,

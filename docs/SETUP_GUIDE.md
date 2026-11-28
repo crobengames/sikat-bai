@@ -65,6 +65,7 @@ You can customize how `sikat-bai` discovers and filters YouTube Shorts in `data/
 - **`youtubeQueries`**: Trending search keywords and hashtags (e.g., `#bisaya #shorts`).
 - **`youtubeRssChannels`**: Your trusted Cebuano creator watchlist. When `YOUTUBE_API_KEY` is configured, their latest uploads automatically get real view/like stats enriched too.
 - **`qualityRules`**: Automatic anti-spam guardrails (`minSearchViews`, `maxAgeDays`, `maxDurationSeconds`, and `blockedKeywords` / `blockedChannelIds` / `blockedChannelHandles`).
+- **`archiveRules`**: Rolling multi-day archive across all platforms (`retentionDays: 14`, `maxPerPlatform: 60`, `maxTotalVideos: 180`) so yesterday's discoveries stay browsable at \$0 extra API cost while naturally decaying in rank and expiring after 14 days.
 
 Run `npm.cmd run validate:data` after editing `data/sources.json` to make sure everything is valid before pushing.
 

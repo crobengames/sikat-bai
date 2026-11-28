@@ -97,9 +97,11 @@ function main() {
   const tiktokHashtagCount = sourcesFile.json?.tiktokSources?.hashtags?.length ?? 0;
   const tiktokProfileCount = sourcesFile.json?.tiktokSources?.profiles?.length ?? 0;
   const facebookPageCount = sourcesFile.json?.facebookSources?.pages?.length ?? 0;
+  const archiveDays = sourcesFile.json?.archiveRules?.retentionDays;
+  const archiveText = archiveDays ? `, ${archiveDays}d rolling archive` : '';
   const curatedCount = curatedFile.json?.videos?.length ?? 0;
   console.log(
-    `Data validation passed (${validLangCodes.length} languages, ${queryCount} YT queries, ${channelCount} YT watchlist channels, ${tiktokHashtagCount} TikTok hashtags, ${tiktokProfileCount} TikTok profiles, ${facebookPageCount} FB pages, ${curatedCount} curated videos, ${feedCount} feed videos, 0 leaked secrets).`,
+    `Data validation passed (${validLangCodes.length} languages, ${queryCount} YT queries, ${channelCount} YT watchlist channels, ${tiktokHashtagCount} TikTok hashtags, ${tiktokProfileCount} TikTok profiles, ${facebookPageCount} FB pages${archiveText}, ${curatedCount} curated videos, ${feedCount} feed videos, 0 leaked secrets).`,
   );
 }
 

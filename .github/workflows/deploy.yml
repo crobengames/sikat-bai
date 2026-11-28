@@ -44,14 +44,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Restore TikTok daily cache
+      - name: Restore rolling feed & thumbnail cache
         uses: actions/cache@v4
         with:
           path: |
             .cache
             public/data/thumbnails
-          key: tiktok-cache-${{ github.run_id }}
+          key: feed-cache-${{ github.run_id }}
           restore-keys: |
+            feed-cache-
             tiktok-cache-
 
       - name: Sync trending videos (YouTube Shorts, TikTok & FB Reels)

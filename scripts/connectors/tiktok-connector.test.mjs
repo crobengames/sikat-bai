@@ -142,7 +142,8 @@ describe('tiktok-connector', () => {
     expect(first.stats.rejectedCount).toBe(1);
     expect(first.videos[0].thumbnailUrl).toBe('./data/thumbnails/tiktok/tt-7441111111111111111.webp');
     expect(existsSync(join(thumbnailsDir, 'tt-7441111111111111111.webp'))).toBe(true);
-    expect(existsSync(join(thumbnailsDir, 'stale-old.jpg'))).toBe(false);
+    // Connectors keep existing thumbnails intact so rolling-archive handles pruning after merge
+    expect(existsSync(join(thumbnailsDir, 'stale-old.jpg'))).toBe(true);
     expect(existsSync(cacheFilePath)).toBe(true);
     expect(fetchMock).toHaveBeenCalledTimes(2);
 
