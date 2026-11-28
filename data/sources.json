@@ -91,8 +91,8 @@
     "enabled": true,
     "actorId": "clockworks/tiktok-scraper",
     "cacheTtlHours": 20,
-    "maxItemsPerRun": 36,
-    "resultsPerPage": 4,
+    "maxItemsPerRun": 22,
+    "resultsPerPage": 3,
     "hashtags": [
       {
         "tag": "bisayangdako",
@@ -146,6 +146,63 @@
         "primaryLanguage": "ceb",
         "languages": ["ceb", "en"],
         "tags": ["#bisayaconyo", "#bisaya", "#cebu"]
+      }
+    ]
+  },
+  "facebookSources": {
+    "enabled": true,
+    "actorId": "apify/facebook-reels-scraper",
+    "cacheTtlHours": 20,
+    "maxItemsPerRun": 18,
+    "resultsLimit": 3,
+    "pages": [
+      {
+        "url": "https://www.facebook.com/sugboph",
+        "name": "Sugbo.ph",
+        "handle": "@sugboph",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#cebu", "#sugbo", "#bisaya"]
+      },
+      {
+        "url": "https://www.facebook.com/kalamicebu",
+        "name": "Kalami Cebu",
+        "handle": "@kalamicebu",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#cebufood", "#bisaya", "#cebu"]
+      },
+      {
+        "url": "https://www.facebook.com/TheChuiShow",
+        "name": "The Chui Show",
+        "handle": "@TheChuiShow",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#cebufood", "#bisaya", "#cebu"]
+      },
+      {
+        "url": "https://www.facebook.com/vicdesucatan",
+        "name": "Vic Desucatan",
+        "handle": "@vicdesucatan",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "tags": ["#bisaya", "#cebuano", "#comedy"]
+      },
+      {
+        "url": "https://www.facebook.com/cdndigital",
+        "name": "CDN Digital",
+        "handle": "@cdndigital",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#cebu", "#sugbo", "#newsph"]
+      },
+      {
+        "url": "https://www.facebook.com/sunstarcebu",
+        "name": "SunStar Cebu",
+        "handle": "@sunstarcebu",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#cebu", "#bisaya", "#newsph"]
       }
     ]
   },

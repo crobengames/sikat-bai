@@ -20,7 +20,7 @@ This document is the living blueprint for **`sikat-bai`**. Read it before design
 | `youtube_shorts` | YouTube Shorts | Yes (YouTube Data API v3, quota-limited) | Reliable iframe embed (`youtube.com/embed/...`) | Scheduled GitHub Action + curated queries/watchlists |
 | `tiktok` | TikTok | Restricted for open discovery (optional Apify free tier) | Official `player/v1` iframe + graceful fallback card; build-time thumbnail caching | Optional daily Apify connector (`APIFY_API_TOKEN`) for Cebuano hashtags/creators + curated links |
 | `instagram_reels` | Instagram Reels | Restricted (requires business/app review) | Embeds frequently blocked or login-gated in browsers | Community submissions & curated links; always provide fallback card |
-| `facebook_reels` | Facebook Reels | Restricted (requires app review) | Embeds often blocked by tracking protection or login walls | Community submissions & curated links; always provide fallback card |
+| `facebook_reels` | Facebook Reels | Restricted (optional Apify free tier) | Meta video plugin iframe + graceful fallback card; build-time thumbnail caching | Optional daily Apify connector (`APIFY_API_TOKEN`) for public Cebuano Pages + curated links |
 | `x` | Twitter / X | Free tier is severely read-restricted | Tweet/video embed widget works inconsistently with privacy blockers | Community submissions & curated links; always provide fallback card |
 | `threads` | Threads | Limited API access for third-party search | Limited embed support across browsers | Community submissions & curated links; always provide fallback card |
 
@@ -134,4 +134,4 @@ The UI is a **dark-first media hub** (with a light-mode toggle) designed so vert
 - **Phase 1:** Scaffold Vite + React + TypeScript + Tailwind CSS app with dark/light theme toggle, brand palette, mock Cebuano feed, and platform + language filters.
 - **Phase 2:** Build GitHub Actions data pipeline for YouTube Shorts (using GitHub Actions Secrets) writing normalized static JSON, plus free hosting setup (GitHub Pages / Cloudflare Pages).
 - **Phase 3:** Upgrade to a **hybrid automated discovery engine** (YouTube Search + curated Cebuano creator watchlist with API stats enrichment), trending velocity & anti-spam quality filters, pluggable connector registry, automated data validation (`npm run validate:data`), and a clean UI hiding empty `(0)` platform tabs in favor of a transparent Feed Status modal.
-- **Phase 4:** Expand pluggable connectors starting with the optional free-tier Apify **TikTok Cebuano trend connector** (daily cache + breakout play-to-follower scoring + build-time thumbnail caching), plus other open-API platforms if available.
+- **Phase 4:** Expand pluggable connectors with optional free-tier Apify **TikTok** and **Facebook Reels** Cebuano connectors sharing one `APIFY_API_TOKEN` (rebalanced daily caches + breakout scoring + build-time thumbnail caching), plus other open-API platforms if available.

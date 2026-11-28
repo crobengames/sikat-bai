@@ -56,6 +56,7 @@ export type SyncMode =
   | 'youtube_api'
   | 'rss_fallback'
   | 'tiktok_apify'
+  | 'facebook_apify'
   | 'curated_only'
   | 'sample';
 

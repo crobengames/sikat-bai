@@ -52,8 +52,9 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#102442] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#ff6600',
     embedNote: 'Facebook Reels frequently block embedded playback in browsers.',
-    autoSyncStatus: 'api_restricted',
-    syncNote: 'Paused — Facebook Reels discovery APIs are restricted to approved business apps.',
+    autoSyncStatus: 'optional',
+    syncNote:
+      'Daily Cebuano public Page Reels sync via Apify free tier (add APIFY_API_TOKEN to activate).',
   },
   {
     id: 'x',

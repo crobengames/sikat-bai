@@ -13,6 +13,11 @@ on:
         required: false
         default: false
         type: boolean
+      force_facebook_sync:
+        description: 'Bypass 20h Facebook Reels cache and fetch fresh Reels from Apify'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -49,11 +54,12 @@ jobs:
           restore-keys: |
             tiktok-cache-
 
-      - name: Sync trending videos (YouTube Shorts & TikTok)
+      - name: Sync trending videos (YouTube Shorts, TikTok & FB Reels)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
           FORCE_TIKTOK_SYNC: ${{ inputs.force_tiktok_sync && '1' || '' }}
+          FORCE_FACEBOOK_SYNC: ${{ inputs.force_facebook_sync && '1' || '' }}
         run: npm run sync:videos
 
       - name: Validate data files

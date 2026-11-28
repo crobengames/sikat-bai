@@ -60,7 +60,9 @@ export function VideoModal({
   const resolvedEmbedUrl = resolveEmbedUrl(video.embedUrl);
   const upvoteTotal = video.metrics.communityUpvotes + (isUpvoted ? 1 : 0);
   const isVerticalEmbed =
-    video.platform === 'youtube_shorts' || video.platform === 'tiktok';
+    video.platform === 'youtube_shorts' ||
+    video.platform === 'tiktok' ||
+    video.platform === 'facebook_reels';
 
   return (
     <div

@@ -232,19 +232,19 @@ describe('App', () => {
       screen.getByText(/Feed Status & Platform Coverage/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Live Auto-Sync/i)).toBeInTheDocument();
-    expect(screen.getByText(/Optional Setup/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(4);
+    expect(screen.getAllByText(/Optional Setup/i)).toHaveLength(2);
+    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(3);
     expect(screen.getByText(/3 low-quality or blocked items/i)).toBeInTheDocument();
   });
 
-  it('renders multi-platform YouTube Shorts + TikTok feed, embed preview, and status modal', async () => {
+  it('renders multi-platform YouTube Shorts + TikTok + Facebook Reels feed, embed previews, and status modal', async () => {
     const multiPlatformFeed: VideosFeedResponse = {
       updatedAt: '2026-11-28T11:00:00Z',
       isSampleData: false,
       syncMode: 'multi_platform',
       stats: {
         filteredOutCount: 1,
-        activeConnectors: ['youtube_shorts', 'tiktok'],
+        activeConnectors: ['youtube_shorts', 'tiktok', 'facebook_reels'],
       },
       videos: [
         {
@@ -275,6 +275,31 @@ describe('App', () => {
           publishedAt: '2026-11-28T06:00:00Z',
           addedAt: '2026-11-28T11:00:00Z',
         },
+        {
+          id: 'fb-1690132629510778',
+          platform: 'facebook_reels',
+          url: 'https://www.facebook.com/reel/1690132629510778',
+          embedUrl:
+            'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1690132629510778&show_text=false&width=360',
+          title: 'Carbon Market Midnight Food Trip',
+          creator: { name: 'Sugbo.ph', handle: '@sugboph' },
+          primaryLanguage: 'ceb',
+          languages: ['ceb', 'en'],
+          tags: ['#cebu', '#sugbo'],
+          metrics: {
+            views: 38000,
+            likes: 2400,
+            shares: 420,
+            viewsPerHour: 1100,
+            communityUpvotes: 9,
+          },
+          trendingScore: 91,
+          isRising: true,
+          discoverySignals: ['Curated Page: Sugbo.ph'],
+          source: 'curated_watchlist',
+          publishedAt: '2026-11-28T05:00:00Z',
+          addedAt: '2026-11-28T11:00:00Z',
+        },
       ],
     };
 
@@ -291,9 +316,12 @@ describe('App', () => {
 
     render(<App />);
 
-    expect(await screen.findByText(/Source: YouTube Shorts \+ TikTok/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Source: YouTube Shorts \+ TikTok \+ Facebook Reels/i),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /YT Shorts/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /TikTok/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /FB Reels/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /TikTok/i }));
     expect(screen.getByRole('button', { name: 'Bisaya Conyo Weekend Skit' })).toBeInTheDocument();
@@ -304,17 +332,30 @@ describe('App', () => {
     fireEvent.click(
       screen.getByRole('button', { name: 'Preview Bisaya Conyo Weekend Skit' }),
     );
-    const iframe = screen.getByTitle('Bisaya Conyo Weekend Skit');
-    expect(iframe).toHaveAttribute(
+    const tiktokIframe = screen.getByTitle('Bisaya Conyo Weekend Skit');
+    expect(tiktokIframe).toHaveAttribute(
       'src',
       'https://www.tiktok.com/player/v1/7441111111111111111?controls=1&description=1&music_info=1',
     );
-    expect(iframe).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    expect(tiktokIframe).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     expect(screen.getByText(/Breakout: 5\.2x followers/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Close preview modal/i }));
 
-    fireEvent.click(screen.getByRole('button', { name: /4 API-restricted/i }));
-    expect(screen.getAllByText(/Live Auto-Sync/i)).toHaveLength(2);
-    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: /FB Reels/i }));
+    expect(screen.getByRole('button', { name: 'Carbon Market Midnight Food Trip' })).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Preview Carbon Market Midnight Food Trip' }),
+    );
+    const fbIframe = screen.getByTitle('Carbon Market Midnight Food Trip');
+    expect(fbIframe).toHaveAttribute(
+      'src',
+      'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1690132629510778&show_text=false&width=360',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Close preview modal/i }));
+
+    fireEvent.click(screen.getByRole('button', { name: /3 API-restricted/i }));
+    expect(screen.getAllByText(/Live Auto-Sync/i)).toHaveLength(3);
+    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(3);
   });
 });

@@ -49,6 +49,21 @@ describe('data-validator', () => {
             { handle: '@almoralde', name: 'Al Moralde', primaryLanguage: 'ceb', languages: ['ceb'] },
           ],
         },
+        facebookSources: {
+          enabled: true,
+          actorId: 'apify/facebook-reels-scraper',
+          cacheTtlHours: 20,
+          maxItemsPerRun: 18,
+          resultsLimit: 3,
+          pages: [
+            {
+              url: 'https://www.facebook.com/sugboph',
+              name: 'Sugbo.ph',
+              primaryLanguage: 'ceb',
+              languages: ['ceb', 'en'],
+            },
+          ],
+        },
         qualityRules: {
           minSearchViews: 1000,
           minWatchlistViews: 0,
@@ -75,6 +90,14 @@ describe('data-validator', () => {
           resultsPerPage: 50,
           hashtags: [{ tag: '', primaryLanguage: 'xx', languages: ['xx'] }],
           profiles: [{ handle: '', name: '', primaryLanguage: 'xx', languages: ['xx'] }],
+        },
+        facebookSources: {
+          enabled: 'yes',
+          actorId: '',
+          cacheTtlHours: 0,
+          maxItemsPerRun: 500,
+          resultsLimit: 50,
+          pages: [{ url: 'http://facebook.com/sugboph', name: '', primaryLanguage: 'xx', languages: ['xx'] }],
         },
         qualityRules: {
           minSearchViews: -5,

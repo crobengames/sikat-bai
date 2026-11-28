@@ -14,14 +14,24 @@ import { filterAndSortVideos } from './utils/filterVideos';
 import { formatRelativeDate } from './utils/format';
 
 const SYNC_MODE_LABELS: Record<SyncMode, string> = {
-  multi_platform: 'YouTube Shorts + TikTok',
+  multi_platform: 'Multi-Platform Sync',
   youtube_hybrid: 'YouTube Search + Watchlist',
   youtube_api: 'YouTube Data API',
   rss_fallback: 'YouTube RSS Fallback',
   tiktok_apify: 'TikTok Cebuano Sync',
+  facebook_apify: 'Facebook Reels Sync',
   curated_only: 'Curated Links',
   sample: 'Sample Demo',
 };
+
+function formatSyncModeLabel(syncMode: SyncMode, activeConnectors?: PlatformId[]): string {
+  if (syncMode === 'multi_platform' && activeConnectors && activeConnectors.length >= 2) {
+    return activeConnectors
+      .map((id) => PLATFORM_MAP[id]?.name ?? id)
+      .join(' + ');
+  }
+  return SYNC_MODE_LABELS[syncMode];
+}
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -128,7 +138,7 @@ export function App() {
             </div>
             {syncMode && (
               <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-[11px] font-medium text-[#666666] dark:bg-white/10 dark:text-[#b3b3b3]">
-                Source: {SYNC_MODE_LABELS[syncMode]}
+                Source: {formatSyncModeLabel(syncMode, stats?.activeConnectors)}
               </span>
             )}
           </div>

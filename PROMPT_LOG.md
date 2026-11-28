@@ -255,3 +255,32 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `fix: use TikTok player/v1 embed endpoint and referrer policy for modal playback`
+
+
+---
+
+## Entry #009 — Phase 4: Daily Facebook Reels Connector & Shared Apify Free-Tier Budget (2026-11-28)
+
+### Triggering Prompt(s)
+> "I stash it now let's plan out facebook"
+> "Let's do daily for both"
+
+### Summary of Changes
+- Added a daily **Facebook Reels connector** powered by Apify (`apify/facebook-reels-scraper`) sharing the existing `APIFY_API_TOKEN` secret.
+- Rebalanced `data/sources.json` daily caps so both platforms fit inside Apify's \$5/month free credit (~22 TikTok items/day + ~18 Facebook Reels/day across 6 public Cebuano Facebook Pages: Sugbo.ph, Kalami Cebu, The Chui Show, Vic Desucatan, CDN Digital, SunStar Cebu; both using `cacheTtlHours: 20`).
+- Created `scripts/lib/facebook-parser.mjs` (`parseMetricCount`, `extractFacebookReelId`, `buildFacebookEmbedUrl`, `calculateFacebookTrendingScore`, `normalizeFacebookReelsItems`) and `scripts/connectors/facebook-connector.mjs` with Bearer authentication, `.cache/facebook-feed.json`, build-time thumbnail caching into `public/data/thumbnails/facebook/`, and graceful fallback on missing tokens or `HTTP 402`.
+- Updated `scripts/connectors/registry.mjs`, `scripts/sync-youtube.mjs`, `scripts/lib/data-validator.mjs`, `scripts/validate-data.mjs`, and `.github/workflows/deploy.yml` (added `force_facebook_sync` manual input).
+- Updated `src/types/video.ts`, `src/constants/platforms.ts`, `src/components/VideoModal.tsx` (vertical 9:16 framing for Facebook Reels), `src/components/InfoModal.tsx`, and `src/App.tsx` (dynamic multi-platform sync labels and **Optional Setup** status badge).
+- Updated `docs/SETUP_GUIDE.md`, `PROJECT_CONTEXT.md`, and added tests in `scripts/lib/facebook-parser.test.mjs`, `scripts/connectors/facebook-connector.test.mjs`, `scripts/lib/data-validator.test.mjs`, and `src/App.test.tsx`.
+
+### Files Affected
+- `data/sources.json`, `.env.example`, `.github/workflows/deploy.yml`
+- `scripts/lib/facebook-parser.mjs`, `scripts/lib/facebook-parser.test.mjs`
+- `scripts/connectors/facebook-connector.mjs`, `scripts/connectors/facebook-connector.test.mjs`, `scripts/connectors/registry.mjs`
+- `scripts/sync-youtube.mjs`, `scripts/validate-data.mjs`
+- `scripts/lib/data-validator.mjs`, `scripts/lib/data-validator.test.mjs`
+- `src/types/video.ts`, `src/constants/platforms.ts`, `src/components/VideoModal.tsx`, `src/components/InfoModal.tsx`, `src/App.tsx`, `src/App.test.tsx`
+- `docs/SETUP_GUIDE.md`, `PROJECT_CONTEXT.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`feat: add daily Apify Facebook Reels Cebuano connector and rebalance free-tier caps`

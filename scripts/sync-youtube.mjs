@@ -56,8 +56,10 @@ async function main() {
 
   const apiKey = process.env.YOUTUBE_API_KEY?.trim();
   const apifyToken = process.env.APIFY_API_TOKEN?.trim();
-  const forceRefresh =
+  const forceTikTokSync =
     process.env.FORCE_TIKTOK_SYNC === '1' || process.env.FORCE_TIKTOK_SYNC === 'true';
+  const forceFacebookSync =
+    process.env.FORCE_FACEBOOK_SYNC === '1' || process.env.FORCE_FACEBOOK_SYNC === 'true';
 
   const fetchedVideos = [];
   const activeConnectors = [];
@@ -65,6 +67,12 @@ async function main() {
   let filteredOutCount = blockedCuratedCount;
 
   for (const connector of ACTIVE_CONNECTORS) {
+    const forceRefresh =
+      connector.id === 'tiktok'
+        ? forceTikTokSync
+        : connector.id === 'facebook_reels'
+          ? forceFacebookSync
+          : false;
     const result = await connector.fetchVideos({
       sources,
       apiKey,
@@ -95,6 +103,8 @@ async function main() {
     const onlyId = activeConnectors[0];
     if (onlyId === 'tiktok') {
       syncMode = 'tiktok_apify';
+    } else if (onlyId === 'facebook_reels') {
+      syncMode = 'facebook_apify';
     } else {
       syncMode = connectorModes[onlyId] ?? 'curated_only';
     }

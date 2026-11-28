@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { CheckCircle2, Code2, Lock, Radio, ShieldCheck, Sparkles, X } from 'lucide-react';
-import { PLATFORMS } from '../constants/platforms';
+import { PLATFORMS, PLATFORM_MAP } from '../constants/platforms';
 import type { PlatformId, SyncMode } from '../types/video';
 import { formatRelativeDate } from '../utils/format';
 import { PlatformIcon } from './PlatformIcon';
@@ -17,14 +17,22 @@ interface InfoModalProps {
 }
 
 const SYNC_MODE_DESCRIPTIONS: Record<SyncMode, string> = {
-  multi_platform: 'YouTube Shorts + TikTok Cebuano Sync',
+  multi_platform: 'Multi-Platform Cebuano Sync',
   youtube_hybrid: 'YouTube Search + Cebuano Watchlist',
   youtube_api: 'YouTube Data API v3',
   rss_fallback: 'Keyless YouTube RSS Fallback',
   tiktok_apify: 'TikTok Cebuano Sync (Apify)',
+  facebook_apify: 'Facebook Reels Cebuano Sync (Apify)',
   curated_only: 'Curated Links Only',
   sample: 'Sample Demo Data',
 };
+
+function formatSyncDescription(syncMode: SyncMode, activeConnectors?: PlatformId[]): string {
+  if (syncMode === 'multi_platform' && activeConnectors && activeConnectors.length >= 2) {
+    return `${activeConnectors.map((id) => PLATFORM_MAP[id]?.name ?? id).join(' + ')} Sync`;
+  }
+  return SYNC_MODE_DESCRIPTIONS[syncMode];
+}
 
 const BRAND_SWATCHES = [
   { hex: '#3771c8', label: 'Brand Blue — Primary Brand, Trending & CTAs' },
@@ -151,7 +159,7 @@ export function InfoModal({
                 />
                 <div className="space-y-0.5">
                   <p className="font-semibold text-[#1f1f1f] dark:text-[#f5f5f5]">
-                    {syncMode ? SYNC_MODE_DESCRIPTIONS[syncMode] : 'Automated Sync'}
+                    {syncMode ? formatSyncDescription(syncMode, activeConnectors) : 'Automated Sync'}
                     {updatedAt ? ` • Updated ${formatRelativeDate(updatedAt)}` : ''}
                   </p>
                   <p className="text-[#666666] dark:text-[#b3b3b3]">

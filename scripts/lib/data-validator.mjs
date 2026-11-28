@@ -181,6 +181,57 @@ export function validateSourcesData(sources, validLanguageCodes = ['ceb', 'tl', 
     }
   }
 
+  if (sources.facebookSources !== undefined) {
+    const fb = sources.facebookSources;
+    if (!fb || typeof fb !== 'object' || Array.isArray(fb)) {
+      errors.push('sources.facebookSources must be an object.');
+    } else {
+      if (typeof fb.enabled !== 'boolean') {
+        errors.push('facebookSources.enabled must be a boolean.');
+      }
+      if (!fb.actorId || typeof fb.actorId !== 'string') {
+        errors.push('facebookSources.actorId must be a non-empty string.');
+      }
+      if (typeof fb.cacheTtlHours !== 'number' || fb.cacheTtlHours <= 0) {
+        errors.push('facebookSources.cacheTtlHours must be a number > 0.');
+      }
+      if (
+        typeof fb.maxItemsPerRun !== 'number' ||
+        fb.maxItemsPerRun < 1 ||
+        fb.maxItemsPerRun > 100
+      ) {
+        errors.push('facebookSources.maxItemsPerRun must be between 1 and 100.');
+      }
+      if (
+        typeof fb.resultsLimit !== 'number' ||
+        fb.resultsLimit < 1 ||
+        fb.resultsLimit > 20
+      ) {
+        errors.push('facebookSources.resultsLimit must be between 1 and 20.');
+      }
+      if (!Array.isArray(fb.pages)) {
+        errors.push('facebookSources.pages must be an array.');
+      } else {
+        for (const [index, page] of fb.pages.entries()) {
+          if (!isValidHttpsUrl(page?.url)) {
+            errors.push(`facebookSources.pages[${index}] has invalid or non-HTTPS url "${page?.url}".`);
+          }
+          if (!page?.name || typeof page.name !== 'string') {
+            errors.push(`facebookSources.pages[${index}] is missing a non-empty "name".`);
+          }
+          if (!allowedLangs.has(page?.primaryLanguage)) {
+            errors.push(
+              `facebookSources.pages[${index}] has unknown primaryLanguage "${page?.primaryLanguage}".`,
+            );
+          }
+          if (!Array.isArray(page?.languages) || page.languages.some((c) => !allowedLangs.has(c))) {
+            errors.push(`facebookSources.pages[${index}] has invalid "languages" entries.`);
+          }
+        }
+      }
+    }
+  }
+
   if (sources.qualityRules !== undefined) {
     const qr = sources.qualityRules;
     if (!qr || typeof qr !== 'object' || Array.isArray(qr)) {
