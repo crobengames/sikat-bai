@@ -18,6 +18,7 @@ const SECRET_PATTERNS = [
   { label: 'Google API key (AIza...)', regex: /AIza[0-9A-Za-z_-]{35}/ },
   { label: 'GitHub classic token (ghp_...)', regex: /ghp_[A-Za-z0-9]{30,}/ },
   { label: 'GitHub fine-grained token (github_pat_...)', regex: /github_pat_[A-Za-z0-9_]{20,}/ },
+  { label: 'Apify API token (apify_api_...)', regex: /apify_api_[A-Za-z0-9]{20,}/ },
   { label: 'Secret API key (sk-...)', regex: /\bsk-[A-Za-z0-9_-]{20,}\b/ },
 ];
 
@@ -108,6 +109,74 @@ export function validateSourcesData(sources, validLanguageCodes = ['ceb', 'tl', 
       }
       if (!Array.isArray(ch?.languages) || ch.languages.some((c) => !allowedLangs.has(c))) {
         errors.push(`youtubeRssChannels[${index}] has invalid "languages" entries.`);
+      }
+    }
+  }
+
+  if (sources.tiktokSources !== undefined) {
+    const tt = sources.tiktokSources;
+    if (!tt || typeof tt !== 'object' || Array.isArray(tt)) {
+      errors.push('sources.tiktokSources must be an object.');
+    } else {
+      if (typeof tt.enabled !== 'boolean') {
+        errors.push('tiktokSources.enabled must be a boolean.');
+      }
+      if (!tt.actorId || typeof tt.actorId !== 'string') {
+        errors.push('tiktokSources.actorId must be a non-empty string.');
+      }
+      if (typeof tt.cacheTtlHours !== 'number' || tt.cacheTtlHours <= 0) {
+        errors.push('tiktokSources.cacheTtlHours must be a number > 0.');
+      }
+      if (
+        typeof tt.maxItemsPerRun !== 'number' ||
+        tt.maxItemsPerRun < 1 ||
+        tt.maxItemsPerRun > 100
+      ) {
+        errors.push('tiktokSources.maxItemsPerRun must be between 1 and 100.');
+      }
+      if (
+        typeof tt.resultsPerPage !== 'number' ||
+        tt.resultsPerPage < 1 ||
+        tt.resultsPerPage > 20
+      ) {
+        errors.push('tiktokSources.resultsPerPage must be between 1 and 20.');
+      }
+      if (!Array.isArray(tt.hashtags)) {
+        errors.push('tiktokSources.hashtags must be an array.');
+      } else {
+        for (const [index, h] of tt.hashtags.entries()) {
+          if (!h?.tag || typeof h.tag !== 'string') {
+            errors.push(`tiktokSources.hashtags[${index}] is missing a non-empty "tag".`);
+          }
+          if (!allowedLangs.has(h?.primaryLanguage)) {
+            errors.push(
+              `tiktokSources.hashtags[${index}] has unknown primaryLanguage "${h?.primaryLanguage}".`,
+            );
+          }
+          if (!Array.isArray(h?.languages) || h.languages.some((c) => !allowedLangs.has(c))) {
+            errors.push(`tiktokSources.hashtags[${index}] has invalid "languages" entries.`);
+          }
+        }
+      }
+      if (!Array.isArray(tt.profiles)) {
+        errors.push('tiktokSources.profiles must be an array.');
+      } else {
+        for (const [index, p] of tt.profiles.entries()) {
+          if (!p?.handle || typeof p.handle !== 'string') {
+            errors.push(`tiktokSources.profiles[${index}] is missing a non-empty "handle".`);
+          }
+          if (!p?.name || typeof p.name !== 'string') {
+            errors.push(`tiktokSources.profiles[${index}] is missing a non-empty "name".`);
+          }
+          if (!allowedLangs.has(p?.primaryLanguage)) {
+            errors.push(
+              `tiktokSources.profiles[${index}] has unknown primaryLanguage "${p?.primaryLanguage}".`,
+            );
+          }
+          if (!Array.isArray(p?.languages) || p.languages.some((c) => !allowedLangs.has(c))) {
+            errors.push(`tiktokSources.profiles[${index}] has invalid "languages" entries.`);
+          }
+        }
       }
     }
   }

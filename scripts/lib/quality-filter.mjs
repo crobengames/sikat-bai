@@ -91,7 +91,7 @@ export function evaluateVideoQuality(video, rules = DEFAULT_QUALITY_RULES, now =
   const merged = mergeRules(rules);
   const views = video?.metrics?.views ?? 0;
 
-  if (video?.source === 'youtube_api') {
+  if (video?.source === 'youtube_api' || video?.source === 'connector') {
     if (video.publishedAt) {
       const publishedMs = new Date(video.publishedAt).getTime();
       if (!Number.isNaN(publishedMs)) {

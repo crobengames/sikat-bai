@@ -113,6 +113,19 @@ describe('quality-filter', () => {
       publishedAt: '2026-11-28T11:30:00Z',
     };
     expect(evaluateVideoQuality(freshWatchlist, RULES, NOW)).toEqual({ ok: true });
+
+    const lowViewConnector = {
+      id: 'tt-low',
+      source: 'connector',
+      title: 'Low-view TikTok hashtag clip',
+      creator: { name: 'Random TikToker' },
+      metrics: { views: 250, communityUpvotes: 0 },
+      publishedAt: '2026-11-28T06:00:00Z',
+    };
+    expect(evaluateVideoQuality(lowViewConnector, RULES, NOW)).toEqual({
+      ok: false,
+      reason: 'below_min_search_views',
+    });
   });
 
   it('summarizes accepted and rejected reason counts in filterQualityVideos', () => {

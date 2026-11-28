@@ -36,6 +36,19 @@ describe('data-validator', () => {
             languages: ['ceb'],
           },
         ],
+        tiktokSources: {
+          enabled: true,
+          actorId: 'clockworks/tiktok-scraper',
+          cacheTtlHours: 20,
+          maxItemsPerRun: 36,
+          resultsPerPage: 4,
+          hashtags: [
+            { tag: 'bisayangdako', primaryLanguage: 'ceb', languages: ['ceb'] },
+          ],
+          profiles: [
+            { handle: '@almoralde', name: 'Al Moralde', primaryLanguage: 'ceb', languages: ['ceb'] },
+          ],
+        },
         qualityRules: {
           minSearchViews: 1000,
           minWatchlistViews: 0,
@@ -54,6 +67,15 @@ describe('data-validator', () => {
       {
         youtubeQueries: [{ query: '', primaryLanguage: 'xx', languages: ['xx'] }],
         youtubeRssChannels: [{ name: 'No Handle', primaryLanguage: 'ceb', languages: ['ceb'] }],
+        tiktokSources: {
+          enabled: 'yes',
+          actorId: '',
+          cacheTtlHours: 0,
+          maxItemsPerRun: 500,
+          resultsPerPage: 50,
+          hashtags: [{ tag: '', primaryLanguage: 'xx', languages: ['xx'] }],
+          profiles: [{ handle: '', name: '', primaryLanguage: 'xx', languages: ['xx'] }],
+        },
         qualityRules: {
           minSearchViews: -5,
           minWatchlistViews: 0,
@@ -67,7 +89,8 @@ describe('data-validator', () => {
       ['ceb', 'en'],
     );
     expect(invalid.valid).toBe(false);
-    expect(invalid.errors.length).toBeGreaterThanOrEqual(5);
+    expect(invalid.errors.some((e) => e.includes('maxItemsPerRun'))).toBe(true);
+    expect(invalid.errors.length).toBeGreaterThanOrEqual(10);
   });
 
   it('validates video collections and catches invalid URLs, platforms, and duplicates', () => {
@@ -118,5 +141,10 @@ describe('data-validator', () => {
     const leaked = detectLeakedSecrets(`{"key": "${fakeGoogleKey}"}`);
     expect(leaked.length).toBe(1);
     expect(leaked[0]).toContain('Google API key');
+
+    const fakeApifyToken = `apify_api_${'A1b2C3d4E5f6G7h8I9j0K1l2M3n4'}`;
+    const leakedApify = detectLeakedSecrets(`{"token": "${fakeApifyToken}"}`);
+    expect(leakedApify.length).toBe(1);
+    expect(leakedApify[0]).toContain('Apify API token');
   });
 });

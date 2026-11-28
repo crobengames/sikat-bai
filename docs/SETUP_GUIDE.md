@@ -70,6 +70,24 @@ Run `npm.cmd run validate:data` after editing `data/sources.json` to make sure e
 
 ---
 
-## Part 7: Optional Curated Links for TikTok, Reels, X & Threads
+## Part 7: Optional Curated Links for Reels, X & Threads
 
-Because TikTok, Instagram Reels, Facebook Reels, X, and Threads do not offer free open discovery APIs, their filter buttons stay neatly tucked under **API-restricted** in the UI unless you personally add verified links into `data/curated-videos.json`. Every sync preserves `data/curated-videos.json` and runs safety checks automatically.
+Because Instagram Reels, Facebook Reels, X, and Threads do not offer free open discovery APIs, their filter buttons stay neatly tucked under **API-restricted** in the UI unless you personally add verified links into `data/curated-videos.json`. Every sync preserves `data/curated-videos.json` and runs safety checks automatically.
+
+---
+
+## Part 8: Optional — Enable Daily TikTok Cebuano Sync via Apify (\$0 Free Tier)
+
+`sikat-bai` includes an optional **TikTok connector** (`scripts/connectors/tiktok-connector.mjs`) that tracks Cebuano hashtags (`#bisayangdako`, `#proudbisaya`, `#cebu`, `#sugbo`, `#bisaya`) and local Cebuano creators, scores breakout videos by views vs. followers, and downloads fresh thumbnails during each build so they never break when TikTok links expire.
+
+1. Create a free account at [Apify](https://apify.com/) (no credit card required — includes **\$5/month in free prepaid credits**).
+2. In your Apify dashboard, go to **Settings** → **API & Integrations** and copy your **Personal API token**.
+3. In your GitHub repository, go to **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+   - **Name:** `APIFY_API_TOKEN`
+   - **Secret:** paste your Apify token
+4. *(Optional for local testing)* Paste the same token after `APIFY_API_TOKEN=` inside your local `.env` file, then run `npm.cmd run sync:videos`.
+5. **How it stays inside the \$5/month free tier:**
+   - Even though GitHub Actions runs every 8 hours for YouTube Shorts, the TikTok connector caches results for **20 hours** (`cacheTtlHours: 20` in `data/sources.json`) so Apify is only called roughly **once per day**.
+   - Each run is capped at **36 items** (`maxItemsPerRun: 36`), totaling ~960–1,080 items/month (well within the \$5/month free allowance).
+   - If you ever want an immediate manual refresh outside the 20-hour window, open GitHub **Actions** → **Sync Videos & Deploy to GitHub Pages** → **Run workflow** and check **Bypass 20h TikTok cache**.
+   - If free monthly credits run out, `sikat-bai` automatically falls back to cached TikTok items (up to 7 days) and continues updating YouTube Shorts normally.

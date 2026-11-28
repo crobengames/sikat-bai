@@ -24,6 +24,7 @@ export interface VideoMetrics {
   comments?: number;
   shares?: number;
   viewsPerHour?: number;
+  playToFollowerRatio?: number;
   communityUpvotes: number;
 }
 
@@ -50,9 +51,11 @@ export interface VideoItem {
 }
 
 export type SyncMode =
+  | 'multi_platform'
   | 'youtube_hybrid'
   | 'youtube_api'
   | 'rss_fallback'
+  | 'tiktok_apify'
   | 'curated_only'
   | 'sample';
 

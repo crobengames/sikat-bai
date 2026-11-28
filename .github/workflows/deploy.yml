@@ -7,6 +7,12 @@ on:
     # Runs every 8 hours (00:00, 08:00, 16:00 UTC / 08:00, 16:00, 00:00 PHT)
     - cron: '0 */8 * * *'
   workflow_dispatch:
+    inputs:
+      force_tiktok_sync:
+        description: 'Bypass 20h TikTok cache and fetch fresh TikTok trends from Apify'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -33,9 +39,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync trending YouTube Shorts
+      - name: Restore TikTok daily cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache
+            public/data/thumbnails
+          key: tiktok-cache-${{ github.run_id }}
+          restore-keys: |
+            tiktok-cache-
+
+      - name: Sync trending videos (YouTube Shorts & TikTok)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          FORCE_TIKTOK_SYNC: ${{ inputs.force_tiktok_sync && '1' || '' }}
         run: npm run sync:videos
 
       - name: Validate data files

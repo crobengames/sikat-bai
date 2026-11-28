@@ -46,3 +46,7 @@ desktop.ini
 .gemini/
 .antigravity/
 .worktrees/
+
+# Sync caches & build-time downloaded thumbnails
+.cache/
+public/data/thumbnails/

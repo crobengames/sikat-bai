@@ -1,6 +1,6 @@
 import type { PlatformId } from '../types/video';
 
-export type PlatformSyncStatus = 'active' | 'api_restricted';
+export type PlatformSyncStatus = 'active' | 'optional' | 'api_restricted';
 
 export interface PlatformMeta {
   id: PlatformId;
@@ -31,8 +31,9 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#0d2b2b] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#ff6600',
     embedNote: 'TikTok embeds may be rate-limited or blocked by browser privacy shields.',
-    autoSyncStatus: 'api_restricted',
-    syncNote: 'Paused — TikTok restricts free open discovery APIs without partner approval.',
+    autoSyncStatus: 'optional',
+    syncNote:
+      'Daily Cebuano hashtag & creator sync via Apify free tier (add APIFY_API_TOKEN to activate).',
   },
   {
     id: 'instagram_reels',

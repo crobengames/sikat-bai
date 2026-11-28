@@ -94,9 +94,11 @@ function main() {
 
   const queryCount = sourcesFile.json?.youtubeQueries?.length ?? 0;
   const channelCount = sourcesFile.json?.youtubeRssChannels?.length ?? 0;
+  const tiktokHashtagCount = sourcesFile.json?.tiktokSources?.hashtags?.length ?? 0;
+  const tiktokProfileCount = sourcesFile.json?.tiktokSources?.profiles?.length ?? 0;
   const curatedCount = curatedFile.json?.videos?.length ?? 0;
   console.log(
-    `Data validation passed (${validLangCodes.length} languages, ${queryCount} queries, ${channelCount} watchlist channels, ${curatedCount} curated videos, ${feedCount} feed videos, 0 leaked secrets).`,
+    `Data validation passed (${validLangCodes.length} languages, ${queryCount} YT queries, ${channelCount} YT watchlist channels, ${tiktokHashtagCount} TikTok hashtags, ${tiktokProfileCount} TikTok profiles, ${curatedCount} curated videos, ${feedCount} feed videos, 0 leaked secrets).`,
   );
 }
 

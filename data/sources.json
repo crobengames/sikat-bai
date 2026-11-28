@@ -87,6 +87,68 @@
       "tags": ["#philippines", "#newsph"]
     }
   ],
+  "tiktokSources": {
+    "enabled": true,
+    "actorId": "clockworks/tiktok-scraper",
+    "cacheTtlHours": 20,
+    "maxItemsPerRun": 36,
+    "resultsPerPage": 4,
+    "hashtags": [
+      {
+        "tag": "bisayangdako",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "signals": ["#bisayangdako", "TikTok Cebuano hashtag"]
+      },
+      {
+        "tag": "proudbisaya",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "signals": ["#proudbisaya", "TikTok Cebuano hashtag"]
+      },
+      {
+        "tag": "cebu",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "signals": ["#cebu", "TikTok Cebuano hashtag"]
+      },
+      {
+        "tag": "sugbo",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "signals": ["#sugbo", "TikTok Cebuano hashtag"]
+      },
+      {
+        "tag": "bisaya",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "signals": ["#bisaya", "TikTok Cebuano hashtag"]
+      }
+    ],
+    "profiles": [
+      {
+        "handle": "@almoralde",
+        "name": "Al Moralde",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#bisaya", "#cebu", "#comedy"]
+      },
+      {
+        "handle": "@josephsabello2.0",
+        "name": "Joseph Sabello",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "tags": ["#bisaya", "#cebuano"]
+      },
+      {
+        "handle": "@13cmusic",
+        "name": "Bisaya Conyo Girl (13C)",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#bisayaconyo", "#bisaya", "#cebu"]
+      }
+    ]
+  },
   "qualityRules": {
     "minSearchViews": 1000,
     "minWatchlistViews": 0,

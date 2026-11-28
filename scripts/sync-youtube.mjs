@@ -55,17 +55,29 @@ async function main() {
   const blockedCuratedCount = curatedVideos.length - safeCuratedVideos.length;
 
   const apiKey = process.env.YOUTUBE_API_KEY?.trim();
+  const apifyToken = process.env.APIFY_API_TOKEN?.trim();
+  const forceRefresh =
+    process.env.FORCE_TIKTOK_SYNC === '1' || process.env.FORCE_TIKTOK_SYNC === 'true';
+
   const fetchedVideos = [];
   const activeConnectors = [];
-  let syncMode = 'curated_only';
+  const connectorModes = {};
   let filteredOutCount = blockedCuratedCount;
 
   for (const connector of ACTIVE_CONNECTORS) {
-    const result = await connector.fetchVideos({ sources, apiKey, now });
+    const result = await connector.fetchVideos({
+      sources,
+      apiKey,
+      apifyToken,
+      now,
+      forceRefresh,
+    });
     if (Array.isArray(result.videos) && result.videos.length > 0) {
       fetchedVideos.push(...result.videos);
       activeConnectors.push(connector.id);
-      syncMode = result.syncMode ?? syncMode;
+      if (result.syncMode) {
+        connectorModes[connector.id] = result.syncMode;
+      }
     }
     filteredOutCount += result.stats?.rejectedCount ?? 0;
 
@@ -73,6 +85,18 @@ async function main() {
       console.log(
         `${connector.name} quality filter removed ${result.stats.rejectedCount} videos (${JSON.stringify(result.stats.reasonCounts)}).`,
       );
+    }
+  }
+
+  let syncMode = 'curated_only';
+  if (activeConnectors.length >= 2) {
+    syncMode = 'multi_platform';
+  } else if (activeConnectors.length === 1) {
+    const onlyId = activeConnectors[0];
+    if (onlyId === 'tiktok') {
+      syncMode = 'tiktok_apify';
+    } else {
+      syncMode = connectorModes[onlyId] ?? 'curated_only';
     }
   }
 
@@ -107,8 +131,14 @@ async function main() {
     return acc;
   }, {});
 
+  const platformCounts = mergedVideos.reduce((acc, video) => {
+    const platform = video.platform || 'unknown';
+    acc[platform] = (acc[platform] ?? 0) + 1;
+    return acc;
+  }, {});
+
   console.log(
-    `Wrote ${mergedVideos.length} videos to public/data/videos.json (mode: ${syncMode}, filteredOut: ${filteredOutCount}, languages: ${JSON.stringify(langCounts)}).`,
+    `Wrote ${mergedVideos.length} videos to public/data/videos.json (mode: ${syncMode}, filteredOut: ${filteredOutCount}, platforms: ${JSON.stringify(platformCounts)}, languages: ${JSON.stringify(langCounts)}).`,
   );
 }
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { CheckCircle2, Code2, Lock, Radio, ShieldCheck, X } from 'lucide-react';
+import { CheckCircle2, Code2, Lock, Radio, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { PLATFORMS } from '../constants/platforms';
-import type { SyncMode } from '../types/video';
+import type { PlatformId, SyncMode } from '../types/video';
 import { formatRelativeDate } from '../utils/format';
 import { PlatformIcon } from './PlatformIcon';
 
@@ -13,12 +13,15 @@ interface InfoModalProps {
   updatedAt?: string | null;
   syncMode?: SyncMode | null;
   filteredOutCount?: number;
+  activeConnectors?: PlatformId[];
 }
 
 const SYNC_MODE_DESCRIPTIONS: Record<SyncMode, string> = {
+  multi_platform: 'YouTube Shorts + TikTok Cebuano Sync',
   youtube_hybrid: 'YouTube Search + Cebuano Watchlist',
   youtube_api: 'YouTube Data API v3',
   rss_fallback: 'Keyless YouTube RSS Fallback',
+  tiktok_apify: 'TikTok Cebuano Sync (Apify)',
   curated_only: 'Curated Links Only',
   sample: 'Sample Demo Data',
 };
@@ -36,6 +39,7 @@ export function InfoModal({
   updatedAt,
   syncMode,
   filteredOutCount = 0,
+  activeConnectors,
 }: InfoModalProps) {
   useEffect(() => {
     if (!mode) {
@@ -168,7 +172,10 @@ export function InfoModal({
               </p>
               <div className="space-y-2">
                 {PLATFORMS.map((platform) => {
-                  const isActive = platform.autoSyncStatus === 'active';
+                  const isActive = activeConnectors
+                    ? activeConnectors.includes(platform.id)
+                    : platform.autoSyncStatus === 'active';
+                  const isOptional = !isActive && platform.autoSyncStatus === 'optional';
                   return (
                     <div
                       key={platform.id}
@@ -191,13 +198,20 @@ export function InfoModal({
                         className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                           isActive
                             ? 'bg-brand-green/15 text-brand-green dark:bg-brand-green/25 dark:text-brand-green-tint'
-                            : 'bg-black/5 text-[#666666] dark:bg-white/10 dark:text-[#b3b3b3]'
+                            : isOptional
+                              ? 'bg-brand-orange/15 text-brand-orange dark:bg-brand-orange/25 dark:text-brand-orange-tint'
+                              : 'bg-black/5 text-[#666666] dark:bg-white/10 dark:text-[#b3b3b3]'
                         }`}
                       >
                         {isActive ? (
                           <>
                             <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                             <span>Live Auto-Sync</span>
+                          </>
+                        ) : isOptional ? (
+                          <>
+                            <Sparkles className="h-3 w-3" aria-hidden="true" />
+                            <span>Optional Setup</span>
                           </>
                         ) : (
                           <>

@@ -14,9 +14,11 @@ import { filterAndSortVideos } from './utils/filterVideos';
 import { formatRelativeDate } from './utils/format';
 
 const SYNC_MODE_LABELS: Record<SyncMode, string> = {
+  multi_platform: 'YouTube Shorts + TikTok',
   youtube_hybrid: 'YouTube Search + Watchlist',
   youtube_api: 'YouTube Data API',
   rss_fallback: 'YouTube RSS Fallback',
+  tiktok_apify: 'TikTok Cebuano Sync',
   curated_only: 'Curated Links',
   sample: 'Sample Demo',
 };
@@ -184,9 +186,7 @@ export function App() {
                   No live videos for {PLATFORM_MAP[selectedPlatform].name} yet
                 </p>
                 <p className="mx-auto mt-1 max-w-lg text-xs leading-relaxed text-[#666666] dark:text-[#b3b3b3]">
-                  YouTube Shorts syncs automatically every 8 hours, while{' '}
-                  {PLATFORM_MAP[selectedPlatform].name} is currently paused due to
-                  platform API restrictions.
+                  {PLATFORM_MAP[selectedPlatform].syncNote}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                   <button
@@ -275,6 +275,7 @@ export function App() {
         updatedAt={updatedAt}
         syncMode={syncMode}
         filteredOutCount={stats?.filteredOutCount}
+        activeConnectors={stats?.activeConnectors}
       />
     </div>
   );

@@ -232,7 +232,88 @@ describe('App', () => {
       screen.getByText(/Feed Status & Platform Coverage/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Live Auto-Sync/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(5);
+    expect(screen.getByText(/Optional Setup/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(4);
     expect(screen.getByText(/3 low-quality or blocked items/i)).toBeInTheDocument();
+  });
+
+  it('renders multi-platform YouTube Shorts + TikTok feed, embed preview, and status modal', async () => {
+    const multiPlatformFeed: VideosFeedResponse = {
+      updatedAt: '2026-11-28T11:00:00Z',
+      isSampleData: false,
+      syncMode: 'multi_platform',
+      stats: {
+        filteredOutCount: 1,
+        activeConnectors: ['youtube_shorts', 'tiktok'],
+      },
+      videos: [
+        {
+          ...MOCK_FEED.videos[0],
+          embedUrl: 'https://www.youtube-nocookie.com/embed/demo1',
+        },
+        {
+          id: 'tt-7441111111111111111',
+          platform: 'tiktok',
+          url: 'https://www.tiktok.com/@almoralde/video/7441111111111111111',
+          embedUrl: 'https://www.tiktok.com/embed/v2/7441111111111111111',
+          title: 'Bisaya Conyo Weekend Skit',
+          creator: { name: 'Al Moralde', handle: '@almoralde' },
+          primaryLanguage: 'ceb',
+          languages: ['ceb', 'en'],
+          tags: ['#bisayangdako', '#cebu'],
+          metrics: {
+            views: 64000,
+            likes: 4800,
+            viewsPerHour: 1600,
+            playToFollowerRatio: 5.2,
+            communityUpvotes: 12,
+          },
+          trendingScore: 94,
+          isRising: true,
+          discoverySignals: ['Curated Creator: Al Moralde', 'Breakout: 5.2x followers'],
+          source: 'curated_watchlist',
+          publishedAt: '2026-11-28T06:00:00Z',
+          addedAt: '2026-11-28T11:00:00Z',
+        },
+      ],
+    };
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes('languages.json')) {
+          return new Response(JSON.stringify(MOCK_LANGUAGES), { status: 200 });
+        }
+        return new Response(JSON.stringify(multiPlatformFeed), { status: 200 });
+      }),
+    );
+
+    render(<App />);
+
+    expect(await screen.findByText(/Source: YouTube Shorts \+ TikTok/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /YT Shorts/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /TikTok/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /TikTok/i }));
+    expect(screen.getByRole('button', { name: 'Bisaya Conyo Weekend Skit' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Cebuano Midnight Lechon Run' }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Preview Bisaya Conyo Weekend Skit' }),
+    );
+    const iframe = screen.getByTitle('Bisaya Conyo Weekend Skit');
+    expect(iframe).toHaveAttribute(
+      'src',
+      'https://www.tiktok.com/embed/v2/7441111111111111111',
+    );
+    expect(screen.getByText(/Breakout: 5\.2x followers/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Close preview modal/i }));
+
+    fireEvent.click(screen.getByRole('button', { name: /4 API-restricted/i }));
+    expect(screen.getAllByText(/Live Auto-Sync/i)).toHaveLength(2);
+    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(4);
   });
 });

@@ -203,3 +203,34 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `feat: upgrade Phase 3 automated hybrid sync, quality filters, and platform status UI`
+
+
+---
+
+## Entry #007 — Phase 4: Optional Free-Tier TikTok Cebuano Connector via Apify (2026-11-28)
+
+### Triggering Prompt(s)
+> "I want to integrate popular videos from tiktok. I asked another model and this is the context it gave. You think this is feasible? ... let's try option a first"
+
+### Summary of Changes
+- Added an optional, free-tier-safe **TikTok Cebuano trend connector** powered by Apify (`clockworks/tiktok-scraper`) with a 20-hour daily cache (`cacheTtlHours: 20`) and a 36-item cap (`maxItemsPerRun: 36`) to stay within Apify's \$5/month free credit.
+- Created `scripts/lib/tiktok-parser.mjs` to normalize Apify TikTok items into `VideoItem`, calculate **play-to-follower breakout scores** (`playToFollowerRatio` + `Breakout: X.Xx followers` signals), detect Cebuano keywords/hashtags, and output `https://www.tiktok.com/embed/v2/<id>` vertical modal embeds.
+- Created `scripts/connectors/tiktok-connector.mjs` using `Authorization: Bearer` headers, graceful fallback to cached videos on missing tokens or Apify quota errors (`402`), and **build-time thumbnail caching** into `public/data/thumbnails/tiktok/` to avoid TikTok's 24–48h signed CDN URL expiration.
+- Updated `scripts/connectors/registry.mjs`, `scripts/sync-youtube.mjs`, `scripts/lib/quality-filter.mjs`, `scripts/lib/data-validator.mjs`, and `scripts/validate-data.mjs` to support multi-platform sync (`multi_platform`, `tiktok_apify`), enforce quality rules on `connector` items, validate `tiktokSources`, and detect accidental leaked `apify_api_...` tokens.
+- Updated frontend types and status UI (`src/types/video.ts`, `src/constants/platforms.ts`, `src/components/InfoModal.tsx`, `src/App.tsx`) so TikTok shows **Optional Setup** when no token is configured and **Live Auto-Sync** when active.
+- Updated `.github/workflows/deploy.yml` with `actions/cache@v4` for `.cache` and `public/data/thumbnails`, `APIFY_API_TOKEN` secret wiring, and a `force_tiktok_sync` manual workflow input; updated `.gitignore`, `.env.example`, `PROJECT_CONTEXT.md`, and `docs/SETUP_GUIDE.md`.
+- Added unit and integration tests in `scripts/lib/tiktok-parser.test.mjs`, `scripts/connectors/tiktok-connector.test.mjs`, `scripts/lib/quality-filter.test.mjs`, `scripts/lib/data-validator.test.mjs`, and `src/App.test.tsx`.
+
+### Files Affected
+- `.gitignore`, `.env.example`, `.github/workflows/deploy.yml`
+- `data/sources.json`
+- `scripts/lib/tiktok-parser.mjs`, `scripts/lib/tiktok-parser.test.mjs`
+- `scripts/connectors/tiktok-connector.mjs`, `scripts/connectors/tiktok-connector.test.mjs`, `scripts/connectors/registry.mjs`
+- `scripts/sync-youtube.mjs`, `scripts/validate-data.mjs`
+- `scripts/lib/quality-filter.mjs`, `scripts/lib/quality-filter.test.mjs`
+- `scripts/lib/data-validator.mjs`, `scripts/lib/data-validator.test.mjs`
+- `src/types/video.ts`, `src/constants/platforms.ts`, `src/components/InfoModal.tsx`, `src/App.tsx`, `src/App.test.tsx`
+- `docs/SETUP_GUIDE.md`, `PROJECT_CONTEXT.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`feat: add optional Apify TikTok Cebuano trend connector with daily cache and breakout scoring`
