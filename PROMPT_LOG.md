@@ -2,6 +2,9 @@
 
 This file records the development progress of **`sikat-bai`** alongside the prompts that caused the changes in each commit.
 
+## Archives
+- Older entries are archived in batches of 25 under [`docs/prompt-archive/`](./docs/prompt-archive/README.md) once this log exceeds 25 entries or ~300 lines *(none archived yet)*.
+
 ---
 
 ## Entry Template
@@ -143,3 +146,24 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `style: swap #ff6600 and #3771c8 theme roles`
+
+---
+
+## Entry #005 — Future-Proof Prompt Log for Token Efficiency (2026-11-28)
+
+### Triggering Prompt(s)
+> curious question since we are constantly adding to PROMPT_LOG would the affect the token usage of my prompts?
+> let's future proof this and do both 1 and 2 is that okay?
+
+### Summary of Changes
+- Updated `AGENTS.md` Section 4 with token-efficient appending rules (only inspect the last ~20 lines before appending) and a 25-entry archiving policy.
+- Created `docs/prompt-archive/README.md` to explain the batch archive convention.
+- Added an **Archives** section to the top of `PROMPT_LOG.md` linking to `docs/prompt-archive/README.md`.
+
+### Files Affected
+- `AGENTS.md`
+- `PROMPT_LOG.md`
+- `docs/prompt-archive/README.md`
+
+### Suggested Commit Message
+`docs: future-proof PROMPT_LOG.md with append and archive rules`

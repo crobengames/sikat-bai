@@ -20,6 +20,8 @@ These rules apply to all AI coding agents working inside the `sikat-bai` reposit
   - The user prompt(s) that triggered the work
   - Concise summary of changes
   - Files affected
+- **Token-efficient appending:** Do **not** read the entire `PROMPT_LOG.md` file; read only the last ~20 lines (to check the latest entry number) and append the new entry directly.
+- **Archiving policy:** Once `PROMPT_LOG.md` exceeds 25 entries (or ~300 lines), move older entries into [`docs/prompt-archive/`](./docs/prompt-archive/README.md) (e.g., `entries-001-025.md`) and add a link under the Archives section in `PROMPT_LOG.md`.
 - In your final response, include a **suggested commit message** the maintainer can copy into Fork.
 
 ## 5. Architecture & Security Guardrails
