@@ -318,7 +318,7 @@ export function normalizeTikTokApifyItems(
       id,
       platform: 'tiktok',
       url,
-      embedUrl: `https://www.tiktok.com/embed/v2/${videoId}`,
+      embedUrl: `https://www.tiktok.com/player/v1/${videoId}?controls=1&description=1&music_info=1`,
       title,
       creator,
       ...(thumbnailUrl ? { thumbnailUrl } : {}),

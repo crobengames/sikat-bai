@@ -234,3 +234,24 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `feat: add optional Apify TikTok Cebuano trend connector with daily cache and breakout scoring`
+
+
+---
+
+## Entry #008 — Fix TikTok Modal Playback Using Official `player/v1` Iframe (2026-11-28)
+
+### Triggering Prompt(s)
+> "the tiktok platform manage to display 6. The video however do not play on the popup so I have to use the external link. Other than that I don't see anything off when compared to youtube"
+
+### Summary of Changes
+- Switched TikTok embed generation in `scripts/lib/tiktok-parser.mjs` from the legacy `embed/v2` URL to TikTok's official `https://www.tiktok.com/player/v1/<video_id>?controls=1&description=1&music_info=1` endpoint.
+- Added `resolveEmbedUrl` in `src/components/VideoModal.tsx` to automatically upgrade any already-cached `embed/v2` TikTok URLs to `player/v1` on the client, and added `fullscreen` to `allow` plus `referrerPolicy="strict-origin-when-cross-origin"` on the preview `<iframe>`.
+- Updated `scripts/lib/tiktok-parser.test.mjs`, `src/App.test.tsx`, and `PROJECT_CONTEXT.md`.
+
+### Files Affected
+- `scripts/lib/tiktok-parser.mjs`, `scripts/lib/tiktok-parser.test.mjs`
+- `src/components/VideoModal.tsx`, `src/App.test.tsx`
+- `PROJECT_CONTEXT.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`fix: use TikTok player/v1 embed endpoint and referrer policy for modal playback`

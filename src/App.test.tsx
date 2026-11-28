@@ -307,8 +307,9 @@ describe('App', () => {
     const iframe = screen.getByTitle('Bisaya Conyo Weekend Skit');
     expect(iframe).toHaveAttribute(
       'src',
-      'https://www.tiktok.com/embed/v2/7441111111111111111',
+      'https://www.tiktok.com/player/v1/7441111111111111111?controls=1&description=1&music_info=1',
     );
+    expect(iframe).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     expect(screen.getByText(/Breakout: 5\.2x followers/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Close preview modal/i }));
 

@@ -20,6 +20,19 @@ interface VideoModalProps {
   onClose: () => void;
 }
 
+function resolveEmbedUrl(embedUrl?: string): string | undefined {
+  if (!embedUrl) {
+    return undefined;
+  }
+  const legacyTikTokMatch = /^https:\/\/www\.tiktok\.com\/embed\/v2\/(\d+)/i.exec(
+    embedUrl,
+  );
+  if (legacyTikTokMatch?.[1]) {
+    return `https://www.tiktok.com/player/v1/${legacyTikTokMatch[1]}?controls=1&description=1&music_info=1`;
+  }
+  return embedUrl;
+}
+
 export function VideoModal({
   video,
   isUpvoted,
@@ -44,6 +57,7 @@ export function VideoModal({
   }
 
   const platform = PLATFORM_MAP[video.platform];
+  const resolvedEmbedUrl = resolveEmbedUrl(video.embedUrl);
   const upvoteTotal = video.metrics.communityUpvotes + (isUpvoted ? 1 : 0);
   const isVerticalEmbed =
     video.platform === 'youtube_shorts' || video.platform === 'tiktok';
@@ -96,7 +110,7 @@ export function VideoModal({
 
         {/* Embed or Graceful Fallback Card */}
         <div className="mt-4 overflow-hidden rounded-xl border border-light-border bg-light-canvas dark:border-brand-charcoal dark:bg-dark-canvas">
-          {video.embedUrl ? (
+          {resolvedEmbedUrl ? (
             <div className="p-3">
               <div
                 className={
@@ -106,10 +120,11 @@ export function VideoModal({
                 }
               >
                 <iframe
-                  src={video.embedUrl}
+                  src={resolvedEmbedUrl}
                   title={video.title}
                   className="h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               </div>

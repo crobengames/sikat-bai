@@ -136,7 +136,9 @@ describe('tiktok-parser', () => {
     expect(hashtagItem).toBeDefined();
     expect(hashtagItem.platform).toBe('tiktok');
     expect(hashtagItem.source).toBe('connector');
-    expect(hashtagItem.embedUrl).toBe('https://www.tiktok.com/embed/v2/7441111111111111111');
+    expect(hashtagItem.embedUrl).toBe(
+      'https://www.tiktok.com/player/v1/7441111111111111111?controls=1&description=1&music_info=1',
+    );
     expect(hashtagItem.metrics.playToFollowerRatio).toBe(10);
     expect(hashtagItem.discoverySignals).toContain('#bisayangdako');
     expect(hashtagItem.discoverySignals).toContain('Breakout: 10.0x followers');

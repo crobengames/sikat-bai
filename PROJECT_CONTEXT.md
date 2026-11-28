@@ -18,7 +18,7 @@ This document is the living blueprint for **`sikat-bai`**. Read it before design
 | Platform ID | Display Name | Official Free API | Embed / Playback Reality | Initial Sourcing Strategy |
 | :--- | :--- | :--- | :--- | :--- |
 | `youtube_shorts` | YouTube Shorts | Yes (YouTube Data API v3, quota-limited) | Reliable iframe embed (`youtube.com/embed/...`) | Scheduled GitHub Action + curated queries/watchlists |
-| `tiktok` | TikTok | Restricted for open discovery (optional Apify free tier) | Official `embed/v2` iframe + graceful fallback card; build-time thumbnail caching | Optional daily Apify connector (`APIFY_API_TOKEN`) for Cebuano hashtags/creators + curated links |
+| `tiktok` | TikTok | Restricted for open discovery (optional Apify free tier) | Official `player/v1` iframe + graceful fallback card; build-time thumbnail caching | Optional daily Apify connector (`APIFY_API_TOKEN`) for Cebuano hashtags/creators + curated links |
 | `instagram_reels` | Instagram Reels | Restricted (requires business/app review) | Embeds frequently blocked or login-gated in browsers | Community submissions & curated links; always provide fallback card |
 | `facebook_reels` | Facebook Reels | Restricted (requires app review) | Embeds often blocked by tracking protection or login walls | Community submissions & curated links; always provide fallback card |
 | `x` | Twitter / X | Free tier is severely read-restricted | Tweet/video embed widget works inconsistently with privacy blockers | Community submissions & curated links; always provide fallback card |
