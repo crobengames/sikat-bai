@@ -137,4 +137,61 @@ describe('facebook-parser', () => {
     expect(item.discoverySignals).toContain('Curated Page: Sugbo.ph');
     expect(item.primaryLanguage).toBe('ceb');
   });
+
+  it('normalizes the live apify/facebook-reels-scraper payload shape and skips error items', () => {
+    const liveItems = [
+      {
+        url: 'https://www.facebook.com/sunstarcebu',
+        error: 'not_available',
+        errorDescription: 'This content is not available.',
+      },
+      {
+        facebookUrl: 'https://www.facebook.com/sugboph',
+        inputUrl: 'https://www.facebook.com/sugboph',
+        topLevelUrl: 'https://facebook.com/abc/posts/undefined/',
+        topLevelReelUrl: 'https://facebook.com/reel/1698139248421380/',
+        shareable_url: 'https://www.facebook.com/reel/1698139248421380',
+        text: '',
+        time: '2026-11-28T11:00:12.000Z',
+        playCountRounded: 9200,
+        play_count_reduced: '9.2K',
+        track_title: 'Sugbo.ph · Original audio',
+        video: {
+          id: '1698139248421380',
+          first_frame_thumbnail: 'https://scontent.fbcdn.net/frame1.jpg',
+          playable_duration_in_ms: 14900,
+        },
+        playback_video: {
+          id: '1698139248421380',
+          length_in_second: 14.9,
+          permalink_url: 'https://www.facebook.com/reel/1698139248421380/',
+          thumbnailImage: {
+            uri: 'https://scontent.fbcdn.net/thumb1.jpg',
+          },
+        },
+        video_owner: {
+          name: 'Sugbo.ph',
+          url: 'https://www.facebook.com/sugboph',
+        },
+      },
+    ];
+
+    const normalized = normalizeFacebookReelsItems(liveItems, SAMPLE_SOURCES, NOW, {
+      maxDurationSeconds: 180,
+    });
+
+    expect(normalized).toHaveLength(1);
+    const reel = normalized[0];
+    expect(reel.id).toBe('fb-1698139248421380');
+    expect(reel.url).toBe('https://www.facebook.com/reel/1698139248421380');
+    expect(reel.title).toBe('Facebook Reel by Sugbo.ph');
+    expect(reel.creator.name).toBe('Sugbo.ph');
+    expect(reel.thumbnailUrl).toBe('https://scontent.fbcdn.net/thumb1.jpg');
+    expect(reel.durationSeconds).toBe(15);
+    expect(reel.metrics.views).toBe(9200);
+    expect(reel.source).toBe('curated_watchlist');
+    expect(reel.embedUrl).toBe(
+      'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1698139248421380&show_text=false&width=360',
+    );
+  });
 });

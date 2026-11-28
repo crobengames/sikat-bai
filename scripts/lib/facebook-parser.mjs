@@ -60,6 +60,10 @@ function extractPageSlug(url) {
 export function extractFacebookReelId(item) {
   const candidates = [
     item?.videoId,
+    item?.video?.id,
+    item?.playback_video?.id,
+    item?.tracking?.video_id,
+    item?.attachments?.[0]?.media?.id,
     item?.short_form_video?.id,
     item?.id,
   ];
@@ -73,10 +77,14 @@ export function extractFacebookReelId(item) {
   }
 
   const urlCandidates = [
+    item?.shareable_url,
+    item?.if_should_change_url_for_reels?.shareable_url,
+    item?.topLevelReelUrl,
+    item?.playback_video?.permalink_url,
     item?.reelUrl,
     item?.url,
-    item?.topLevelUrl,
     item?.postUrl,
+    item?.topLevelUrl,
   ];
   for (const candidateUrl of urlCandidates) {
     if (typeof candidateUrl === 'string') {
@@ -132,9 +140,14 @@ export function calculateFacebookTrendingScore({
   };
 }
 
-function buildTitle(rawCaption, creatorName) {
+function buildTitle(rawCaption, creatorName, trackTitle) {
   const cleaned = String(rawCaption ?? '').replace(/\s+/g, ' ').trim();
   if (!cleaned) {
+    const cleanTrack = String(trackTitle ?? '').replace(/\s+/g, ' ').trim();
+    if (cleanTrack && !/original audio$/i.test(cleanTrack)) {
+      const combined = `${creatorName} — ${cleanTrack}`;
+      return combined.length <= 160 ? combined : `${combined.slice(0, 159).trimEnd()}…`;
+    }
     return `Facebook Reel by ${creatorName}`;
   }
   if (cleaned.length <= 160) {
@@ -145,13 +158,18 @@ function buildTitle(rawCaption, creatorName) {
 
 function resolveDurationSeconds(item) {
   const direct = parseMetricCount(
-    item?.duration ?? item?.lengthInSecond ?? item?.videoDuration,
+    item?.duration ??
+      item?.lengthInSecond ??
+      item?.videoDuration ??
+      item?.playback_video?.length_in_second,
   );
   if (direct !== undefined && direct > 0) {
     return direct;
   }
   const durationMs = parseMetricCount(
-    item?.short_form_video?.video?.playable_duration_in_ms,
+    item?.video?.playable_duration_in_ms ??
+      item?.attachments?.[0]?.media?.playable_duration_in_ms ??
+      item?.short_form_video?.video?.playable_duration_in_ms,
   );
   if (durationMs !== undefined && durationMs > 0) {
     return Math.round(durationMs / 1000);
@@ -183,6 +201,7 @@ function findMatchedPage(item, pageMap) {
     item?.facebookUrl,
     item?.inputUrl,
     item?.pageUrl,
+    item?.video_owner?.url,
     item?.owner?.url,
     item?.ownerUrl,
   ];
@@ -195,6 +214,7 @@ function findMatchedPage(item, pageMap) {
 
   const handleCandidates = [
     item?.owner?.username,
+    item?.video_owner?.name,
     item?.pageName,
     item?.ownerName,
   ];
@@ -236,6 +256,10 @@ export function normalizeFacebookReelsItems(
   const dedupedById = new Map();
 
   for (const item of rawItems ?? []) {
+    if (!item || item.error) {
+      continue;
+    }
+
     const reelId = extractFacebookReelId(item);
     if (!reelId) {
       continue;
@@ -247,10 +271,12 @@ export function normalizeFacebookReelsItems(
     }
 
     const urlCandidate = [
+      item?.shareable_url,
+      item?.if_should_change_url_for_reels?.shareable_url,
+      item?.playback_video?.permalink_url,
+      item?.topLevelReelUrl,
       item?.reelUrl,
       item?.url,
-      item?.topLevelUrl,
-      item?.postUrl,
     ].find((candidate) => isValidHttpsUrl(candidate));
     const url = urlCandidate ?? `https://www.facebook.com/reel/${reelId}`;
 
@@ -262,6 +288,7 @@ export function normalizeFacebookReelsItems(
       : matchedPage?.handle;
 
     const creatorName =
+      item?.video_owner?.name ||
       item?.owner?.name ||
       item?.ownerName ||
       item?.pageName ||
@@ -269,6 +296,7 @@ export function normalizeFacebookReelsItems(
       'Facebook Creator';
 
     const creatorUrl = [
+      item?.video_owner?.url,
       item?.owner?.url,
       item?.ownerUrl,
       item?.facebookUrl,
@@ -285,9 +313,11 @@ export function normalizeFacebookReelsItems(
     )
       .replace(/\s+/g, ' ')
       .trim();
-    const title = buildTitle(rawCaption, creatorName);
+    const title = buildTitle(rawCaption, creatorName, item?.track_title);
 
     const thumbnailUrl = [
+      item?.playback_video?.thumbnailImage?.uri,
+      item?.video?.first_frame_thumbnail,
       item?.thumbnailUrl,
       item?.thumbnail,
       item?.previewImage,
@@ -304,7 +334,8 @@ export function normalizeFacebookReelsItems(
         item?.viewsCount ??
         item?.views ??
         item?.playCountText ??
-        item?.playCountRounded,
+        item?.playCountRounded ??
+        item?.play_count_reduced,
     );
     const likes = parseMetricCount(
       item?.likesCount ??

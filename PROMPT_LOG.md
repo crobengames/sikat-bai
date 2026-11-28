@@ -284,3 +284,72 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `feat: add daily Apify Facebook Reels Cebuano connector and rebalance free-tier caps`
+
+
+---
+
+## Entry #010 — Fix Facebook Reels Parser for Live Apify Schema & Drop Restricted Pages (2026-11-28)
+
+### Triggering Prompt(s)
+> "I just check apify and it looks like we already but .3 cents and facebok is not working"
+
+### Summary of Changes
+- Inspected the live `apify/facebook-reels-scraper` dataset output (`LW2RvW0flZMTzt5oN`) and updated `scripts/lib/facebook-parser.mjs` to handle the exact Apify payload structure:
+  - Skips `{ error: "not_available" }` items instead of trying to parse them.
+  - Extracts IDs and clean `/reel/...` URLs from `video.id`, `playback_video.id`, `shareable_url`, `topLevelReelUrl`, and `playback_video.permalink_url` (avoiding broken `/posts/undefined/` `topLevelUrl` values).
+  - Reads thumbnails from `playback_video.thumbnailImage.uri` and `video.first_frame_thumbnail`, duration from `playback_video.length_in_second` / `playable_duration_in_ms`, creator from `video_owner`, and views from `playCountRounded` / `play_count_reduced`.
+  - Falls back cleanly to `Facebook Reel by <creator>` (or non-generic track title) when `text` is empty.
+- Removed the 2 Facebook Pages that returned `not_available` (`vicdesucatan`, `sunstarcebu`) from `data/sources.json` and lowered `facebookSources.maxItemsPerRun` from `18` to `12` (~12 Reels/day across 4 verified public Cebuano Pages, keeping combined TikTok + Facebook spend around ~\$3.50/month).
+- Added a regression test in `scripts/lib/facebook-parser.test.mjs` covering the real Apify output shape and updated `docs/SETUP_GUIDE.md`.
+
+### Files Affected
+- `scripts/lib/facebook-parser.mjs`, `scripts/lib/facebook-parser.test.mjs`
+- `data/sources.json`
+- `docs/SETUP_GUIDE.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`fix: align Facebook Reels parser with live Apify schema and drop restricted pages`
+
+
+---
+
+## Entry #011 — Rebalance TikTok & Facebook Reels to Equal 50/50 Daily Caps (2026-11-28)
+
+### Triggering Prompt(s)
+> "the rebalance is nice but I don't really favor tiktok over facebook so can we do another rebalance+ tiktok seemed cost more too."
+
+### Summary of Changes
+- Rebalanced `data/sources.json` to an equal 50/50 daily item split so neither platform is favored while staying inside Apify's \$5/month free credit:
+  - `tiktokSources`: `maxItemsPerRun: 16`, `resultsPerPage: 2` (8 sources × 2 = 16 items/day).
+  - `facebookSources`: `maxItemsPerRun: 16`, `resultsLimit: 4` (4 verified Cebuano pages × 4 = 16 Reels/day).
+- Updated the free-tier budget note in `docs/SETUP_GUIDE.md`.
+
+### Files Affected
+- `data/sources.json`
+- `docs/SETUP_GUIDE.md`
+- `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`chore: rebalance TikTok and Facebook Reels daily Apify caps to equal 16/day split`
+
+
+---
+
+## Entry #012 — Rebalance Daily Apify Caps to 20 Facebook Reels / 12 TikTok (2026-11-28)
+
+### Triggering Prompt(s)
+> "let's do more on facebook 20 on FB and 12 on tiktok how about that?"
+
+### Summary of Changes
+- Updated `data/sources.json` daily Apify caps to prioritize Facebook Reels while keeping combined spend inside Apify's \$5/month free credit (~ \$3.80/month):
+  - `facebookSources`: `maxItemsPerRun: 20`, `resultsLimit: 5` (4 verified Cebuano pages × 5 = 20 Reels/day).
+  - `tiktokSources`: `maxItemsPerRun: 12`, `resultsPerPage: 2` (capped at 12 billed items/day).
+- Updated Part 8 of `docs/SETUP_GUIDE.md` to reflect the 20 FB / 12 TikTok caps.
+
+### Files Affected
+- `data/sources.json`
+- `docs/SETUP_GUIDE.md`
+- `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`chore: rebalance daily Apify caps to 20 Facebook Reels and 12 TikTok items`

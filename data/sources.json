@@ -91,8 +91,8 @@
     "enabled": true,
     "actorId": "clockworks/tiktok-scraper",
     "cacheTtlHours": 20,
-    "maxItemsPerRun": 22,
-    "resultsPerPage": 3,
+    "maxItemsPerRun": 12,
+    "resultsPerPage": 2,
     "hashtags": [
       {
         "tag": "bisayangdako",
@@ -153,8 +153,8 @@
     "enabled": true,
     "actorId": "apify/facebook-reels-scraper",
     "cacheTtlHours": 20,
-    "maxItemsPerRun": 18,
-    "resultsLimit": 3,
+    "maxItemsPerRun": 20,
+    "resultsLimit": 5,
     "pages": [
       {
         "url": "https://www.facebook.com/sugboph",
@@ -181,28 +181,12 @@
         "tags": ["#cebufood", "#bisaya", "#cebu"]
       },
       {
-        "url": "https://www.facebook.com/vicdesucatan",
-        "name": "Vic Desucatan",
-        "handle": "@vicdesucatan",
-        "primaryLanguage": "ceb",
-        "languages": ["ceb"],
-        "tags": ["#bisaya", "#cebuano", "#comedy"]
-      },
-      {
         "url": "https://www.facebook.com/cdndigital",
         "name": "CDN Digital",
         "handle": "@cdndigital",
         "primaryLanguage": "ceb",
         "languages": ["ceb", "en"],
         "tags": ["#cebu", "#sugbo", "#newsph"]
-      },
-      {
-        "url": "https://www.facebook.com/sunstarcebu",
-        "name": "SunStar Cebu",
-        "handle": "@sunstarcebu",
-        "primaryLanguage": "ceb",
-        "languages": ["ceb", "en"],
-        "tags": ["#cebu", "#bisaya", "#newsph"]
       }
     ]
   },
