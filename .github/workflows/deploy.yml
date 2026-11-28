@@ -38,6 +38,9 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: npm run sync:videos
 
+      - name: Validate data files
+        run: npm run validate:data
+
       - name: Typecheck
         run: npm run typecheck
 

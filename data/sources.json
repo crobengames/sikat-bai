@@ -86,5 +86,23 @@
       "languages": ["en", "tl"],
       "tags": ["#philippines", "#newsph"]
     }
-  ]
+  ],
+  "qualityRules": {
+    "minSearchViews": 1000,
+    "minWatchlistViews": 0,
+    "maxAgeDays": 21,
+    "maxDurationSeconds": 180,
+    "blockedKeywords": [
+      "online casino",
+      "scatter",
+      "jili",
+      "sabong",
+      "betting",
+      "pogo",
+      "free load scam",
+      "click link in bio"
+    ],
+    "blockedChannelIds": [],
+    "blockedChannelHandles": []
+  }
 }

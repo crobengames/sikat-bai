@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "sync:videos": "node scripts/sync-youtube.mjs"
+    "sync:videos": "node scripts/sync-youtube.mjs",
+    "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

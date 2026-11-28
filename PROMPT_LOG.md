@@ -167,3 +167,39 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `docs: future-proof PROMPT_LOG.md with append and archive rules`
+
+---
+
+## Entry #006 — Phase 3: Hybrid Automated Engine, Quality Guardrails & Clean Platform UX (2026-11-28)
+
+### Triggering Prompt(s)
+> /compact now let's move on to the next phase/stage
+> I don't like any of these would have really prepare automated one because what if nobody sends or what if it wasn't even trending or what if it was a bad actor.
+> expound more on option 1
+> I don't want more language what we currently have is plenty for now. But the rest sounds good. Also I still don't know how we gonna solve the rest of the video filtesr like facebook and tiktok
+
+### Summary of Changes
+- Pivoted Phase 3 away from open community submission forms to a **zero-moderation, automated-first discovery engine**:
+  - Created a pluggable connector architecture (`scripts/connectors/youtube-connector.mjs`, `scripts/connectors/registry.mjs`) combining YouTube Data API search + the curated Cebuano creator watchlist with real API view/like/comment enrichment.
+  - Upgraded `calculateTrendingScore` and `detectLanguagesAndSignals` in `scripts/lib/youtube-parser.mjs` to track `viewsPerHour` velocity and use word-boundary matching for Cebuano keywords (avoiding false positives like `Dubai` matching `bai`).
+  - Added anti-spam & quality rules (`data/sources.json` `qualityRules` + `scripts/lib/quality-filter.mjs`) to drop low-view search noise, stale/long videos, and spam keywords/channels.
+  - Added `scripts/lib/data-validator.mjs` and `npm run validate:data` (`scripts/validate-data.mjs`) checking schema integrity and accidental leaked secrets, wired into `.github/workflows/deploy.yml`.
+  - Updated the React UI (`Header.tsx`, `FilterBar.tsx`, `InfoModal.tsx`, `VideoModal.tsx`, `platforms.ts`, `useFeedData.ts`, `App.tsx`) to hide empty `(0)` API-restricted platform tabs behind an honest **Feed Status & Platform Coverage** modal and show `views/hr` velocity in video previews.
+  - Kept the existing 4 languages (`ceb`, `tl`, `hil`, `en`) untouched and added unit/integration tests for all new modules.
+
+### Files Affected
+- `data/sources.json`
+- `package.json`
+- `scripts/lib/youtube-parser.mjs`, `scripts/lib/youtube-parser.test.mjs`
+- `scripts/lib/quality-filter.mjs`, `scripts/lib/quality-filter.test.mjs`
+- `scripts/lib/data-validator.mjs`, `scripts/lib/data-validator.test.mjs`
+- `scripts/validate-data.mjs`, `scripts/sync-youtube.mjs`
+- `scripts/connectors/youtube-connector.mjs`, `scripts/connectors/registry.mjs`
+- `.github/workflows/deploy.yml`
+- `src/types/video.ts`, `src/constants/platforms.ts`, `src/hooks/useFeedData.ts`
+- `src/components/Header.tsx`, `src/components/FilterBar.tsx`, `src/components/InfoModal.tsx`, `src/components/VideoModal.tsx`
+- `src/App.tsx`, `src/App.test.tsx`
+- `PROJECT_CONTEXT.md`, `README.md`, `docs/SETUP_GUIDE.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`feat: upgrade Phase 3 automated hybrid sync, quality filters, and platform status UI`

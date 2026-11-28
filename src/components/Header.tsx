@@ -1,4 +1,4 @@
-import { Flame, Info, Moon, Plus, Search, Sun, X } from 'lucide-react';
+import { Flame, Info, Moon, Radio, Search, Sun, X } from 'lucide-react';
 import type { ThemeMode } from '../hooks/useTheme';
 
 interface HeaderProps {
@@ -7,7 +7,7 @@ interface HeaderProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenAbout: () => void;
-  onOpenSubmit: () => void;
+  onOpenStatus: () => void;
 }
 
 export function Header({
@@ -16,7 +16,7 @@ export function Header({
   theme,
   onToggleTheme,
   onOpenAbout,
-  onOpenSubmit,
+  onOpenStatus,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-light-border bg-light-card/90 backdrop-blur-md dark:border-brand-charcoal dark:bg-dark-canvas/90">
@@ -96,11 +96,11 @@ export function Header({
 
           <button
             type="button"
-            onClick={onOpenSubmit}
+            onClick={onOpenStatus}
             className="inline-flex items-center gap-1.5 rounded-xl bg-brand-blue px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-blue-hover"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Submit Video</span>
+            <Radio className="h-4 w-4" aria-hidden="true" />
+            <span>Feed Status</span>
           </button>
         </div>
       </div>

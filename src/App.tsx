@@ -14,6 +14,7 @@ import { filterAndSortVideos } from './utils/filterVideos';
 import { formatRelativeDate } from './utils/format';
 
 const SYNC_MODE_LABELS: Record<SyncMode, string> = {
+  youtube_hybrid: 'YouTube Search + Watchlist',
   youtube_api: 'YouTube Data API',
   rss_fallback: 'YouTube RSS Fallback',
   curated_only: 'Curated Links',
@@ -29,6 +30,7 @@ export function App() {
     updatedAt,
     isSampleData,
     syncMode,
+    stats,
     isLoading,
     error,
     reload,
@@ -75,7 +77,7 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenAbout={() => setInfoModalMode('about')}
-        onOpenSubmit={() => setInfoModalMode('submit')}
+        onOpenStatus={() => setInfoModalMode('status')}
       />
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
@@ -142,6 +144,7 @@ export function App() {
           filteredCount={filteredVideos.length}
           hasActiveFilters={hasActiveFilters}
           onResetFilters={resetFilters}
+          onOpenStatus={() => setInfoModalMode('status')}
         />
 
         {isLoading && (
@@ -181,12 +184,9 @@ export function App() {
                   No live videos for {PLATFORM_MAP[selectedPlatform].name} yet
                 </p>
                 <p className="mx-auto mt-1 max-w-lg text-xs leading-relaxed text-[#666666] dark:text-[#b3b3b3]">
-                  YouTube Shorts syncs automatically, while {PLATFORM_MAP[selectedPlatform].name}{' '}
-                  entries come from curated links in{' '}
-                  <code className="rounded bg-black/10 px-1 py-0.5 dark:bg-white/10">
-                    data/curated-videos.json
-                  </code>{' '}
-                  (and community submissions in Phase 3).
+                  YouTube Shorts syncs automatically every 8 hours, while{' '}
+                  {PLATFORM_MAP[selectedPlatform].name} is currently paused due to
+                  platform API restrictions.
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                   <button
@@ -198,10 +198,10 @@ export function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setInfoModalMode('submit')}
+                    onClick={() => setInfoModalMode('status')}
                     className="rounded-xl border border-light-border bg-light-canvas px-4 py-2 text-xs font-semibold text-brand-charcoal transition hover:border-brand-blue hover:text-brand-blue dark:border-brand-charcoal dark:bg-dark-elevated dark:text-[#f5f5f5]"
                   >
-                    How to Submit
+                    Feed Status
                   </button>
                 </div>
               </>
@@ -269,7 +269,13 @@ export function App() {
         onClose={() => setPreviewVideo(null)}
       />
 
-      <InfoModal mode={infoModalMode} onClose={() => setInfoModalMode(null)} />
+      <InfoModal
+        mode={infoModalMode}
+        onClose={() => setInfoModalMode(null)}
+        updatedAt={updatedAt}
+        syncMode={syncMode}
+        filteredOutCount={stats?.filteredOutCount}
+      />
     </div>
   );
 }

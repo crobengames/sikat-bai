@@ -59,6 +59,17 @@ Follow these steps once to publish **`sikat-bai`** on GitHub Pages and enable au
 
 ---
 
-## Part 6: Adding Real Links for TikTok, Reels, X & Threads
+## Part 6: Tuning Quality Rules & Cebuano Channels
 
-Because those platforms do not offer free search APIs, you can add real trending links directly into `data/curated-videos.json`. Every sync keeps everything inside `data/curated-videos.json` intact and merges it cleanly into the live feed.
+You can customize how `sikat-bai` discovers and filters YouTube Shorts in `data/sources.json`:
+- **`youtubeQueries`**: Trending search keywords and hashtags (e.g., `#bisaya #shorts`).
+- **`youtubeRssChannels`**: Your trusted Cebuano creator watchlist. When `YOUTUBE_API_KEY` is configured, their latest uploads automatically get real view/like stats enriched too.
+- **`qualityRules`**: Automatic anti-spam guardrails (`minSearchViews`, `maxAgeDays`, `maxDurationSeconds`, and `blockedKeywords` / `blockedChannelIds` / `blockedChannelHandles`).
+
+Run `npm.cmd run validate:data` after editing `data/sources.json` to make sure everything is valid before pushing.
+
+---
+
+## Part 7: Optional Curated Links for TikTok, Reels, X & Threads
+
+Because TikTok, Instagram Reels, Facebook Reels, X, and Threads do not offer free open discovery APIs, their filter buttons stay neatly tucked under **API-restricted** in the UI unless you personally add verified links into `data/curated-videos.json`. Every sync preserves `data/curated-videos.json` and runs safety checks automatically.

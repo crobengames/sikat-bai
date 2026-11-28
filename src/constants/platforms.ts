@@ -1,5 +1,7 @@
 import type { PlatformId } from '../types/video';
 
+export type PlatformSyncStatus = 'active' | 'api_restricted';
+
 export interface PlatformMeta {
   id: PlatformId;
   name: string;
@@ -7,6 +9,8 @@ export interface PlatformMeta {
   posterGradient: string;
   badgeColor: string;
   embedNote: string;
+  autoSyncStatus: PlatformSyncStatus;
+  syncNote: string;
 }
 
 export const PLATFORMS: PlatformMeta[] = [
@@ -17,6 +21,8 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#3a120a] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#3771c8',
     embedNote: 'Supports official iframe embeds when a live YouTube video ID is connected.',
+    autoSyncStatus: 'active',
+    syncNote: 'Automated every 8 hours using YouTube Search + our Cebuano creator watchlist.',
   },
   {
     id: 'tiktok',
@@ -25,6 +31,8 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#0d2b2b] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#ff6600',
     embedNote: 'TikTok embeds may be rate-limited or blocked by browser privacy shields.',
+    autoSyncStatus: 'api_restricted',
+    syncNote: 'Paused — TikTok restricts free open discovery APIs without partner approval.',
   },
   {
     id: 'instagram_reels',
@@ -33,6 +41,8 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#34162b] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#3771c8',
     embedNote: 'Instagram often blocks third-party embeds or prompts for login.',
+    autoSyncStatus: 'api_restricted',
+    syncNote: 'Paused — Meta does not offer a free open trending search API for Reels.',
   },
   {
     id: 'facebook_reels',
@@ -41,6 +51,8 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#102442] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#ff6600',
     embedNote: 'Facebook Reels frequently block embedded playback in browsers.',
+    autoSyncStatus: 'api_restricted',
+    syncNote: 'Paused — Facebook Reels discovery APIs are restricted to approved business apps.',
   },
   {
     id: 'x',
@@ -49,6 +61,8 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#262626] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#434343',
     embedNote: 'X post embeds work inconsistently when tracking protection is enabled.',
+    autoSyncStatus: 'api_restricted',
+    syncNote: 'Paused — X removed free search access and charges high monthly fees.',
   },
   {
     id: 'threads',
@@ -57,6 +71,8 @@ export const PLATFORMS: PlatformMeta[] = [
     posterGradient: 'from-[#142d1a] via-[#1c1c1c] to-[#121212]',
     badgeColor: '#00aa00',
     embedNote: 'Threads provides limited third-party video embed support.',
+    autoSyncStatus: 'api_restricted',
+    syncNote: 'Paused — Threads lacks a free open public video trending endpoint.',
   },
 ];
 

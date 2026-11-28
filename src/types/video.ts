@@ -23,6 +23,7 @@ export interface VideoMetrics {
   likes?: number;
   comments?: number;
   shares?: number;
+  viewsPerHour?: number;
   communityUpvotes: number;
 }
 
@@ -49,15 +50,22 @@ export interface VideoItem {
 }
 
 export type SyncMode =
+  | 'youtube_hybrid'
   | 'youtube_api'
   | 'rss_fallback'
   | 'curated_only'
   | 'sample';
 
+export interface FeedStats {
+  filteredOutCount?: number;
+  activeConnectors?: PlatformId[];
+}
+
 export interface VideosFeedResponse {
   updatedAt: string;
   isSampleData?: boolean;
   syncMode?: SyncMode;
+  stats?: FeedStats;
   videos: VideoItem[];
 }
 

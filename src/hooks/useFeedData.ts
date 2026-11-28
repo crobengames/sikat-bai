@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type {
+  FeedStats,
   LanguageOption,
   SyncMode,
   VideoItem,
@@ -12,6 +13,7 @@ interface FeedState {
   updatedAt: string | null;
   isSampleData: boolean;
   syncMode: SyncMode | null;
+  stats: FeedStats | null;
   isLoading: boolean;
   error: string | null;
 }
@@ -23,6 +25,7 @@ export function useFeedData() {
     updatedAt: null,
     isSampleData: false,
     syncMode: null,
+    stats: null,
     isLoading: true,
     error: null,
   });
@@ -48,6 +51,7 @@ export function useFeedData() {
         updatedAt: feedData.updatedAt ?? null,
         isSampleData: Boolean(feedData.isSampleData),
         syncMode: feedData.syncMode ?? null,
+        stats: feedData.stats ?? null,
         isLoading: false,
         error: null,
       });

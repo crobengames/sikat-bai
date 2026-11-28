@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   calculateTrendingScore,
+  detectLanguagesAndSignals,
   extractChannelIdFromHtml,
   mergeAndDeduplicateVideos,
   normalizeYouTubeApiItems,
@@ -176,7 +177,7 @@ describe('youtube-parser', () => {
     expect(merged.map((v) => v.id)).toEqual(['tt-curated-1', 'yt-new-2']);
   });
 
-  it('scores recent popular videos higher and marks them as rising', () => {
+  it('scores recent popular videos higher, tracks viewsPerHour, and marks them as rising', () => {
     const now = new Date('2026-11-27T12:00:00Z');
     const fresh = calculateTrendingScore({
       views: 80000,
@@ -193,7 +194,73 @@ describe('youtube-parser', () => {
       now,
     });
     expect(fresh.trendingScore).toBeGreaterThan(stale.trendingScore);
+    expect(fresh.viewsPerHour).toBe(20000);
     expect(fresh.isRising).toBe(true);
     expect(stale.isRising).toBe(false);
+  });
+
+  it('uses word boundaries for Cebuano detection so substrings like Dubai do not false-match', () => {
+    const nonCebuano = detectLanguagesAndSignals(
+      'Travel vlog in Dubai and Mumbai',
+      'en',
+      ['en'],
+      [],
+    );
+    expect(nonCebuano.languages).toEqual(['en']);
+
+    const cebuano = detectLanguagesAndSignals(
+      'Kaon ta bai sa tindahan',
+      'en',
+      ['en'],
+      [],
+    );
+    expect(cebuano.languages).toContain('ceb');
+    expect(cebuano.discoverySignals.some((s) => s.includes('bai'))).toBe(true);
+  });
+
+  it('preserves curated_watchlist source and creator handle during API enrichment', () => {
+    const now = new Date('2026-11-27T12:00:00Z');
+    const queryMatchMap = new Map([
+      [
+        'watch1',
+        {
+          primaryLanguage: 'ceb',
+          languages: ['ceb'],
+          signals: ['Curated Creator: Vic Desucatan'],
+          source: 'curated_watchlist',
+          handle: '@vicdesucatan',
+          tags: ['#bisaya', '#comedy'],
+        },
+      ],
+    ]);
+
+    const normalized = normalizeYouTubeApiItems(
+      [
+        {
+          id: 'watch1',
+          snippet: {
+            title: 'Bisaya Acoustic Session',
+            channelTitle: 'Vic Desucatan',
+            channelId: 'UCvic123',
+            publishedAt: '2026-11-27T09:00:00Z',
+          },
+          contentDetails: { duration: 'PT40S' },
+          statistics: { viewCount: '9000', likeCount: '600', commentCount: '25' },
+        },
+      ],
+      queryMatchMap,
+      now,
+    );
+
+    expect(normalized).toHaveLength(1);
+    expect(normalized[0]).toMatchObject({
+      source: 'curated_watchlist',
+      creator: {
+        name: 'Vic Desucatan',
+        handle: '@vicdesucatan',
+      },
+    });
+    expect(normalized[0].metrics.viewsPerHour).toBe(3000);
+    expect(normalized[0].tags).toContain('#bisaya');
   });
 });

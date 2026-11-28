@@ -2,17 +2,29 @@ const CEBUANO_MARKERS = [
   'bisaya',
   'cebuano',
   'cebu',
+  'sugbo',
   'vispop',
   'sinulog',
   'davao',
+  'bohol',
+  'dumaguete',
   'bai',
   'kaon',
   'gwapo',
+  'gwapa',
   'nindot',
+  'lingaw',
+  'lami',
+  'sikat',
 ];
 
 const TAGALOG_MARKERS = ['tagalog', 'pinoy', 'manila', 'filipino'];
 const HILIGAYNON_MARKERS = ['hiligaynon', 'ilonggo', 'iloilo', 'bacolod', 'namit'];
+
+function matchesWordMarker(text, marker) {
+  const escaped = marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+}
 
 export function parseEnvFile(content) {
   const result = {};
@@ -113,11 +125,11 @@ export function detectLanguagesAndSignals(
   baseLanguages = ['ceb'],
   baseSignals = [],
 ) {
-  const lower = (text ?? '').toLowerCase();
+  const rawText = text ?? '';
   const languages = new Set([basePrimary, ...baseLanguages]);
   const signals = new Set(baseSignals);
 
-  const cebuanoHits = CEBUANO_MARKERS.filter((marker) => lower.includes(marker));
+  const cebuanoHits = CEBUANO_MARKERS.filter((marker) => matchesWordMarker(rawText, marker));
   if (cebuanoHits.length > 0) {
     languages.add('ceb');
     for (const hit of cebuanoHits.slice(0, 2)) {
@@ -125,11 +137,11 @@ export function detectLanguagesAndSignals(
     }
   }
 
-  if (TAGALOG_MARKERS.some((marker) => lower.includes(marker))) {
+  if (TAGALOG_MARKERS.some((marker) => matchesWordMarker(rawText, marker))) {
     languages.add('tl');
   }
 
-  if (HILIGAYNON_MARKERS.some((marker) => lower.includes(marker))) {
+  if (HILIGAYNON_MARKERS.some((marker) => matchesWordMarker(rawText, marker))) {
     languages.add('hil');
   }
 
@@ -152,25 +164,37 @@ export function calculateTrendingScore({
     ? 168
     : Math.max(1, (now.getTime() - publishedMs) / (1000 * 60 * 60));
 
-  const engagementPoints =
-    Math.log10(Math.max(1, views) + 1) * 10 +
-    Math.log10(Math.max(1, likes) + 1) * 6 +
-    Math.log10(Math.max(1, comments) + 1) * 3;
+  const viewsPerHour = views / ageHours;
+  const engagementRate = views > 0 ? (likes + comments * 2) / views : 0;
 
-  const recencyBonus = Math.max(0, 28 - ageHours * 0.25);
-  const rawScore = Math.round(Math.min(100, Math.max(15, engagementPoints + recencyBonus)));
-  const isRising = ageHours <= 72 && (views >= 1000 || rawScore >= 68);
+  const score =
+    Math.log10(Math.max(1, views) + 1) * 8 +
+    Math.log10(Math.max(1, viewsPerHour) + 1) * 7 +
+    Math.log10(Math.max(1, likes) + 1) * 4 +
+    Math.min(12, engagementRate * 120) +
+    Math.max(0, 26 - ageHours * 0.2);
 
-  return { trendingScore: rawScore, isRising };
+  const rawScore = Math.round(Math.min(100, Math.max(15, score)));
+  const isRising =
+    ageHours <= 72 &&
+    (viewsPerHour >= 80 || (views >= 2000 && engagementRate >= 0.03) || rawScore >= 72);
+
+  return {
+    trendingScore: rawScore,
+    isRising,
+    viewsPerHour: Math.round(viewsPerHour),
+  };
 }
 
 export function normalizeYouTubeApiItems(
   apiItems,
   queryMatchMap = new Map(),
   now = new Date(),
+  options = {},
 ) {
   const results = [];
   const nowIso = now.toISOString();
+  const maxDurationSeconds = options.maxDurationSeconds ?? 180;
 
   for (const item of apiItems ?? []) {
     const id = typeof item?.id === 'string' ? item.id : item?.id?.videoId;
@@ -180,7 +204,7 @@ export function normalizeYouTubeApiItems(
     }
 
     const durationSeconds = parseIsoDuration(item?.contentDetails?.duration);
-    if (durationSeconds !== undefined && durationSeconds > 180) {
+    if (durationSeconds !== undefined && durationSeconds > maxDurationSeconds) {
       continue;
     }
 
@@ -208,7 +232,10 @@ export function normalizeYouTubeApiItems(
     const fallbackTags = (snippet.tags ?? [])
       .slice(0, 3)
       .map((tag) => `#${String(tag).replace(/^#/, '').replace(/\s+/g, '').toLowerCase()}`);
-    const tags = [...new Set([...extractedTags, ...fallbackTags])].slice(0, 5);
+    const tags = [...new Set([...extractedTags, ...(matchMeta.tags ?? []), ...fallbackTags])].slice(
+      0,
+      5,
+    );
 
     const thumbs = snippet.thumbnails ?? {};
     const thumbnailUrl =
@@ -218,7 +245,7 @@ export function normalizeYouTubeApiItems(
       `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
     const publishedAt = snippet.publishedAt ?? nowIso;
-    const { trendingScore, isRising } = calculateTrendingScore({
+    const { trendingScore, isRising, viewsPerHour } = calculateTrendingScore({
       views: views ?? 0,
       likes: likes ?? 0,
       comments: comments ?? 0,
@@ -226,18 +253,23 @@ export function normalizeYouTubeApiItems(
       now,
     });
 
+    const creator = {
+      name: snippet.channelTitle || 'YouTube Creator',
+      url: snippet.channelId
+        ? `https://www.youtube.com/channel/${snippet.channelId}`
+        : undefined,
+    };
+    if (matchMeta.handle) {
+      creator.handle = matchMeta.handle;
+    }
+
     results.push({
       id: `yt-${id}`,
       platform: 'youtube_shorts',
       url: `https://www.youtube.com/shorts/${id}`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
       title: snippet.title,
-      creator: {
-        name: snippet.channelTitle || 'YouTube Creator',
-        url: snippet.channelId
-          ? `https://www.youtube.com/channel/${snippet.channelId}`
-          : undefined,
-      },
+      creator,
       thumbnailUrl,
       primaryLanguage,
       languages,
@@ -246,13 +278,14 @@ export function normalizeYouTubeApiItems(
         views,
         likes,
         comments,
+        ...(views !== undefined ? { viewsPerHour } : {}),
         communityUpvotes: 0,
       },
       trendingScore,
       isRising,
       durationSeconds,
       discoverySignals,
-      source: 'youtube_api',
+      source: matchMeta.source ?? 'youtube_api',
       publishedAt,
       addedAt: nowIso,
     });
@@ -319,7 +352,7 @@ export function parseYouTubeAtomFeed(xml, channelConfig, now = new Date(), maxEn
     const titleTags = extractHashtags(title, 3);
     const tags = [...new Set([...titleTags, ...(channelConfig.tags ?? [])])].slice(0, 5);
 
-    const { trendingScore, isRising } = calculateTrendingScore({
+    const { trendingScore, isRising, viewsPerHour } = calculateTrendingScore({
       views: views ?? 0,
       likes: likes ?? 0,
       comments: 0,
@@ -345,6 +378,7 @@ export function parseYouTubeAtomFeed(xml, channelConfig, now = new Date(), maxEn
       metrics: {
         views,
         likes,
+        ...(views !== undefined ? { viewsPerHour } : {}),
         communityUpvotes: 0,
       },
       trendingScore,

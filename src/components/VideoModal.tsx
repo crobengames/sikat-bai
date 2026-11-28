@@ -175,6 +175,12 @@ export function VideoModal({
                 {formatCompactNumber(video.metrics.views)}
               </strong>{' '}
               views
+              {typeof video.metrics.viewsPerHour === 'number' &&
+                video.metrics.viewsPerHour > 0 && (
+                  <span className="ml-1 text-[11px] opacity-80">
+                    ({formatCompactNumber(video.metrics.viewsPerHour)}/hr)
+                  </span>
+                )}
             </span>
           </div>
           <div className="flex items-center gap-1.5 text-[#666666] dark:text-[#b3b3b3]">

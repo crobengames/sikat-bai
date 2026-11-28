@@ -1,12 +1,27 @@
 import { useEffect } from 'react';
-import { Code2, GitPullRequest, X } from 'lucide-react';
+import { CheckCircle2, Code2, Lock, Radio, ShieldCheck, X } from 'lucide-react';
+import { PLATFORMS } from '../constants/platforms';
+import type { SyncMode } from '../types/video';
+import { formatRelativeDate } from '../utils/format';
+import { PlatformIcon } from './PlatformIcon';
 
-export type InfoModalMode = 'about' | 'submit' | null;
+export type InfoModalMode = 'about' | 'status' | null;
 
 interface InfoModalProps {
   mode: InfoModalMode;
   onClose: () => void;
+  updatedAt?: string | null;
+  syncMode?: SyncMode | null;
+  filteredOutCount?: number;
 }
+
+const SYNC_MODE_DESCRIPTIONS: Record<SyncMode, string> = {
+  youtube_hybrid: 'YouTube Search + Cebuano Watchlist',
+  youtube_api: 'YouTube Data API v3',
+  rss_fallback: 'Keyless YouTube RSS Fallback',
+  curated_only: 'Curated Links Only',
+  sample: 'Sample Demo Data',
+};
 
 const BRAND_SWATCHES = [
   { hex: '#3771c8', label: 'Brand Blue — Primary Brand, Trending & CTAs' },
@@ -15,7 +30,13 @@ const BRAND_SWATCHES = [
   { hex: '#434343', label: 'Brand Charcoal — Borders & Surfaces' },
 ];
 
-export function InfoModal({ mode, onClose }: InfoModalProps) {
+export function InfoModal({
+  mode,
+  onClose,
+  updatedAt,
+  syncMode,
+  filteredOutCount = 0,
+}: InfoModalProps) {
   useEffect(() => {
     if (!mode) {
       return;
@@ -42,7 +63,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-light-border bg-light-card p-6 shadow-2xl dark:border-brand-charcoal dark:bg-dark-card"
+        className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-light-border bg-light-card p-6 shadow-2xl dark:border-brand-charcoal dark:bg-dark-card"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -50,7 +71,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
             {mode === 'about' ? (
               <Code2 className="h-5 w-5 text-brand-blue" aria-hidden="true" />
             ) : (
-              <GitPullRequest className="h-5 w-5 text-brand-green" aria-hidden="true" />
+              <Radio className="h-5 w-5 text-brand-green" aria-hidden="true" />
             )}
             <h2
               id="info-modal-title"
@@ -58,7 +79,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
             >
               {mode === 'about'
                 ? 'About sikat-bai'
-                : 'Submit a Trending Video'}
+                : 'Feed Status & Platform Coverage'}
             </h2>
           </div>
 
@@ -84,10 +105,10 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
               .
             </p>
             <p>
-              It runs at <strong>$0 hosting cost</strong> using Vite, React,
-              TypeScript, Tailwind CSS, and static JSON data files (with
-              automated YouTube Shorts syncing and GitHub-based community
-              submissions coming in Phases 2 &amp; 3).
+              It runs at <strong>$0 operational cost</strong> on GitHub Pages
+              using Vite, React, TypeScript, Tailwind CSS, and static JSON
+              synced automatically every 8 hours with built-in anti-spam and
+              trending-velocity filters.
             </p>
 
             <div className="space-y-2 pt-1">
@@ -113,34 +134,83 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
         ) : (
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-charcoal dark:text-[#d4d4d4]">
             <p>
-              To keep <strong>sikat-bai</strong> 100% free with zero backend
-              databases, community video submissions work through{' '}
-              <strong>GitHub Issues &amp; Pull Requests</strong> (coming in Phase 3).
+              To avoid spam, self-promotion, and broken links,{' '}
+              <strong>sikat-bai</strong> relies on automated discovery rather
+              than open public submission forms.
             </p>
-            <ol className="list-decimal space-y-2 pl-5 text-xs sm:text-sm">
-              <li>
-                Copy the video URL from YouTube Shorts, TikTok, Instagram Reels,
-                Facebook Reels, X, or Threads.
-              </li>
-              <li>
-                Tag the primary language (default:{' '}
-                <code className="rounded bg-black/10 px-1 py-0.5 dark:bg-white/10">
-                  ceb
-                </code>{' '}
-                for Cebuano) and add Bisaya/regional hashtags.
-              </li>
-              <li>
-                Submit via the GitHub Issue template or open a PR updating{' '}
-                <code className="rounded bg-black/10 px-1 py-0.5 dark:bg-white/10">
-                  public/data/videos.json
-                </code>
-                .
-              </li>
-            </ol>
-            <p className="rounded-xl border border-brand-orange/30 bg-brand-orange/10 p-3 text-xs text-brand-orange dark:text-brand-orange-tint">
-              Currently in <strong>Phase 1</strong>: you are browsing sample
-              demo data while the UI and filters are tested.
-            </p>
+
+            {(updatedAt || syncMode || filteredOutCount > 0) && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-brand-green/30 bg-brand-green/10 p-3 text-xs">
+                <ShieldCheck
+                  className="h-4 w-4 shrink-0 text-brand-green dark:text-brand-green-tint"
+                  aria-hidden="true"
+                />
+                <div className="space-y-0.5">
+                  <p className="font-semibold text-[#1f1f1f] dark:text-[#f5f5f5]">
+                    {syncMode ? SYNC_MODE_DESCRIPTIONS[syncMode] : 'Automated Sync'}
+                    {updatedAt ? ` • Updated ${formatRelativeDate(updatedAt)}` : ''}
+                  </p>
+                  <p className="text-[#666666] dark:text-[#b3b3b3]">
+                    Quality filters enforce minimum views, freshness, and a
+                    gambling/scam keyword blocklist
+                    {filteredOutCount > 0
+                      ? ` (${filteredOutCount} low-quality or blocked items filtered on last sync)`
+                      : ''}
+                    .
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <p className="text-xs font-semibold tracking-wide text-[#666666] uppercase dark:text-[#b3b3b3]">
+                Platform Sync Status
+              </p>
+              <div className="space-y-2">
+                {PLATFORMS.map((platform) => {
+                  const isActive = platform.autoSyncStatus === 'active';
+                  return (
+                    <div
+                      key={platform.id}
+                      className="flex items-start justify-between gap-3 rounded-xl border border-light-border bg-light-canvas p-3 text-xs dark:border-brand-charcoal dark:bg-dark-canvas"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <div className="mt-0.5 rounded-lg bg-black/5 p-1.5 text-brand-charcoal dark:bg-white/10 dark:text-[#f5f5f5]">
+                          <PlatformIcon platform={platform.id} className="h-4 w-4" />
+                        </div>
+                        <div>
+                          <p className="font-semibold text-[#1f1f1f] dark:text-[#f5f5f5]">
+                            {platform.name}
+                          </p>
+                          <p className="mt-0.5 text-[#666666] dark:text-[#b3b3b3]">
+                            {platform.syncNote}
+                          </p>
+                        </div>
+                      </div>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          isActive
+                            ? 'bg-brand-green/15 text-brand-green dark:bg-brand-green/25 dark:text-brand-green-tint'
+                            : 'bg-black/5 text-[#666666] dark:bg-white/10 dark:text-[#b3b3b3]'
+                        }`}
+                      >
+                        {isActive ? (
+                          <>
+                            <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                            <span>Live Auto-Sync</span>
+                          </>
+                        ) : (
+                          <>
+                            <Lock className="h-3 w-3" aria-hidden="true" />
+                            <span>API Restricted</span>
+                          </>
+                        )}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         )}
 

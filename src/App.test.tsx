@@ -175,14 +175,22 @@ describe('App', () => {
     ).toHaveAttribute('href', 'https://www.youtube.com/shorts/demo1');
   });
 
-  it('renders live feed status, vertical YouTube iframe embed, and empty-platform CTA', async () => {
+  it('renders live feed status, vertical YouTube iframe embed, and API-restricted status modal', async () => {
     const liveFeed: VideosFeedResponse = {
       updatedAt: '2026-11-27T11:00:00Z',
       isSampleData: false,
-      syncMode: 'rss_fallback',
+      syncMode: 'youtube_hybrid',
+      stats: {
+        filteredOutCount: 3,
+        activeConnectors: ['youtube_shorts'],
+      },
       videos: [
         {
           ...MOCK_FEED.videos[0],
+          metrics: {
+            ...MOCK_FEED.videos[0].metrics,
+            viewsPerHour: 2400,
+          },
           embedUrl: 'https://www.youtube-nocookie.com/embed/demo1',
           thumbnailUrl: 'https://i.ytimg.com/vi/demo1/hqdefault.jpg',
         },
@@ -203,8 +211,10 @@ describe('App', () => {
     render(<App />);
 
     expect(await screen.findByText(/Live Feed/i)).toBeInTheDocument();
-    expect(screen.getByText(/Source: YouTube RSS Fallback/i)).toBeInTheDocument();
+    expect(screen.getByText(/Source: YouTube Search \+ Watchlist/i)).toBeInTheDocument();
     expect(screen.queryByText(/Phase 1 Demo Feed/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /YT Shorts/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Threads/i })).not.toBeInTheDocument();
 
     fireEvent.click(
       screen.getByRole('button', { name: 'Preview Cebuano Midnight Lechon Run' }),
@@ -214,16 +224,15 @@ describe('App', () => {
       'src',
       'https://www.youtube-nocookie.com/embed/demo1',
     );
+    expect(screen.getByText(/2\.4K\/hr/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Close preview modal/i }));
 
-    fireEvent.click(screen.getByRole('button', { name: /Threads/i }));
+    fireEvent.click(screen.getByRole('button', { name: /5 API-restricted/i }));
     expect(
-      screen.getByText(/No live videos for Threads yet/i),
+      screen.getByText(/Feed Status & Platform Coverage/i),
     ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /View All Platforms/i }));
-    expect(
-      screen.getByRole('button', { name: 'Cebuano Midnight Lechon Run' }),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Live Auto-Sync/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/API Restricted/i)).toHaveLength(5);
+    expect(screen.getByText(/3 low-quality or blocked items/i)).toBeInTheDocument();
   });
 });

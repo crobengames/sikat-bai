@@ -1,43 +1,49 @@
 {
-  "updatedAt": "2026-11-27T13:33:29.245Z",
+  "updatedAt": "2026-11-28T09:50:31.346Z",
   "isSampleData": false,
   "syncMode": "rss_fallback",
+  "stats": {
+    "filteredOutCount": 0,
+    "activeConnectors": [
+      "youtube_shorts"
+    ]
+  },
   "videos": [
     {
-      "id": "yt-97uliftRdLA",
+      "id": "yt-rQ4RexO1IGA",
       "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=97uliftRdLA",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/97uliftRdLA",
-      "title": "50 Must Try Malaysia Street Food in Malaysia🇲🇾 Ultimate Sabah Food Tour!",
+      "url": "https://www.youtube.com/watch?v=rQ4RexO1IGA",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/rQ4RexO1IGA",
+      "title": "24 Oras Weekend Livestream: November 28, 2026",
       "creator": {
-        "name": "The Chui Show",
-        "handle": "@TheChuiShow",
-        "url": "https://www.youtube.com/channel/UCJX9p4c81NoZ4_TFME-yY6g"
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
       },
-      "thumbnailUrl": "https://i2.ytimg.com/vi/97uliftRdLA/hqdefault.jpg",
-      "primaryLanguage": "ceb",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/rQ4RexO1IGA/hqdefault.jpg",
+      "primaryLanguage": "tl",
       "languages": [
-        "ceb",
+        "tl",
         "en"
       ],
       "tags": [
-        "#cebufood",
-        "#bisaya",
-        "#cebu"
+        "#tagalog",
+        "#philippines"
       ],
       "metrics": {
-        "views": 70163,
-        "likes": 283,
+        "views": 4470,
+        "likes": 237,
+        "viewsPerHour": 3570,
         "communityUpvotes": 0
       },
-      "trendingScore": 80,
+      "trendingScore": 96,
       "isRising": true,
       "discoverySignals": [
-        "YouTube RSS: @TheChuiShow"
+        "YouTube RSS: @gmanews"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2026-11-25T11:30:45+00:00",
-      "addedAt": "2026-11-27T13:33:27.602Z"
+      "publishedAt": "2026-11-28T08:35:24+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-8DbMhyJDy5s",
@@ -63,18 +69,56 @@
         "#cebu"
       ],
       "metrics": {
-        "views": 506271,
-        "likes": 1522,
+        "views": 515714,
+        "likes": 1548,
+        "viewsPerHour": 3092,
         "communityUpvotes": 0
       },
-      "trendingScore": 77,
+      "trendingScore": 83,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @TheChuiShow"
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-21T11:04:45+00:00",
-      "addedAt": "2026-11-27T13:33:27.602Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-97uliftRdLA",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=97uliftRdLA",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/97uliftRdLA",
+      "title": "50 Must Try Malaysia Street Food in Malaysia🇲🇾 Ultimate Sabah Food Tour!",
+      "creator": {
+        "name": "The Chui Show",
+        "handle": "@TheChuiShow",
+        "url": "https://www.youtube.com/channel/UCJX9p4c81NoZ4_TFME-yY6g"
+      },
+      "thumbnailUrl": "https://i2.ytimg.com/vi/97uliftRdLA/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebufood",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 74491,
+        "likes": 291,
+        "viewsPerHour": 1059,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 82,
+      "isRising": true,
+      "discoverySignals": [
+        "YouTube RSS: @TheChuiShow"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-25T11:30:45+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-ETrDlfpAmeQ",
@@ -100,31 +144,32 @@
         "#cebu"
       ],
       "metrics": {
-        "views": 464544,
-        "likes": 1512,
+        "views": 467406,
+        "likes": 1517,
+        "viewsPerHour": 1967,
         "communityUpvotes": 0
       },
-      "trendingScore": 77,
+      "trendingScore": 82,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @TheChuiShow"
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-18T12:16:08+00:00",
-      "addedAt": "2026-11-27T13:33:27.602Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
-      "id": "yt-_ovJwIJ7W98",
+      "id": "yt-gwzmPihBHpQ",
       "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=_ovJwIJ7W98",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/_ovJwIJ7W98",
-      "title": "TV Patrol Playback | November 27, 2026",
+      "url": "https://www.youtube.com/watch?v=gwzmPihBHpQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/gwzmPihBHpQ",
+      "title": "SOCO: Dalagitang naglayas nang pagalitan umano ng ama, natagpuang wala nang buhay!",
       "creator": {
         "name": "ABS-CBN News",
         "handle": "@ABSCBNNews",
         "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
       },
-      "thumbnailUrl": "https://i4.ytimg.com/vi/_ovJwIJ7W98/hqdefault.jpg",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/gwzmPihBHpQ/hqdefault.jpg",
       "primaryLanguage": "en",
       "languages": [
         "en",
@@ -135,53 +180,19 @@
         "#newsph"
       ],
       "metrics": {
-        "views": 4141,
-        "likes": 40,
+        "views": 1711,
+        "likes": 44,
+        "viewsPerHour": 589,
         "communityUpvotes": 0
       },
-      "trendingScore": 74,
+      "trendingScore": 80,
       "isRising": true,
       "discoverySignals": [
         "YouTube RSS: @ABSCBNNews"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T12:30:06+00:00",
-      "addedAt": "2026-11-27T13:33:29.243Z"
-    },
-    {
-      "id": "yt-VflxVTIuYYc",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=VflxVTIuYYc",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/VflxVTIuYYc",
-      "title": "Edaran - Vic Desucatan (Idana Parody Version)",
-      "creator": {
-        "name": "Vic Desucatan",
-        "handle": "@vicdesucatan",
-        "url": "https://www.youtube.com/channel/UCQLukufDLmwOg5XbODMIuYw"
-      },
-      "thumbnailUrl": "https://i3.ytimg.com/vi/VflxVTIuYYc/hqdefault.jpg",
-      "primaryLanguage": "ceb",
-      "languages": [
-        "ceb"
-      ],
-      "tags": [
-        "#bisaya",
-        "#cebuano",
-        "#comedy"
-      ],
-      "metrics": {
-        "views": 185581,
-        "likes": 638,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 70,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @vicdesucatan"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-10-02T03:48:57+00:00",
-      "addedAt": "2026-11-27T13:33:26.406Z"
+      "publishedAt": "2026-11-28T06:56:14+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-IkqJhuvnyBE",
@@ -207,18 +218,127 @@
         "#cebu"
       ],
       "metrics": {
-        "views": 153169,
-        "likes": 710,
+        "views": 153418,
+        "likes": 712,
+        "viewsPerHour": 459,
         "communityUpvotes": 0
       },
-      "trendingScore": 70,
+      "trendingScore": 72,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @TheChuiShow"
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-14T11:35:53+00:00",
-      "addedAt": "2026-11-27T13:33:27.602Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-W49OL9Po-qs",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=W49OL9Po-qs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/W49OL9Po-qs",
+      "title": "LIVE: Metro Manila traffic situation and updates (Evening Rush Hour) | November 28, 2026",
+      "creator": {
+        "name": "ABS-CBN News",
+        "handle": "@ABSCBNNews",
+        "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
+      },
+      "thumbnailUrl": "https://i4.ytimg.com/vi/W49OL9Po-qs/hqdefault.jpg",
+      "primaryLanguage": "en",
+      "languages": [
+        "en",
+        "tl"
+      ],
+      "tags": [
+        "#philippines",
+        "#newsph"
+      ],
+      "metrics": {
+        "views": 504,
+        "likes": 7,
+        "viewsPerHour": 472,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 71,
+      "isRising": true,
+      "discoverySignals": [
+        "YouTube RSS: @ABSCBNNews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-28T08:46:28+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-VflxVTIuYYc",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=VflxVTIuYYc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/VflxVTIuYYc",
+      "title": "Edaran - Vic Desucatan (Idana Parody Version)",
+      "creator": {
+        "name": "Vic Desucatan",
+        "handle": "@vicdesucatan",
+        "url": "https://www.youtube.com/channel/UCQLukufDLmwOg5XbODMIuYw"
+      },
+      "thumbnailUrl": "https://i3.ytimg.com/vi/VflxVTIuYYc/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#comedy"
+      ],
+      "metrics": {
+        "views": 189148,
+        "likes": 648,
+        "viewsPerHour": 138,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 69,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @vicdesucatan"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-10-02T03:48:57+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-7liiBvsaZCM",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=7liiBvsaZCM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/7liiBvsaZCM",
+      "title": "RECAP - VP Sara Duterte, hindi mag-e-endorso kandidato sa pagka-senador sa 2028 elections | GMA News",
+      "creator": {
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
+      },
+      "thumbnailUrl": "https://i4.ytimg.com/vi/7liiBvsaZCM/hqdefault.jpg",
+      "primaryLanguage": "tl",
+      "languages": [
+        "tl",
+        "en"
+      ],
+      "tags": [
+        "#tagalog",
+        "#philippines"
+      ],
+      "metrics": {
+        "views": 338,
+        "likes": 6,
+        "viewsPerHour": 252,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 68,
+      "isRising": true,
+      "discoverySignals": [
+        "YouTube RSS: @gmanews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-28T08:30:07+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-gXvJOCcOX_w",
@@ -242,11 +362,12 @@
         "#comedy"
       ],
       "metrics": {
-        "views": 154113,
-        "likes": 468,
+        "views": 155656,
+        "likes": 470,
+        "viewsPerHour": 111,
         "communityUpvotes": 0
       },
-      "trendingScore": 69,
+      "trendingScore": 67,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @vicdesucatan",
@@ -254,42 +375,81 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-10-01T01:27:56+00:00",
-      "addedAt": "2026-11-27T13:33:26.406Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
-      "id": "yt-y82iSo5Hcb8",
+      "id": "yt-Czr3aduRfK4",
       "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=y82iSo5Hcb8",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/y82iSo5Hcb8",
-      "title": "Spot Report | DZMM Teleradyo | (27 November 2026)",
+      "url": "https://www.youtube.com/watch?v=Czr3aduRfK4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Czr3aduRfK4",
+      "title": "Ashtine Olviga, naging talent noon sa GMA! (FTWBA) | GMA News",
       "creator": {
-        "name": "ABS-CBN News",
-        "handle": "@ABSCBNNews",
-        "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
       },
-      "thumbnailUrl": "https://i2.ytimg.com/vi/y82iSo5Hcb8/hqdefault.jpg",
-      "primaryLanguage": "en",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/Czr3aduRfK4/hqdefault.jpg",
+      "primaryLanguage": "tl",
       "languages": [
-        "en",
-        "tl"
+        "tl",
+        "en"
       ],
       "tags": [
-        "#philippines",
-        "#newsph"
+        "#tagalog",
+        "#philippines"
       ],
       "metrics": {
-        "views": 1410,
-        "likes": 14,
+        "views": 77,
+        "likes": 3,
+        "viewsPerHour": 77,
         "communityUpvotes": 0
       },
-      "trendingScore": 67,
-      "isRising": true,
+      "trendingScore": 61,
+      "isRising": false,
       "discoverySignals": [
-        "YouTube RSS: @ABSCBNNews"
+        "YouTube RSS: @gmanews"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T13:04:06+00:00",
-      "addedAt": "2026-11-27T13:33:29.243Z"
+      "publishedAt": "2026-11-28T09:00:09+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-hnbRTa4vhww",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=hnbRTa4vhww",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/hnbRTa4vhww",
+      "title": "Detailed 2026 Actual Cost of Living in Cebu City | How much do you really need?",
+      "creator": {
+        "name": "Cebuano101",
+        "handle": "@cebuano101",
+        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/hnbRTa4vhww/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebuano",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 101,
+        "likes": 3,
+        "viewsPerHour": 16,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 55,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @cebuano101",
+        "Keyword: cebu"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-28T03:40:27+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-jG9TtUxDdTU",
@@ -313,31 +473,32 @@
         "#comedy"
       ],
       "metrics": {
-        "views": 15342,
-        "likes": 156,
+        "views": 15348,
+        "likes": 155,
+        "viewsPerHour": 11,
         "communityUpvotes": 0
       },
-      "trendingScore": 56,
+      "trendingScore": 51,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @vicdesucatan"
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-10-01T22:16:46+00:00",
-      "addedAt": "2026-11-27T13:33:26.406Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
-      "id": "yt-xWa8KLldIS8",
+      "id": "yt--K6p-bDBOk4",
       "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=xWa8KLldIS8",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/xWa8KLldIS8",
-      "title": "TV PATROL: Kapamilya stars nagningning sa Tatak Pinoy outfits sa Star Magical Christmas 2026",
+      "url": "https://www.youtube.com/watch?v=-K6p-bDBOk4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/-K6p-bDBOk4",
+      "title": "LIVE: TV Patrol Weekend Livestream | November 28, 2026 Full Episode",
       "creator": {
         "name": "ABS-CBN News",
         "handle": "@ABSCBNNews",
         "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
       },
-      "thumbnailUrl": "https://i1.ytimg.com/vi/xWa8KLldIS8/hqdefault.jpg",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/-K6p-bDBOk4/hqdefault.jpg",
       "primaryLanguage": "en",
       "languages": [
         "en",
@@ -348,18 +509,55 @@
         "#newsph"
       ],
       "metrics": {
-        "views": 182,
-        "likes": 6,
+        "views": 6008,
+        "likes": 89,
+        "viewsPerHour": 39,
         "communityUpvotes": 0
       },
-      "trendingScore": 56,
+      "trendingScore": 51,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @ABSCBNNews"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T13:07:05+00:00",
-      "addedAt": "2026-11-27T13:33:29.243Z"
+      "publishedAt": "2026-11-22T01:05:32+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-Kq2oPJwpzRE",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=Kq2oPJwpzRE",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Kq2oPJwpzRE",
+      "title": "Ashtine Olviga at David Licauco on being together for 'Fight for my Way' (FTWBA) | GMA News",
+      "creator": {
+        "name": "GMA News",
+        "handle": "@gmanews",
+        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
+      },
+      "thumbnailUrl": "https://i4.ytimg.com/vi/Kq2oPJwpzRE/hqdefault.jpg",
+      "primaryLanguage": "tl",
+      "languages": [
+        "tl",
+        "en"
+      ],
+      "tags": [
+        "#tagalog",
+        "#philippines"
+      ],
+      "metrics": {
+        "views": 32,
+        "likes": 0,
+        "viewsPerHour": 32,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 50,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @gmanews"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-28T09:30:10+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-d_fzxVW2wR4",
@@ -383,125 +581,55 @@
         "#comedy"
       ],
       "metrics": {
-        "views": 9736,
+        "views": 9818,
         "likes": 77,
+        "viewsPerHour": 7,
         "communityUpvotes": 0
       },
-      "trendingScore": 52,
+      "trendingScore": 47,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @vicdesucatan"
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-09-28T07:32:17+00:00",
-      "addedAt": "2026-11-27T13:33:26.406Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
-      "id": "yt-g3p5pXrKNSk",
+      "id": "yt-8uQnLqnoQOc",
       "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=g3p5pXrKNSk",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/g3p5pXrKNSk",
-      "title": "TV PATROL: 6 sugatan sa karambola ng 5 sasakyan sa Maco, Davao de Oro",
+      "url": "https://www.youtube.com/watch?v=8uQnLqnoQOc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/8uQnLqnoQOc",
+      "title": "Prosecution spokesperson echoes senator sentiments on defense witnesses",
       "creator": {
         "name": "ABS-CBN News",
         "handle": "@ABSCBNNews",
         "url": "https://www.youtube.com/channel/UCE2606prvXQc_noEqKxVJXA"
       },
-      "thumbnailUrl": "https://i4.ytimg.com/vi/g3p5pXrKNSk/hqdefault.jpg",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/8uQnLqnoQOc/hqdefault.jpg",
       "primaryLanguage": "en",
       "languages": [
         "en",
-        "tl",
-        "ceb"
+        "tl"
       ],
       "tags": [
         "#philippines",
         "#newsph"
       ],
       "metrics": {
-        "views": 86,
-        "likes": 2,
+        "views": 8,
+        "likes": 0,
+        "viewsPerHour": 8,
         "communityUpvotes": 0
       },
-      "trendingScore": 51,
+      "trendingScore": 41,
       "isRising": false,
       "discoverySignals": [
-        "YouTube RSS: @ABSCBNNews",
-        "Keyword: davao"
+        "YouTube RSS: @ABSCBNNews"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T13:04:23+00:00",
-      "addedAt": "2026-11-27T13:33:29.243Z"
-    },
-    {
-      "id": "yt-DaHcym4x2DM",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=DaHcym4x2DM",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/DaHcym4x2DM",
-      "title": "VP Sara, inamin na nangutang ng pera para sa kaniyang mga biyahe, paghahanda... | GMA News",
-      "creator": {
-        "name": "GMA News",
-        "handle": "@gmanews",
-        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
-      },
-      "thumbnailUrl": "https://i1.ytimg.com/vi/DaHcym4x2DM/hqdefault.jpg",
-      "primaryLanguage": "tl",
-      "languages": [
-        "tl",
-        "en"
-      ],
-      "tags": [
-        "#tagalog",
-        "#philippines"
-      ],
-      "metrics": {
-        "views": 31,
-        "likes": 4,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 48,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @gmanews"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T13:11:42+00:00",
-      "addedAt": "2026-11-27T13:33:28.379Z"
-    },
-    {
-      "id": "yt-v-FH5CmsElo",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=v-FH5CmsElo",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/v-FH5CmsElo",
-      "title": "VP Sara Duterte sa pag-attend ni FPRRD sa ICC trial - 'I think it's unfair to demand...| GMA News",
-      "creator": {
-        "name": "GMA News",
-        "handle": "@gmanews",
-        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
-      },
-      "thumbnailUrl": "https://i3.ytimg.com/vi/v-FH5CmsElo/hqdefault.jpg",
-      "primaryLanguage": "tl",
-      "languages": [
-        "tl",
-        "en"
-      ],
-      "tags": [
-        "#tagalog",
-        "#philippines"
-      ],
-      "metrics": {
-        "views": 36,
-        "likes": 3,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 48,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @gmanews"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T13:09:34+00:00",
-      "addedAt": "2026-11-27T13:33:28.379Z"
+      "publishedAt": "2026-11-28T09:39:47+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-ufWA50pCh_w",
@@ -527,161 +655,18 @@
       "metrics": {
         "views": 2553,
         "likes": 46,
+        "viewsPerHour": 0,
         "communityUpvotes": 0
       },
-      "trendingScore": 45,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @artistkocebu",
-        "Keyword: vispop",
-        "Keyword: bai"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2023-08-13T01:00:23+00:00",
-      "addedAt": "2026-11-27T13:33:26.678Z"
-    },
-    {
-      "id": "yt-U8ZEYi3uWHg",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=U8ZEYi3uWHg",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/U8ZEYi3uWHg",
-      "title": "UST officially kicks off Paskuhan season with lighting ceremony | GMA News",
-      "creator": {
-        "name": "GMA News",
-        "handle": "@gmanews",
-        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
-      },
-      "thumbnailUrl": "https://i2.ytimg.com/vi/U8ZEYi3uWHg/hqdefault.jpg",
-      "primaryLanguage": "tl",
-      "languages": [
-        "tl",
-        "en"
-      ],
-      "tags": [
-        "#tagalog",
-        "#philippines"
-      ],
-      "metrics": {
-        "views": 19,
-        "likes": 0,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 43,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @gmanews"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T13:12:01+00:00",
-      "addedAt": "2026-11-27T13:33:28.379Z"
-    },
-    {
-      "id": "yt-AB3uTmTPmCo",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=AB3uTmTPmCo",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/AB3uTmTPmCo",
-      "title": "100+ Adjectives | Learn Basic Bisaya",
-      "creator": {
-        "name": "Cebuano101",
-        "handle": "@cebuano101",
-        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
-      },
-      "thumbnailUrl": "https://i2.ytimg.com/vi/AB3uTmTPmCo/hqdefault.jpg",
-      "primaryLanguage": "ceb",
-      "languages": [
-        "ceb",
-        "en"
-      ],
-      "tags": [
-        "#cebuano",
-        "#bisaya",
-        "#cebu"
-      ],
-      "metrics": {
-        "views": 994,
-        "likes": 29,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 40,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @cebuano101",
-        "Keyword: bisaya"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-10-31T01:30:21+00:00",
-      "addedAt": "2026-11-27T13:33:27.243Z"
-    },
-    {
-      "id": "yt-mjEjrlA2Aec",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=mjEjrlA2Aec",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/mjEjrlA2Aec",
-      "title": "INDAY KO - Leonardo Borres (Vispop 11 Semi-Finalist)",
-      "creator": {
-        "name": "Artist Ko",
-        "handle": "@artistkocebu",
-        "url": "https://www.youtube.com/channel/UCaJaKbv8Ia7Fyg__G5SXrtg"
-      },
-      "thumbnailUrl": "https://i2.ytimg.com/vi/mjEjrlA2Aec/hqdefault.jpg",
-      "primaryLanguage": "ceb",
-      "languages": [
-        "ceb"
-      ],
-      "tags": [
-        "#vispop",
-        "#cebuano",
-        "#bisaya"
-      ],
-      "metrics": {
-        "views": 1063,
-        "likes": 17,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 39,
+      "trendingScore": 38,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @artistkocebu",
         "Keyword: vispop"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2023-08-13T01:00:29+00:00",
-      "addedAt": "2026-11-27T13:33:26.678Z"
-    },
-    {
-      "id": "yt-ztrhRyd3huM",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/shorts/ztrhRyd3huM",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/ztrhRyd3huM",
-      "title": "Kiko Pangilinan, sinabing pinag-uusapan ng DA ang muling pagbebenta ng NFA rice | GMA News",
-      "creator": {
-        "name": "GMA News",
-        "handle": "@gmanews",
-        "url": "https://www.youtube.com/channel/UCqYw-CTd1dU2yGI71sEyqNw"
-      },
-      "thumbnailUrl": "https://i3.ytimg.com/vi/ztrhRyd3huM/hqdefault.jpg",
-      "primaryLanguage": "tl",
-      "languages": [
-        "tl",
-        "en"
-      ],
-      "tags": [
-        "#tagalog",
-        "#philippines"
-      ],
-      "metrics": {
-        "views": 7,
-        "likes": 0,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 39,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @gmanews"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T13:09:59+00:00",
-      "addedAt": "2026-11-27T13:33:28.379Z"
+      "publishedAt": "2023-08-13T01:00:23+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-w1fv_56DKqY",
@@ -707,9 +692,10 @@
       "metrics": {
         "views": 871,
         "likes": 22,
+        "viewsPerHour": 0,
         "communityUpvotes": 0
       },
-      "trendingScore": 38,
+      "trendingScore": 34,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @artistkocebu",
@@ -717,20 +703,20 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2023-08-13T01:00:22+00:00",
-      "addedAt": "2026-11-27T13:33:26.678Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
-      "id": "yt-xYuQiJqysWs",
+      "id": "yt-mjEjrlA2Aec",
       "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=xYuQiJqysWs",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/xYuQiJqysWs",
-      "title": "SALIG LANG - Ramiro Magbitang (Vispop 11 Semi-Finalist)",
+      "url": "https://www.youtube.com/watch?v=mjEjrlA2Aec",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/mjEjrlA2Aec",
+      "title": "INDAY KO - Leonardo Borres (Vispop 11 Semi-Finalist)",
       "creator": {
         "name": "Artist Ko",
         "handle": "@artistkocebu",
         "url": "https://www.youtube.com/channel/UCaJaKbv8Ia7Fyg__G5SXrtg"
       },
-      "thumbnailUrl": "https://i1.ytimg.com/vi/xYuQiJqysWs/hqdefault.jpg",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/mjEjrlA2Aec/hqdefault.jpg",
       "primaryLanguage": "ceb",
       "languages": [
         "ceb"
@@ -741,8 +727,9 @@
         "#bisaya"
       ],
       "metrics": {
-        "views": 499,
-        "likes": 7,
+        "views": 1065,
+        "likes": 17,
+        "viewsPerHour": 0,
         "communityUpvotes": 0
       },
       "trendingScore": 33,
@@ -752,46 +739,8 @@
         "Keyword: vispop"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2023-08-13T01:00:22+00:00",
-      "addedAt": "2026-11-27T13:33:26.678Z"
-    },
-    {
-      "id": "yt-lvUu4srHXhs",
-      "platform": "youtube_shorts",
-      "url": "https://www.youtube.com/watch?v=lvUu4srHXhs",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/lvUu4srHXhs",
-      "title": "How to Conjugate 5 Cebuano Verbs | Think, Forget,  Wash hands, Stop, Continue",
-      "creator": {
-        "name": "Cebuano101",
-        "handle": "@cebuano101",
-        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
-      },
-      "thumbnailUrl": "https://i1.ytimg.com/vi/lvUu4srHXhs/hqdefault.jpg",
-      "primaryLanguage": "ceb",
-      "languages": [
-        "ceb",
-        "en"
-      ],
-      "tags": [
-        "#cebuano",
-        "#bisaya",
-        "#cebu"
-      ],
-      "metrics": {
-        "views": 264,
-        "likes": 8,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 33,
-      "isRising": false,
-      "discoverySignals": [
-        "YouTube RSS: @cebuano101",
-        "Keyword: cebuano",
-        "Keyword: cebu"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-11-23T04:38:22+00:00",
-      "addedAt": "2026-11-27T13:33:27.243Z"
+      "publishedAt": "2023-08-13T01:00:29+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt-E3kA0UDhK-Y",
@@ -816,20 +765,58 @@
         "#cebu"
       ],
       "metrics": {
-        "views": 321,
+        "views": 326,
         "likes": 13,
+        "viewsPerHour": 1,
         "communityUpvotes": 0
       },
-      "trendingScore": 33,
+      "trendingScore": 32,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @cebuano101",
-        "Keyword: cebuano",
-        "Keyword: cebu"
+        "Keyword: cebuano"
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-14T23:00:39+00:00",
-      "addedAt": "2026-11-27T13:33:27.243Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-lvUu4srHXhs",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=lvUu4srHXhs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/lvUu4srHXhs",
+      "title": "How to Conjugate 5 Cebuano Verbs | Think, Forget,  Wash hands, Stop, Continue",
+      "creator": {
+        "name": "Cebuano101",
+        "handle": "@cebuano101",
+        "url": "https://www.youtube.com/channel/UCJzKQW8qJ58R7zKE-FlZM_Q"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/lvUu4srHXhs/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebuano",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 280,
+        "likes": 8,
+        "viewsPerHour": 2,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 31,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @cebuano101",
+        "Keyword: cebuano"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-23T04:38:22+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     },
     {
       "id": "yt--F0xcBtBt0E",
@@ -854,20 +841,57 @@
         "#cebu"
       ],
       "metrics": {
-        "views": 318,
+        "views": 326,
         "likes": 8,
+        "viewsPerHour": 1,
         "communityUpvotes": 0
       },
-      "trendingScore": 32,
+      "trendingScore": 30,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @cebuano101",
-        "Keyword: cebuano",
-        "Keyword: cebu"
+        "Keyword: cebuano"
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-18T12:42:19+00:00",
-      "addedAt": "2026-11-27T13:33:27.243Z"
+      "addedAt": "2026-11-28T09:50:31.346Z"
+    },
+    {
+      "id": "yt-xYuQiJqysWs",
+      "platform": "youtube_shorts",
+      "url": "https://www.youtube.com/watch?v=xYuQiJqysWs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/xYuQiJqysWs",
+      "title": "SALIG LANG - Ramiro Magbitang (Vispop 11 Semi-Finalist)",
+      "creator": {
+        "name": "Artist Ko",
+        "handle": "@artistkocebu",
+        "url": "https://www.youtube.com/channel/UCaJaKbv8Ia7Fyg__G5SXrtg"
+      },
+      "thumbnailUrl": "https://i1.ytimg.com/vi/xYuQiJqysWs/hqdefault.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#vispop",
+        "#cebuano",
+        "#bisaya"
+      ],
+      "metrics": {
+        "views": 500,
+        "likes": 7,
+        "viewsPerHour": 0,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 29,
+      "isRising": false,
+      "discoverySignals": [
+        "YouTube RSS: @artistkocebu",
+        "Keyword: vispop"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2023-08-13T01:00:22+00:00",
+      "addedAt": "2026-11-28T09:50:31.346Z"
     }
   ]
 }

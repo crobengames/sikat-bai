@@ -133,5 +133,5 @@ The UI is a **dark-first media hub** (with a light-mode toggle) designed so vert
 - **Phase 0 (Current Commit):** Initial repository foundation — `README.md`, `.gitignore`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `PROMPT_LOG.md`, `LICENSE`.
 - **Phase 1:** Scaffold Vite + React + TypeScript + Tailwind CSS app with dark/light theme toggle, brand palette, mock Cebuano feed, and platform + language filters.
 - **Phase 2:** Build GitHub Actions data pipeline for YouTube Shorts (using GitHub Actions Secrets) writing normalized static JSON, plus free hosting setup (GitHub Pages / Cloudflare Pages).
-- **Phase 3:** Add GitHub Issue templates / PR validation scripts for community video submissions and curated Cebuano watchlists.
-- **Phase 4:** Expand language presets, refine trending/rising ranking formulas, and add optional pluggable connectors for TikTok, Reels, X, and Threads.
+- **Phase 3:** Upgrade to a **hybrid automated discovery engine** (YouTube Search + curated Cebuano creator watchlist with API stats enrichment), trending velocity & anti-spam quality filters, pluggable connector registry, automated data validation (`npm run validate:data`), and a clean UI hiding empty `(0)` platform tabs in favor of a transparent Feed Status modal.
+- **Phase 4:** Expand pluggable connectors if additional platforms open free discovery APIs (or optional open-API video platforms like Bluesky / Twitch Clips) and refine Cebuano language discovery signals.

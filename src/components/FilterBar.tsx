@@ -1,4 +1,4 @@
-import { ArrowUpDown, Globe, RotateCcw } from 'lucide-react';
+import { ArrowUpDown, Globe, Lock, RotateCcw } from 'lucide-react';
 import { PLATFORMS } from '../constants/platforms';
 import type { LanguageOption, PlatformId, SortOption, VideoItem } from '../types/video';
 import { matchesLanguage } from '../utils/filterVideos';
@@ -16,6 +16,7 @@ interface FilterBarProps {
   filteredCount: number;
   hasActiveFilters: boolean;
   onResetFilters: () => void;
+  onOpenStatus: () => void;
 }
 
 const SORT_OPTIONS: Array<{ value: SortOption; label: string }> = [
@@ -37,10 +38,15 @@ export function FilterBar({
   filteredCount,
   hasActiveFilters,
   onResetFilters,
+  onOpenStatus,
 }: FilterBarProps) {
   const languageScopedVideos = videos.filter((video) =>
     matchesLanguage(video, selectedLanguage),
   );
+  const activePlatforms = PLATFORMS.filter((platform) =>
+    videos.some((video) => video.platform === platform.id),
+  );
+  const inactiveCount = PLATFORMS.length - activePlatforms.length;
 
   return (
     <section
@@ -123,7 +129,7 @@ export function FilterBar({
             <span className="opacity-80">({languageScopedVideos.length})</span>
           </button>
 
-          {PLATFORMS.map((platform) => {
+          {activePlatforms.map((platform) => {
             const count = languageScopedVideos.filter(
               (v) => v.platform === platform.id,
             ).length;
@@ -146,6 +152,18 @@ export function FilterBar({
               </button>
             );
           })}
+
+          {inactiveCount > 0 && (
+            <button
+              type="button"
+              onClick={onOpenStatus}
+              title="See why other platforms are paused"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-light-border px-2.5 py-1.5 text-xs font-medium text-[#666666] transition hover:border-brand-orange hover:text-brand-orange dark:border-brand-charcoal dark:text-[#b3b3b3] dark:hover:border-brand-orange-tint dark:hover:text-brand-orange-tint"
+            >
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              <span>{inactiveCount} API-restricted</span>
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
