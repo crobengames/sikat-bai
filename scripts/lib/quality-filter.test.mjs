@@ -129,6 +129,48 @@ describe('quality-filter', () => {
       reason: 'stale_watchlist_video',
     });
 
+    const rulesWithFbOverride = {
+      ...RULES,
+      maxWatchlistAgeDays: 45,
+      platformOverrides: {
+        facebook_reels: {
+          maxDurationSeconds: 300,
+          maxWatchlistAgeDays: 0,
+        },
+      },
+    };
+    const fbLongerReel = {
+      id: 'fb-215s',
+      platform: 'facebook_reels',
+      source: 'curated_watchlist',
+      title: 'Mika Bisayang Haponesa Vlog Reel',
+      creator: { name: 'Mika Bisayang Haponesa', handle: '@mikabisayanghaponesa' },
+      durationSeconds: 215,
+      metrics: { views: 128000, communityUpvotes: 0 },
+      publishedAt: '2026-06-01T00:00:00Z',
+    };
+    expect(evaluateVideoQuality(fbLongerReel, rulesWithFbOverride, NOW)).toEqual({ ok: true });
+
+    const fbLivestream = {
+      ...fbLongerReel,
+      id: 'fb-stream',
+      durationSeconds: 4000,
+    };
+    expect(evaluateVideoQuality(fbLivestream, rulesWithFbOverride, NOW)).toEqual({
+      ok: false,
+      reason: 'exceeds_max_duration',
+    });
+
+    const yt215s = {
+      ...fbLongerReel,
+      id: 'yt-215s',
+      platform: 'youtube_shorts',
+    };
+    expect(evaluateVideoQuality(yt215s, rulesWithFbOverride, NOW)).toEqual({
+      ok: false,
+      reason: 'exceeds_max_duration',
+    });
+
     const lowViewConnector = {
       id: 'tt-low',
       source: 'connector',

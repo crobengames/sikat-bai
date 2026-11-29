@@ -309,6 +309,45 @@ export function validateSourcesData(sources, validLanguageCodes = ['ceb', 'tl', 
           errors.push(`qualityRules.${field} must be an array of strings.`);
         }
       }
+      if (qr.platformOverrides !== undefined) {
+        if (
+          !qr.platformOverrides ||
+          typeof qr.platformOverrides !== 'object' ||
+          Array.isArray(qr.platformOverrides)
+        ) {
+          errors.push('qualityRules.platformOverrides must be an object.');
+        } else {
+          for (const [platformKey, override] of Object.entries(qr.platformOverrides)) {
+            if (!VALID_PLATFORMS.includes(platformKey)) {
+              errors.push(`qualityRules.platformOverrides has unknown platform "${platformKey}".`);
+              continue;
+            }
+            if (!override || typeof override !== 'object' || Array.isArray(override)) {
+              errors.push(`qualityRules.platformOverrides.${platformKey} must be an object.`);
+              continue;
+            }
+            if (
+              override.maxDurationSeconds !== undefined &&
+              (typeof override.maxDurationSeconds !== 'number' ||
+                override.maxDurationSeconds <= 0 ||
+                override.maxDurationSeconds > 600)
+            ) {
+              errors.push(
+                `qualityRules.platformOverrides.${platformKey}.maxDurationSeconds must be between 1 and 600.`,
+              );
+            }
+            if (
+              override.maxWatchlistAgeDays !== undefined &&
+              (typeof override.maxWatchlistAgeDays !== 'number' ||
+                override.maxWatchlistAgeDays < 0)
+            ) {
+              errors.push(
+                `qualityRules.platformOverrides.${platformKey}.maxWatchlistAgeDays must be >= 0.`,
+              );
+            }
+          }
+        }
+      }
     }
   }
 

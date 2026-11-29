@@ -83,6 +83,12 @@ describe('data-validator', () => {
           maxAgeDays: 21,
           maxWatchlistAgeDays: 45,
           maxDurationSeconds: 180,
+          platformOverrides: {
+            facebook_reels: {
+              maxDurationSeconds: 300,
+              maxWatchlistAgeDays: 0,
+            },
+          },
           blockedKeywords: ['scatter'],
           blockedChannelIds: [],
           blockedChannelHandles: [],
@@ -132,6 +138,9 @@ describe('data-validator', () => {
           minWatchlistViews: 0,
           maxAgeDays: 0,
           maxDurationSeconds: 999,
+          platformOverrides: {
+            unknown_platform: { maxDurationSeconds: 300 },
+          },
           blockedKeywords: 'bad',
           blockedChannelIds: [],
           blockedChannelHandles: [],

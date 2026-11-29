@@ -410,3 +410,29 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `fix: curate Cebuano YouTube watchlist, cap per-creator flood, and move sync to 6h PHT schedule`
+
+---
+
+## Entry #015 — Expand Facebook Reels Watchlist, Support `/p/` & `profile.php?id=` URLs & Add Per-Platform Quality Overrides (2026-11-29)
+
+### Triggering Prompt(s)
+> "youtube and tiktok looks good specialy the variety in there. Facebook however only have 6 and it's not well varied basicaly 3 channels only and how come it ended with 6 I thought we are querying 20 on FB?"
+> "Let's add Mika Bisayang haponesa, can also add girley mindset & family let's also avoid adding the same people that already exist on youtube and tiktok"
+> "https://www.facebook.com/recmargwapo/, https://www.facebook.com/djheart2021/, https://www.facebook.com/p/Mika-Bisayang-haponesa-61556407183380/ btw since I'm directly linking this page how would this affect visibility of new creators in facebook reels?"
+
+### Summary of Changes
+- Added `extractFacebookPageKeys(url)` in `scripts/lib/facebook-parser.mjs` and wired it into `scripts/connectors/facebook-connector.mjs`, `scripts/lib/rolling-archive.mjs`, and `scripts/sync-youtube.mjs` so `/p/<slug>-<id>/`, `profile.php?id=<id>`, `/people/<name>/<id>/`, and standard vanity Facebook URLs match accurately without colliding.
+- Added `qualityRules.platformOverrides` support in `scripts/lib/quality-filter.mjs` (`getEffectiveQualityRules`) and `scripts/lib/data-validator.mjs`, and configured `facebook_reels` in `data/sources.json` with `maxDurationSeconds: 300` (so 3–5 min Cebuano Facebook Reels are accepted while 60+ min livestreams stay blocked) and `maxWatchlistAgeDays: 0` (since `apify/facebook-reels-scraper` returns popular/featured Reels alongside recent ones).
+- Expanded `facebookSources.pages` in `data/sources.json` to 7 live-verified working Cebuano pages (`CDN Digital`, `Page ni Recmar`, `Girley Mindset & Family`, `Mika Bisayang Haponesa`, `Bisayang Hilaw`, `Sugbo.ph`, `Kalami Cebu`) with `resultsLimit: 3` and `maxItemsPerRun: 20` (after testing and dropping 3 restricted/empty candidate pages: `iluvcebu`, `cebuflashreport`, `mycebuph`).
+- Refreshed `public/data/videos.json` (14 varied Facebook Reels — 2 per page across all 7 pages, 33 Cebuano videos total) and added unit tests in `scripts/lib/facebook-parser.test.mjs`, `scripts/lib/quality-filter.test.mjs`, and `scripts/lib/data-validator.test.mjs`.
+
+### Files Affected
+- `data/sources.json`, `public/data/videos.json`
+- `scripts/lib/facebook-parser.mjs`, `scripts/lib/facebook-parser.test.mjs`
+- `scripts/connectors/facebook-connector.mjs`, `scripts/lib/rolling-archive.mjs`, `scripts/sync-youtube.mjs`
+- `scripts/lib/quality-filter.mjs`, `scripts/lib/quality-filter.test.mjs`
+- `scripts/lib/data-validator.mjs`, `scripts/lib/data-validator.test.mjs`
+- `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`feat: expand Cebuano Facebook Reels pages, support /p/ URLs, and add per-platform quality overrides`

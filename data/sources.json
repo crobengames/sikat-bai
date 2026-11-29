@@ -197,8 +197,48 @@
     "actorId": "apify/facebook-reels-scraper",
     "cacheTtlHours": 20,
     "maxItemsPerRun": 20,
-    "resultsLimit": 5,
+    "resultsLimit": 3,
     "pages": [
+      {
+        "url": "https://www.facebook.com/cdndigital",
+        "name": "CDN Digital",
+        "handle": "@cdndigital",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#cebu", "#sugbo", "#newsph"]
+      },
+      {
+        "url": "https://www.facebook.com/recmargwapo/",
+        "name": "Page ni Recmar",
+        "handle": "@recmargwapo",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "tags": ["#bisaya", "#cebuano", "#comedy"]
+      },
+      {
+        "url": "https://www.facebook.com/djheart2021/",
+        "name": "Girley Mindset & Family",
+        "handle": "@djheart2021",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "tags": ["#bisaya", "#cebuano", "#family"]
+      },
+      {
+        "url": "https://www.facebook.com/p/Mika-Bisayang-haponesa-61556407183380/",
+        "name": "Mika Bisayang Haponesa",
+        "handle": "@mikabisayanghaponesa",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#bisaya", "#cebuano", "#bisayanghaponesa"]
+      },
+      {
+        "url": "https://www.facebook.com/bisayanghilaw",
+        "name": "Bisayang Hilaw",
+        "handle": "@bisayanghilaw",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb", "en"],
+        "tags": ["#bisaya", "#cebu", "#visayas"]
+      },
       {
         "url": "https://www.facebook.com/sugboph",
         "name": "Sugbo.ph",
@@ -214,14 +254,6 @@
         "primaryLanguage": "ceb",
         "languages": ["ceb", "en"],
         "tags": ["#cebufood", "#bisaya", "#cebu"]
-      },
-      {
-        "url": "https://www.facebook.com/cdndigital",
-        "name": "CDN Digital",
-        "handle": "@cdndigital",
-        "primaryLanguage": "ceb",
-        "languages": ["ceb", "en"],
-        "tags": ["#cebu", "#sugbo", "#newsph"]
       }
     ]
   },
@@ -238,6 +270,12 @@
     "maxAgeDays": 21,
     "maxWatchlistAgeDays": 45,
     "maxDurationSeconds": 180,
+    "platformOverrides": {
+      "facebook_reels": {
+        "maxDurationSeconds": 300,
+        "maxWatchlistAgeDays": 0
+      }
+    },
     "blockedKeywords": [
       "online casino",
       "scatter",

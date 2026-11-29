@@ -1,6 +1,9 @@
 import { existsSync, readdirSync, statSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
-import { calculateFacebookTrendingScore } from './facebook-parser.mjs';
+import {
+  calculateFacebookTrendingScore,
+  extractFacebookPageKeys,
+} from './facebook-parser.mjs';
 import { DEFAULT_QUALITY_RULES, evaluateVideoQuality } from './quality-filter.mjs';
 import { calculateTikTokBreakoutScore } from './tiktok-parser.mjs';
 import { calculateTrendingScore, mergeAndDeduplicateVideos } from './youtube-parser.mjs';
@@ -30,16 +33,9 @@ function extractCreatorKey(video) {
   if (channelMatch?.[1]) {
     return `channel:${channelMatch[1]}`;
   }
-  try {
-    if (url) {
-      const parsed = new URL(url);
-      const slug = parsed.pathname.split('/').filter(Boolean)[0]?.toLowerCase();
-      if (slug) {
-        return `slug:${slug}`;
-      }
-    }
-  } catch {
-    // Ignore malformed creator URL
+  const fbKeys = extractFacebookPageKeys(url);
+  if (fbKeys.length > 0) {
+    return `slug:${fbKeys[0]}`;
   }
   const name = String(video?.creator?.name ?? '').trim().toLowerCase();
   return name ? `name:${name}` : `id:${video?.id ?? 'unknown'}`;
@@ -54,18 +50,12 @@ function isActiveWatchlistVideo(video, activeWatchlistHandles) {
     return true;
   }
   const handle = normalizeHandle(video?.creator?.handle);
-  if (handle) {
-    return allowedSet.has(handle);
+  if (handle && allowedSet.has(handle)) {
+    return true;
   }
-  const url = String(video?.creator?.url ?? '');
-  if (url) {
-    try {
-      const slug = new URL(url).pathname.split('/').filter(Boolean)[0]?.toLowerCase();
-      if (slug) {
-        return allowedSet.has(slug.replace(/^@/, ''));
-      }
-    } catch {
-      // Ignore malformed URL
+  for (const key of extractFacebookPageKeys(video?.creator?.url)) {
+    if (allowedSet.has(key)) {
+      return true;
     }
   }
   return false;

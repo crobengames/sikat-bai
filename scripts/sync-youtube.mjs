@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ACTIVE_CONNECTORS } from './connectors/registry.mjs';
+import { extractFacebookPageKeys } from './lib/facebook-parser.mjs';
 import { DEFAULT_QUALITY_RULES, isBlockedVideo } from './lib/quality-filter.mjs';
 import {
   DEFAULT_ARCHIVE_RULES,
@@ -66,15 +67,8 @@ function buildActiveWatchlistHandles(sources) {
     if (handle) {
       facebookHandles.add(handle);
     }
-    if (typeof page?.url === 'string') {
-      try {
-        const slug = new URL(page.url).pathname.split('/').filter(Boolean)[0];
-        if (slug) {
-          facebookHandles.add(normalizeHandle(slug));
-        }
-      } catch {
-        // Ignore malformed page URL
-      }
+    for (const key of extractFacebookPageKeys(page?.url)) {
+      facebookHandles.add(key);
     }
   }
 

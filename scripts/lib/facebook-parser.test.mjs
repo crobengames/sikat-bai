@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildFacebookEmbedUrl,
   calculateFacebookTrendingScore,
+  extractFacebookPageKeys,
   extractFacebookReelId,
   normalizeFacebookReelsItems,
   parseMetricCount,
@@ -193,5 +194,52 @@ describe('facebook-parser', () => {
     expect(reel.embedUrl).toBe(
       'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1698139248421380&show_text=false&width=360',
     );
+  });
+
+  it('extracts page keys and matches /p/ and profile.php?id= Facebook page URLs', () => {
+    expect(
+      extractFacebookPageKeys(
+        'https://www.facebook.com/p/Mika-Bisayang-haponesa-61556407183380/',
+      ),
+    ).toEqual(['mika-bisayang-haponesa-61556407183380', '61556407183380']);
+    expect(
+      extractFacebookPageKeys('https://www.facebook.com/profile.php?id=61556407183380'),
+    ).toEqual(['61556407183380']);
+
+    const sourcesWithPUrl = {
+      pages: [
+        {
+          url: 'https://www.facebook.com/p/Mika-Bisayang-haponesa-61556407183380/',
+          name: 'Mika Bisayang Haponesa',
+          handle: '@mikabisayanghaponesa',
+          primaryLanguage: 'ceb',
+          languages: ['ceb', 'en'],
+          tags: ['#bisaya'],
+        },
+      ],
+    };
+
+    const normalized = normalizeFacebookReelsItems(
+      [
+        {
+          inputUrl: 'https://www.facebook.com/p/Mika-Bisayang-haponesa-61556407183380/',
+          shareable_url: 'https://www.facebook.com/reel/1677171693868419',
+          time: '2026-11-25T09:29:45.000Z',
+          playCountRounded: 128000,
+          video: { id: '1677171693868419', playable_duration_in_ms: 191000 },
+          video_owner: {
+            name: 'Mika Bisayang haponesa',
+            url: 'https://www.facebook.com/profile.php?id=61556407183380',
+          },
+        },
+      ],
+      sourcesWithPUrl,
+      NOW,
+      { maxDurationSeconds: 300 },
+    );
+
+    expect(normalized).toHaveLength(1);
+    expect(normalized[0].creator.handle).toBe('@mikabisayanghaponesa');
+    expect(normalized[0].discoverySignals).toContain('Curated Page: Mika Bisayang Haponesa');
   });
 });

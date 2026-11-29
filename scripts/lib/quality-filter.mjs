@@ -9,16 +9,36 @@ export const DEFAULT_QUALITY_RULES = {
   blockedChannelHandles: [],
 };
 
-function mergeRules(rules = {}) {
-  return {
+function mergeRules(rules = {}, platform = null) {
+  const baseOverride =
+    platform &&
+    rules?.platformOverrides &&
+    typeof rules.platformOverrides === 'object' &&
+    rules.platformOverrides[platform] &&
+    typeof rules.platformOverrides[platform] === 'object'
+      ? rules.platformOverrides[platform]
+      : {};
+
+  const combined = {
     ...DEFAULT_QUALITY_RULES,
     ...rules,
-    blockedKeywords: Array.isArray(rules?.blockedKeywords) ? rules.blockedKeywords : [],
-    blockedChannelIds: Array.isArray(rules?.blockedChannelIds) ? rules.blockedChannelIds : [],
-    blockedChannelHandles: Array.isArray(rules?.blockedChannelHandles)
-      ? rules.blockedChannelHandles
+    ...baseOverride,
+  };
+
+  return {
+    ...combined,
+    blockedKeywords: Array.isArray(combined?.blockedKeywords) ? combined.blockedKeywords : [],
+    blockedChannelIds: Array.isArray(combined?.blockedChannelIds)
+      ? combined.blockedChannelIds
+      : [],
+    blockedChannelHandles: Array.isArray(combined?.blockedChannelHandles)
+      ? combined.blockedChannelHandles
       : [],
   };
+}
+
+export function getEffectiveQualityRules(rules = DEFAULT_QUALITY_RULES, platform = null) {
+  return mergeRules(rules, platform);
 }
 
 function normalizeHandle(handle) {
@@ -38,7 +58,7 @@ function extractChannelId(video) {
 }
 
 function getBlockReason(video, rules) {
-  const merged = mergeRules(rules);
+  const merged = mergeRules(rules, video?.platform);
 
   const searchableText = [
     video?.title ?? '',
@@ -89,7 +109,7 @@ export function evaluateVideoQuality(video, rules = DEFAULT_QUALITY_RULES, now =
     return { ok: false, reason: blockReason };
   }
 
-  const merged = mergeRules(rules);
+  const merged = mergeRules(rules, video?.platform);
   const views = video?.metrics?.views ?? 0;
 
   if (video?.source === 'youtube_api' || video?.source === 'connector') {

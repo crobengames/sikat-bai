@@ -44,17 +44,56 @@ function normalizeHandle(handle) {
     .replace(/^@/, '');
 }
 
-function extractPageSlug(url) {
-  if (typeof url !== 'string') {
-    return '';
+export function extractFacebookPageKeys(url) {
+  if (typeof url !== 'string' || !url.trim()) {
+    return [];
   }
   try {
     const parsed = new URL(url);
     const segments = parsed.pathname.split('/').filter(Boolean);
-    return segments.length > 0 ? segments[0].toLowerCase() : '';
+    const keys = [];
+    const seen = new Set();
+    const addKey = (val) => {
+      const clean = String(val ?? '')
+        .trim()
+        .toLowerCase()
+        .replace(/^@/, '');
+      if (clean && !seen.has(clean)) {
+        seen.add(clean);
+        keys.push(clean);
+      }
+    };
+
+    const first = segments[0]?.toLowerCase();
+    if (first === 'profile.php') {
+      const id = parsed.searchParams.get('id');
+      if (id) {
+        addKey(id);
+      }
+    } else if (first === 'p' && segments[1]) {
+      const slug = segments[1];
+      addKey(slug);
+      const idMatch = /-(\d{6,})$/.exec(slug);
+      if (idMatch?.[1]) {
+        addKey(idMatch[1]);
+      }
+    } else if (first === 'people' && segments.length >= 2) {
+      if (segments[2]) {
+        addKey(segments[2]);
+      }
+      addKey(segments[1]);
+    } else if (segments[0]) {
+      addKey(segments[0]);
+    }
+
+    return keys;
   } catch {
-    return '';
+    return [];
   }
+}
+
+function extractPageSlug(url) {
+  return extractFacebookPageKeys(url)[0] ?? '';
 }
 
 export function extractFacebookReelId(item) {
@@ -206,9 +245,10 @@ function findMatchedPage(item, pageMap) {
     item?.ownerUrl,
   ];
   for (const candidate of urlCandidates) {
-    const slug = extractPageSlug(candidate);
-    if (slug && pageMap.has(slug)) {
-      return pageMap.get(slug);
+    for (const key of extractFacebookPageKeys(candidate)) {
+      if (pageMap.has(key)) {
+        return pageMap.get(key);
+      }
     }
   }
 
@@ -239,9 +279,8 @@ export function normalizeFacebookReelsItems(
 
   const pageMap = new Map();
   for (const page of facebookSources?.pages ?? []) {
-    const slug = extractPageSlug(page?.url);
-    if (slug) {
-      pageMap.set(slug, page);
+    for (const key of extractFacebookPageKeys(page?.url)) {
+      pageMap.set(key, page);
     }
     const handleKey = normalizeHandle(page?.handle);
     if (handleKey) {

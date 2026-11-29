@@ -6,8 +6,15 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeFacebookReelsItems } from '../lib/facebook-parser.mjs';
-import { DEFAULT_QUALITY_RULES, filterQualityVideos } from '../lib/quality-filter.mjs';
+import {
+  extractFacebookPageKeys,
+  normalizeFacebookReelsItems,
+} from '../lib/facebook-parser.mjs';
+import {
+  DEFAULT_QUALITY_RULES,
+  filterQualityVideos,
+  getEffectiveQualityRules,
+} from '../lib/quality-filter.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(__dirname, '../..');
@@ -56,15 +63,8 @@ function getAllowedPageSlugs(pages) {
     if (handle) {
       allowed.add(handle);
     }
-    if (typeof page?.url === 'string') {
-      try {
-        const slug = new URL(page.url).pathname.split('/').filter(Boolean)[0];
-        if (slug) {
-          allowed.add(normalizeSlug(slug));
-        }
-      } catch {
-        // Ignore malformed page URL
-      }
+    for (const key of extractFacebookPageKeys(page?.url)) {
+      allowed.add(key);
     }
   }
   return allowed;
@@ -79,17 +79,12 @@ function isAllowedCachedVideo(video, allowedPageSlugs) {
     return true;
   }
   const handle = normalizeSlug(video?.creator?.handle);
-  if (handle) {
-    return allowedPageSlugs.has(handle);
+  if (handle && allowedPageSlugs.has(handle)) {
+    return true;
   }
-  if (typeof video?.creator?.url === 'string') {
-    try {
-      const slug = new URL(video.creator.url).pathname.split('/').filter(Boolean)[0];
-      if (slug) {
-        return allowedPageSlugs.has(normalizeSlug(slug));
-      }
-    } catch {
-      // Ignore malformed creator URL
+  for (const key of extractFacebookPageKeys(video?.creator?.url)) {
+    if (allowedPageSlugs.has(key)) {
+      return true;
     }
   }
   return false;
@@ -369,8 +364,9 @@ export const facebookConnector = {
         return buildFallbackResult(cache, thumbnailsDir, qualityRules, now, allowedPageSlugs);
       }
 
+      const effectiveRules = getEffectiveQualityRules(qualityRules, 'facebook_reels');
       const normalized = normalizeFacebookReelsItems(rawItems, facebookSources, now, {
-        maxDurationSeconds: qualityRules.maxDurationSeconds,
+        maxDurationSeconds: effectiveRules.maxDurationSeconds,
       });
       const filtered = filterQualityVideos(normalized, qualityRules, now);
       const accepted =

@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-29T02:51:41.559Z",
+  "updatedAt": "2026-11-29T03:19:25.293Z",
   "isSampleData": false,
   "syncMode": "multi_platform",
   "stats": {
-    "filteredOutCount": 24,
+    "filteredOutCount": 21,
     "activeConnectors": [
       "youtube_shorts",
       "tiktok",
@@ -454,11 +454,11 @@
         "#newsph"
       ],
       "metrics": {
-        "views": 38000,
-        "viewsPerHour": 2435,
+        "views": 40000,
+        "viewsPerHour": 2489,
         "communityUpvotes": 0
       },
-      "trendingScore": 84,
+      "trendingScore": 85,
       "isRising": true,
       "durationSeconds": 95,
       "discoverySignals": [
@@ -468,7 +468,83 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-28T11:15:14.000Z",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
+      "id": "fb-538509582321134",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/538509582321134",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F538509582321134&show_text=false&width=360",
+      "title": "Facebook Reel by Girley mindset & family",
+      "creator": {
+        "name": "Girley mindset & family",
+        "handle": "@djheart2021",
+        "url": "https://www.facebook.com/djheart2021"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-538509582321134.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#family"
+      ],
+      "metrics": {
+        "views": 39000000,
+        "viewsPerHour": 2193,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 85,
+      "isRising": false,
+      "durationSeconds": 22,
+      "discoverySignals": [
+        "Curated Page: Girley Mindset & Family",
+        "Keyword: bisaya",
+        "Keyword: cebuano"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2024-11-18T02:36:43.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
+      "id": "fb-451128313564445",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/451128313564445",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F451128313564445&show_text=false&width=360",
+      "title": "Facebook Reel by Girley mindset & family",
+      "creator": {
+        "name": "Girley mindset & family",
+        "handle": "@djheart2021",
+        "url": "https://www.facebook.com/djheart2021"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-451128313564445.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#family"
+      ],
+      "metrics": {
+        "views": 47000000,
+        "viewsPerHour": 1248,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 84,
+      "isRising": false,
+      "durationSeconds": 275,
+      "discoverySignals": [
+        "Curated Page: Girley Mindset & Family",
+        "Keyword: bisaya",
+        "Keyword: cebuano"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2022-08-13T06:17:12.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "tt-7709805773328616724",
@@ -513,6 +589,121 @@
       "addedAt": "2026-11-28T11:22:41.312Z"
     },
     {
+      "id": "fb-1540016327558025",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/1540016327558025",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1540016327558025&show_text=false&width=360",
+      "title": "Facebook Reel by Page ni Recmar",
+      "creator": {
+        "name": "Page ni Recmar",
+        "handle": "@recmargwapo",
+        "url": "https://www.facebook.com/recmargwapo"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-1540016327558025.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#comedy"
+      ],
+      "metrics": {
+        "views": 15000000,
+        "viewsPerHour": 3414,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 83,
+      "isRising": false,
+      "durationSeconds": 126,
+      "discoverySignals": [
+        "Curated Page: Page ni Recmar",
+        "Keyword: bisaya",
+        "Keyword: cebuano"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-05-30T01:14:00.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
+      "id": "fb-2132138884009939",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/2132138884009939",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2132138884009939&show_text=false&width=360",
+      "title": "Facebook Reel by Page ni Recmar",
+      "creator": {
+        "name": "Page ni Recmar",
+        "handle": "@recmargwapo",
+        "url": "https://www.facebook.com/recmargwapo"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-2132138884009939.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#comedy"
+      ],
+      "metrics": {
+        "views": 11000000,
+        "viewsPerHour": 2574,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 81,
+      "isRising": false,
+      "durationSeconds": 242,
+      "discoverySignals": [
+        "Curated Page: Page ni Recmar",
+        "Keyword: bisaya",
+        "Keyword: cebuano"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-06-04T02:16:40.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
+      "id": "fb-2979120625769018",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/2979120625769018",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2979120625769018&show_text=false&width=360",
+      "title": "Facebook Reel by Kalami Cebu",
+      "creator": {
+        "name": "Kalami Cebu",
+        "handle": "@kalamicebu",
+        "url": "https://www.facebook.com/KalamiCebu"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-2979120625769018.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebufood",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 3900000,
+        "viewsPerHour": 1718,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 77,
+      "isRising": false,
+      "durationSeconds": 41,
+      "discoverySignals": [
+        "Curated Page: Kalami Cebu",
+        "Keyword: bisaya",
+        "Keyword: cebu"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-08-26T12:50:01.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
       "id": "yt-koceA2Wf0FA",
       "platform": "youtube_shorts",
       "url": "https://www.youtube.com/watch?v=koceA2Wf0FA",
@@ -534,9 +725,9 @@
         "#foodtrip"
       ],
       "metrics": {
-        "views": 25481,
+        "views": 25553,
         "likes": 160,
-        "viewsPerHour": 399,
+        "viewsPerHour": 397,
         "communityUpvotes": 0
       },
       "trendingScore": 76,
@@ -546,7 +737,7 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-26T11:00:18+00:00",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "tt-7708559202884570376",
@@ -592,6 +783,84 @@
       "addedAt": "2026-11-28T11:22:41.312Z"
     },
     {
+      "id": "fb-1677171693868419",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/1677171693868419",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1677171693868419&show_text=false&width=360",
+      "title": "Facebook Reel by Mika Bisayang haponesa",
+      "creator": {
+        "name": "Mika Bisayang haponesa",
+        "handle": "@mikabisayanghaponesa",
+        "url": "https://www.facebook.com/people/Mika-Bisayang-haponesa/61556407183380/"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-1677171693868419.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#bisayanghaponesa"
+      ],
+      "metrics": {
+        "views": 128000,
+        "viewsPerHour": 1425,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 72,
+      "isRising": false,
+      "durationSeconds": 191,
+      "discoverySignals": [
+        "Curated Page: Mika Bisayang Haponesa",
+        "Keyword: bisaya",
+        "Keyword: cebuano"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-25T09:29:45.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
+      "id": "fb-415883337944898",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/415883337944898",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F415883337944898&show_text=false&width=360",
+      "title": "Facebook Reel by Kalami Cebu",
+      "creator": {
+        "name": "Kalami Cebu",
+        "handle": "@kalamicebu",
+        "url": "https://www.facebook.com/KalamiCebu"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-415883337944898.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebufood",
+        "#bisaya",
+        "#cebu"
+      ],
+      "metrics": {
+        "views": 3300000,
+        "viewsPerHour": 149,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 69,
+      "isRising": false,
+      "durationSeconds": 54,
+      "discoverySignals": [
+        "Curated Page: Kalami Cebu",
+        "Keyword: bisaya",
+        "Keyword: cebu"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2024-05-19T00:32:56.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
       "id": "yt-f6eLHEBfq0g",
       "platform": "youtube_shorts",
       "url": "https://www.youtube.com/watch?v=f6eLHEBfq0g",
@@ -615,7 +884,7 @@
       "metrics": {
         "views": 79993,
         "likes": 366,
-        "viewsPerHour": 500,
+        "viewsPerHour": 499,
         "communityUpvotes": 0
       },
       "trendingScore": 69,
@@ -626,7 +895,46 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-22T11:00:16+00:00",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
+      "id": "fb-1459948995725758",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/1459948995725758",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1459948995725758&show_text=false&width=360",
+      "title": "Sugbo.ph — Oh! Caraga · Ipanumpa ko",
+      "creator": {
+        "name": "Sugbo.ph",
+        "handle": "@sugboph",
+        "url": "https://www.facebook.com/sugboph"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-1459948995725758.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebu",
+        "#sugbo",
+        "#bisaya"
+      ],
+      "metrics": {
+        "views": 505,
+        "viewsPerHour": 505,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 68,
+      "isRising": true,
+      "durationSeconds": 32,
+      "discoverySignals": [
+        "Curated Page: Sugbo.ph",
+        "Keyword: bisaya",
+        "Keyword: sugbo"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-29T02:40:49.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "yt-_VXyXrPsSjA",
@@ -653,7 +961,7 @@
       "metrics": {
         "views": 1894,
         "likes": 34,
-        "viewsPerHour": 67,
+        "viewsPerHour": 66,
         "communityUpvotes": 0
       },
       "trendingScore": 68,
@@ -663,7 +971,7 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-27T22:41:38+00:00",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "fb-1905269030460208",
@@ -689,7 +997,7 @@
       ],
       "metrics": {
         "views": 2600,
-        "viewsPerHour": 122,
+        "viewsPerHour": 119,
         "communityUpvotes": 0
       },
       "trendingScore": 65,
@@ -703,6 +1011,45 @@
       "source": "curated_watchlist",
       "publishedAt": "2026-11-28T05:33:04.000Z",
       "addedAt": "2026-11-29T02:51:41.559Z"
+    },
+    {
+      "id": "fb-1173021798394263",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/1173021798394263",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1173021798394263&show_text=false&width=360",
+      "title": "Facebook Reel by Mika Bisayang haponesa",
+      "creator": {
+        "name": "Mika Bisayang haponesa",
+        "handle": "@mikabisayanghaponesa",
+        "url": "https://www.facebook.com/people/Mika-Bisayang-haponesa/61556407183380/"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-1173021798394263.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebuano",
+        "#bisayanghaponesa"
+      ],
+      "metrics": {
+        "views": 200000,
+        "viewsPerHour": 1237,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 65,
+      "isRising": false,
+      "durationSeconds": 19,
+      "discoverySignals": [
+        "Curated Page: Mika Bisayang Haponesa",
+        "Keyword: bisaya",
+        "Keyword: cebuano"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-11-22T09:37:45.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "yt-qtqpLQXw5Hs",
@@ -730,10 +1077,10 @@
       "metrics": {
         "views": 899,
         "likes": 7,
-        "viewsPerHour": 43,
+        "viewsPerHour": 42,
         "communityUpvotes": 0
       },
-      "trendingScore": 62,
+      "trendingScore": 61,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @SugboPH",
@@ -741,7 +1088,46 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-28T06:00:25+00:00",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "addedAt": "2026-11-29T03:19:25.293Z"
+    },
+    {
+      "id": "fb-1021268534271949",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/1021268534271949",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1021268534271949&show_text=false&width=360",
+      "title": "Facebook Reel by Bisayang Hilaw",
+      "creator": {
+        "name": "Bisayang Hilaw",
+        "handle": "@bisayanghilaw",
+        "url": "https://www.facebook.com/bisayanghilaw"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-1021268534271949.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#bisaya",
+        "#cebu",
+        "#visayas"
+      ],
+      "metrics": {
+        "views": 177000,
+        "viewsPerHour": 100,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 57,
+      "isRising": false,
+      "durationSeconds": 49,
+      "discoverySignals": [
+        "Curated Page: Bisayang Hilaw",
+        "Keyword: bisaya",
+        "Keyword: cebu"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2026-09-16T09:40:30.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "yt-YUp2XELugVQ",
@@ -778,85 +1164,46 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-27T08:33:15+00:00",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
-      "id": "fb-2222196061712275",
+      "id": "fb-1029783956514558",
       "platform": "facebook_reels",
-      "url": "https://www.facebook.com/reel/2222196061712275",
-      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2222196061712275&show_text=false&width=360",
-      "title": "Facebook Reel by Kalami Cebu",
+      "url": "https://www.facebook.com/reel/1029783956514558",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1029783956514558&show_text=false&width=360",
+      "title": "Bisayang Hilaw — Enigma · The Rivers Of Belief (Radio Edit)",
       "creator": {
-        "name": "Kalami Cebu",
-        "handle": "@kalamicebu",
-        "url": "https://www.facebook.com/KalamiCebu"
+        "name": "Bisayang Hilaw",
+        "handle": "@bisayanghilaw",
+        "url": "https://www.facebook.com/bisayanghilaw"
       },
-      "thumbnailUrl": "./data/thumbnails/facebook/fb-2222196061712275.jpg",
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-1029783956514558.jpg",
       "primaryLanguage": "ceb",
       "languages": [
         "ceb",
         "en"
       ],
       "tags": [
-        "#cebufood",
         "#bisaya",
-        "#cebu"
+        "#cebu",
+        "#visayas"
       ],
       "metrics": {
-        "views": 1600,
-        "viewsPerHour": 39,
+        "views": 193000,
+        "viewsPerHour": 57,
         "communityUpvotes": 0
       },
       "trendingScore": 56,
       "isRising": false,
-      "durationSeconds": 31,
+      "durationSeconds": 11,
       "discoverySignals": [
-        "Curated Page: Kalami Cebu",
+        "Curated Page: Bisayang Hilaw",
         "Keyword: bisaya",
         "Keyword: cebu"
       ],
       "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T10:11:42.000Z",
-      "addedAt": "2026-11-29T02:51:41.559Z"
-    },
-    {
-      "id": "fb-1133051912877393",
-      "platform": "facebook_reels",
-      "url": "https://www.facebook.com/reel/1133051912877393",
-      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1133051912877393&show_text=false&width=360",
-      "title": "Facebook Reel by Kalami Cebu",
-      "creator": {
-        "name": "Kalami Cebu",
-        "handle": "@kalamicebu",
-        "url": "https://www.facebook.com/KalamiCebu"
-      },
-      "thumbnailUrl": "./data/thumbnails/facebook/fb-1133051912877393.jpg",
-      "primaryLanguage": "ceb",
-      "languages": [
-        "ceb",
-        "en"
-      ],
-      "tags": [
-        "#cebufood",
-        "#bisaya",
-        "#cebu"
-      ],
-      "metrics": {
-        "views": 785,
-        "viewsPerHour": 28,
-        "communityUpvotes": 0
-      },
-      "trendingScore": 55,
-      "isRising": false,
-      "durationSeconds": 50,
-      "discoverySignals": [
-        "Curated Page: Kalami Cebu",
-        "Keyword: bisaya",
-        "Keyword: cebu"
-      ],
-      "source": "curated_watchlist",
-      "publishedAt": "2026-11-27T22:31:01.000Z",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "publishedAt": "2026-07-10T09:38:46.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "yt-FHNJjr24p5g",
@@ -884,10 +1231,10 @@
       "metrics": {
         "views": 265,
         "likes": 1,
-        "viewsPerHour": 17,
+        "viewsPerHour": 16,
         "communityUpvotes": 0
       },
-      "trendingScore": 53,
+      "trendingScore": 52,
       "isRising": false,
       "discoverySignals": [
         "YouTube RSS: @SugboPH",
@@ -896,7 +1243,7 @@
       ],
       "source": "curated_watchlist",
       "publishedAt": "2026-11-28T11:00:34+00:00",
-      "addedAt": "2026-11-29T02:51:41.559Z"
+      "addedAt": "2026-11-29T03:19:25.293Z"
     },
     {
       "id": "tt-7708879610489867534",
@@ -944,6 +1291,45 @@
       "source": "connector",
       "publishedAt": "2026-11-16T21:10:12.000Z",
       "addedAt": "2026-11-28T11:22:41.312Z"
+    },
+    {
+      "id": "fb-2257191414701213",
+      "platform": "facebook_reels",
+      "url": "https://www.facebook.com/reel/2257191414701213",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2257191414701213&show_text=false&width=360",
+      "title": "Facebook Reel by Sugbo.ph",
+      "creator": {
+        "name": "Sugbo.ph",
+        "handle": "@sugboph",
+        "url": "https://www.facebook.com/sugboph"
+      },
+      "thumbnailUrl": "./data/thumbnails/facebook/fb-2257191414701213.jpg",
+      "primaryLanguage": "ceb",
+      "languages": [
+        "ceb",
+        "en"
+      ],
+      "tags": [
+        "#cebu",
+        "#sugbo",
+        "#bisaya"
+      ],
+      "metrics": {
+        "views": 19000,
+        "viewsPerHour": 2,
+        "communityUpvotes": 0
+      },
+      "trendingScore": 38,
+      "isRising": false,
+      "durationSeconds": 18,
+      "discoverySignals": [
+        "Curated Page: Sugbo.ph",
+        "Keyword: bisaya",
+        "Keyword: sugbo"
+      ],
+      "source": "curated_watchlist",
+      "publishedAt": "2025-08-19T05:01:03.000Z",
+      "addedAt": "2026-11-29T03:19:25.293Z"
     }
   ]
 }
