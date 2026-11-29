@@ -436,3 +436,19 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `feat: expand Cebuano Facebook Reels pages, support /p/ URLs, and add per-platform quality overrides`
+
+---
+
+## Entry #016 — Add Rule Requiring Questions Be Answered Before Building or Modifying (2026-11-29)
+
+### Triggering Prompt(s)
+> "I commit what you made simple because it is done. But I want make a new rule. Please do not start building/modifying anything when I still have a question/s. I ask 'btw since I'm directly linking this page how would this affect visibility of new creators in facebook reels?' but you just straight up change the project."
+
+### Summary of Changes
+- Added **Rule 8 ("Answer Questions Before Building or Modifying")** to `AGENTS.md` so all AI agents must answer any open questions from the user and wait for explicit confirmation before editing files or running modifying commands.
+
+### Files Affected
+- `AGENTS.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`docs: add rule requiring agents to answer questions before modifying code`

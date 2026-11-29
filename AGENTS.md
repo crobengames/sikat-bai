@@ -36,3 +36,7 @@ These rules apply to all AI coding agents working inside the `sikat-bai` reposit
 
 ## 7. Verification Before Completion
 - Once application code exists, always run the project's typecheck, build, lint, and tests after your final edit and verify they pass before reporting the task as done.
+
+## 8. Answer Questions Before Building or Modifying
+- **NEVER** start editing files, running modifying commands, or implementing changes when the user's message includes an unanswered question (even if the message also includes links, ideas, or partial instructions).
+- Always answer the user's question(s) first and wait for explicit confirmation before modifying the project.
