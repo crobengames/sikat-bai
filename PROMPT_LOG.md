@@ -452,3 +452,19 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `docs: add rule requiring agents to answer questions before modifying code`
+
+---
+
+## Entry #017 — Add Rule Requiring Pros and Cons When Presenting Options (2026-11-29)
+
+### Triggering Prompt(s)
+> "When presetting an option also tell me the pros and cons so I can make inform decisions"
+
+### Summary of Changes
+- Added **Rule 9 ("Include Pros and Cons When Presenting Options")** to `AGENTS.md` requiring agents to clearly list the pros and cons of each option in plain English whenever presenting choices or trade-offs.
+
+### Files Affected
+- `AGENTS.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`docs: add rule requiring pros and cons when presenting options`

@@ -40,3 +40,6 @@ These rules apply to all AI coding agents working inside the `sikat-bai` reposit
 ## 8. Answer Questions Before Building or Modifying
 - **NEVER** start editing files, running modifying commands, or implementing changes when the user's message includes an unanswered question (even if the message also includes links, ideas, or partial instructions).
 - Always answer the user's question(s) first and wait for explicit confirmation before modifying the project.
+
+## 9. Include Pros and Cons When Presenting Options
+- Whenever presenting choices, recommendations, or trade-offs, clearly list the **pros and cons** of each option in plain English so the maintainer can make an informed decision.
