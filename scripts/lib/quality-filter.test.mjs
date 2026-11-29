@@ -108,11 +108,26 @@ describe('quality-filter', () => {
       id: 'yt-watch',
       source: 'curated_watchlist',
       title: 'Fresh Cebuano Creator Upload',
-      creator: { name: 'Vic Desucatan', handle: '@vicdesucatan' },
+      creator: { name: 'BAI TV', handle: '@BAITVcebu' },
       metrics: { views: 350, communityUpvotes: 0 },
       publishedAt: '2026-11-28T11:30:00Z',
     };
     expect(evaluateVideoQuality(freshWatchlist, RULES, NOW)).toEqual({ ok: true });
+
+    const staleWatchlist = {
+      id: 'yt-watch-old',
+      source: 'curated_watchlist',
+      title: 'Old Inactive Channel Upload',
+      creator: { name: 'BAI TV', handle: '@BAITVcebu' },
+      metrics: { views: 5000, communityUpvotes: 0 },
+      publishedAt: '2026-09-01T00:00:00Z',
+    };
+    expect(
+      evaluateVideoQuality(staleWatchlist, { ...RULES, maxWatchlistAgeDays: 45 }, NOW),
+    ).toEqual({
+      ok: false,
+      reason: 'stale_watchlist_video',
+    });
 
     const lowViewConnector = {
       id: 'tt-low',

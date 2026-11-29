@@ -129,7 +129,7 @@ export function App() {
                 className="h-3.5 w-3.5 text-brand-green dark:text-brand-green-tint"
                 aria-hidden="true"
               />
-              <span>
+              <span title={`Last synced: ${new Date(updatedAt).toLocaleString()}`}>
                 <strong className="text-brand-green dark:text-brand-green-tint">
                   Live Feed
                 </strong>{' '}

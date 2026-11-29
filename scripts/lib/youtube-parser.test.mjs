@@ -216,6 +216,51 @@ describe('youtube-parser', () => {
     );
     expect(cebuano.languages).toContain('ceb');
     expect(cebuano.discoverySignals.some((s) => s.includes('bai'))).toBe(true);
+
+    const tagalogSikatOrPlaceOnly = detectLanguagesAndSignals(
+      'Sikat na artista nasa Cebu at Davao ngayon',
+      'tl',
+      ['tl'],
+      [],
+    );
+    expect(tagalogSikatOrPlaceOnly.languages).toEqual(['tl']);
+    expect(tagalogSikatOrPlaceOnly.languages).not.toContain('ceb');
+  });
+
+  it('prefers /shorts/ entries when parsing Atom RSS feeds with preferShorts enabled', () => {
+    const now = new Date('2026-11-27T12:00:00Z');
+    const mixedXml = `<?xml version="1.0" encoding="UTF-8"?>
+      <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
+        <entry>
+          <yt:videoId>longVlog1</yt:videoId>
+          <title>20 Minute Full Vlog</title>
+          <link rel="alternate" href="https://www.youtube.com/watch?v=longVlog1"/>
+          <published>2026-11-27T10:00:00+00:00</published>
+        </entry>
+        <entry>
+          <yt:videoId>shortClip1</yt:videoId>
+          <title>Quick Bisaya Short</title>
+          <link rel="alternate" href="https://www.youtube.com/shorts/shortClip1"/>
+          <published>2026-11-27T09:00:00+00:00</published>
+        </entry>
+      </feed>`;
+
+    const parsed = parseYouTubeAtomFeed(
+      mixedXml,
+      {
+        handle: '@baitvcebu',
+        name: 'BAI TV',
+        primaryLanguage: 'ceb',
+        languages: ['ceb'],
+      },
+      now,
+      3,
+      { preferShorts: true },
+    );
+
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].id).toBe('yt-shortClip1');
+    expect(parsed[0].url).toBe('https://www.youtube.com/shorts/shortClip1');
   });
 
   it('preserves curated_watchlist source and creator handle during API enrichment', () => {

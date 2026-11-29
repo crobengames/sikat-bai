@@ -220,4 +220,62 @@ describe('facebook-connector', () => {
     expect(result.videos).toHaveLength(1);
     expect(result.videos[0].thumbnailUrl).toBeUndefined();
   });
+
+  it('filters out cached watchlist videos from removed Facebook pages immediately', async () => {
+    const { cacheFilePath, thumbnailsDir } = makeTempPaths();
+    mkdirSync(join(cacheFilePath, '..'), { recursive: true });
+    writeFileSync(
+      cacheFilePath,
+      JSON.stringify({
+        fetchedAt: '2026-11-28T10:00:00Z',
+        actorId: 'apify/facebook-reels-scraper',
+        videos: [
+          {
+            id: 'fb-1690132629510778',
+            platform: 'facebook_reels',
+            url: 'https://www.facebook.com/reel/1690132629510778',
+            title: 'Active Sugbo Reel',
+            creator: { name: 'Sugbo.ph', handle: '@sugboph' },
+            primaryLanguage: 'ceb',
+            languages: ['ceb'],
+            tags: ['#cebu'],
+            metrics: { views: 15000, communityUpvotes: 0 },
+            trendingScore: 82,
+            source: 'curated_watchlist',
+            publishedAt: '2026-11-28T05:00:00Z',
+            addedAt: '2026-11-28T10:00:00Z',
+          },
+          {
+            id: 'fb-999000111222333',
+            platform: 'facebook_reels',
+            url: 'https://www.facebook.com/reel/999000111222333',
+            title: 'Removed Page Reel',
+            creator: { name: 'The Chui Show', handle: '@TheChuiShow' },
+            primaryLanguage: 'ceb',
+            languages: ['ceb'],
+            tags: ['#cebu'],
+            metrics: { views: 90000, communityUpvotes: 0 },
+            trendingScore: 95,
+            source: 'curated_watchlist',
+            publishedAt: '2026-11-28T05:00:00Z',
+            addedAt: '2026-11-28T10:00:00Z',
+          },
+        ],
+      }),
+    );
+
+    const fetchMock = vi.fn();
+    const result = await facebookConnector.fetchVideos({
+      sources: SAMPLE_SOURCES,
+      apifyToken: 'secret-apify-token',
+      now: NOW,
+      cacheFilePath,
+      thumbnailsDir,
+      fetchImpl: fetchMock,
+    });
+
+    expect(result.fromCache).toBe(true);
+    expect(result.videos.map((v) => v.id)).toEqual(['fb-1690132629510778']);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });

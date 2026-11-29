@@ -42,6 +42,49 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
+function normalizeHandle(value) {
+  return String(value ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/^@/, '');
+}
+
+function buildActiveWatchlistHandles(sources) {
+  const youtubeHandles = new Set(
+    (sources?.youtubeRssChannels ?? [])
+      .map((ch) => normalizeHandle(ch?.handle))
+      .filter(Boolean),
+  );
+  const tiktokHandles = new Set(
+    (sources?.tiktokSources?.profiles ?? [])
+      .map((p) => normalizeHandle(p?.handle))
+      .filter(Boolean),
+  );
+  const facebookHandles = new Set();
+  for (const page of sources?.facebookSources?.pages ?? []) {
+    const handle = normalizeHandle(page?.handle);
+    if (handle) {
+      facebookHandles.add(handle);
+    }
+    if (typeof page?.url === 'string') {
+      try {
+        const slug = new URL(page.url).pathname.split('/').filter(Boolean)[0];
+        if (slug) {
+          facebookHandles.add(normalizeHandle(slug));
+        }
+      } catch {
+        // Ignore malformed page URL
+      }
+    }
+  }
+
+  return {
+    youtube_shorts: youtubeHandles,
+    tiktok: tiktokHandles,
+    facebook_reels: facebookHandles,
+  };
+}
+
 async function main() {
   loadLocalEnv();
 
@@ -113,12 +156,15 @@ async function main() {
     }
   }
 
+  const activeWatchlistHandles = buildActiveWatchlistHandles(sources);
+
   const archiveResult = mergeWithRollingArchive({
     freshVideos: fetchedVideos,
     archivedVideos,
     curatedVideos: safeCuratedVideos,
     archiveRules,
     qualityRules,
+    activeWatchlistHandles,
     now,
   });
 

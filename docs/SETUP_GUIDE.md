@@ -1,6 +1,6 @@
 # Setup Guide — Live Sync & GitHub Pages Hosting (\$0)
 
-Follow these steps once to publish **`sikat-bai`** on GitHub Pages and enable automatic **YouTube Shorts** updates every 8 hours (with zero bot commits in Fork!).
+Follow these steps once to publish **`sikat-bai`** on GitHub Pages and enable automatic **YouTube Shorts** updates every 6 hours (5 AM, 11 AM, 5 PM, and 11 PM PHT — with zero bot commits in Fork!).
 
 ---
 
@@ -88,7 +88,7 @@ Because Instagram Reels, X, and Threads do not offer free open discovery APIs, t
    - **Secret:** paste your Apify token *(one token activates both TikTok and Facebook Reels)*
 4. *(Optional for local testing)* Paste the same token after `APIFY_API_TOKEN=` inside your local `.env` file, then run `npm.cmd run sync:videos`.
 5. **How both stay inside the \$5/month free tier:**
-   - Even though GitHub Actions runs every 8 hours for YouTube Shorts, both Apify connectors cache results for **20 hours** (`cacheTtlHours: 20` in `data/sources.json`) so Apify is only called roughly **once per day**.
+   - Even though GitHub Actions runs every 6 hours for YouTube Shorts (5 AM, 11 AM, 5 PM, 11 PM PHT), both Apify connectors cache results for **20 hours** (`cacheTtlHours: 20` in `data/sources.json`) so Apify is only called roughly **once per day**.
    - Daily caps are set to **20 Facebook Reels/day** (`maxItemsPerRun: 20` across verified public Cebuano Pages) and **12 TikTok items/day** (`maxItemsPerRun: 12`), totaling roughly **\$3.80/month** combined (inside the **\$5/month** free allowance).
    - If you want an immediate manual refresh outside the 20-hour window, open GitHub **Actions** → **Sync Videos & Deploy to GitHub Pages** → **Run workflow** and check **Bypass 20h TikTok cache** or **Bypass 20h Facebook Reels cache**.
    - If free monthly credits ever run out, `sikat-bai` automatically falls back to cached items (up to 7 days) and continues updating YouTube Shorts normally.

@@ -118,9 +118,10 @@ export function InfoModal({
             </p>
             <p>
               It runs at <strong>$0 operational cost</strong> on GitHub Pages
-              using Vite, React, TypeScript, Tailwind CSS, and static JSON
-              synced automatically every 8 hours with built-in anti-spam and
-              trending-velocity filters.
+              using Vite, React, TypeScript, Tailwind CSS, and static JSON.
+              YouTube Shorts syncs automatically every 6 hours (5 AM, 11 AM,
+              5 PM, 11 PM PHT, best-effort via GitHub Actions), while TikTok
+              and Facebook Reels refresh roughly daily.
             </p>
 
             <div className="space-y-2 pt-1">
@@ -163,12 +164,13 @@ export function InfoModal({
                     {updatedAt ? ` • Updated ${formatRelativeDate(updatedAt)}` : ''}
                   </p>
                   <p className="text-[#666666] dark:text-[#b3b3b3]">
-                    Quality filters enforce minimum views, freshness, and a
-                    gambling/scam keyword blocklist
+                    Quality filters enforce minimum views, freshness, creator
+                    diversity, and a gambling/scam keyword blocklist
                     {filteredOutCount > 0
                       ? ` (${filteredOutCount} low-quality or blocked items filtered on last sync)`
                       : ''}
-                    .
+                    . Scheduled GitHub Actions runs are best-effort and may
+                    start a few minutes after the target hour.
                   </p>
                 </div>
               </div>

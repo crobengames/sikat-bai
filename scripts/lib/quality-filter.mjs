@@ -2,6 +2,7 @@ export const DEFAULT_QUALITY_RULES = {
   minSearchViews: 1000,
   minWatchlistViews: 0,
   maxAgeDays: 21,
+  maxWatchlistAgeDays: 0,
   maxDurationSeconds: 180,
   blockedKeywords: [],
   blockedChannelIds: [],
@@ -105,12 +106,19 @@ export function evaluateVideoQuality(video, rules = DEFAULT_QUALITY_RULES, now =
     if (views < merged.minSearchViews) {
       return { ok: false, reason: 'below_min_search_views' };
     }
-  } else if (
-    video?.source === 'curated_watchlist' &&
-    merged.minWatchlistViews > 0 &&
-    views < merged.minWatchlistViews
-  ) {
-    return { ok: false, reason: 'below_min_watchlist_views' };
+  } else if (video?.source === 'curated_watchlist') {
+    if (merged.maxWatchlistAgeDays > 0 && video.publishedAt) {
+      const publishedMs = new Date(video.publishedAt).getTime();
+      if (!Number.isNaN(publishedMs)) {
+        const ageDays = (now.getTime() - publishedMs) / (1000 * 60 * 60 * 24);
+        if (ageDays > merged.maxWatchlistAgeDays) {
+          return { ok: false, reason: 'stale_watchlist_video' };
+        }
+      }
+    }
+    if (merged.minWatchlistViews > 0 && views < merged.minWatchlistViews) {
+      return { ok: false, reason: 'below_min_watchlist_views' };
+    }
   }
 
   return { ok: true };

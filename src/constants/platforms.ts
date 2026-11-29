@@ -22,7 +22,8 @@ export const PLATFORMS: PlatformMeta[] = [
     badgeColor: '#3771c8',
     embedNote: 'Supports official iframe embeds when a live YouTube video ID is connected.',
     autoSyncStatus: 'active',
-    syncNote: 'Automated every 8 hours using YouTube Search + our Cebuano creator watchlist.',
+    syncNote:
+      'Automated every 6 hours (5 AM, 11 AM, 5 PM, 11 PM PHT) using YouTube Search + our Cebuano creator watchlist.',
   },
   {
     id: 'tiktok',

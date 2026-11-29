@@ -4,52 +4,123 @@
       "query": "#bisaya #shorts",
       "primaryLanguage": "ceb",
       "languages": ["ceb"],
+      "order": "viewCount",
       "signals": ["#bisaya", "YouTube Shorts search"]
     },
     {
       "query": "#cebuano #shorts",
       "primaryLanguage": "ceb",
       "languages": ["ceb"],
+      "order": "viewCount",
       "signals": ["#cebuano", "YouTube Shorts search"]
     },
     {
-      "query": "#cebu #shorts",
-      "primaryLanguage": "ceb",
-      "languages": ["ceb", "en"],
-      "signals": ["#cebu", "YouTube Shorts search"]
-    },
-    {
-      "query": "bisaya comedy OR vispop #shorts",
+      "query": "#bisdak OR #bisayangdako #shorts",
       "primaryLanguage": "ceb",
       "languages": ["ceb"],
-      "signals": ["Bisaya/Vispop query", "YouTube Shorts search"]
+      "order": "viewCount",
+      "signals": ["#bisdak", "YouTube Shorts search"]
+    },
+    {
+      "query": "bisaya comedy OR bisaya vlog #shorts",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "order": "relevance",
+      "publishedAfterDays": 7,
+      "signals": ["Fresh Bisaya discovery", "YouTube Shorts search"]
+    },
+    {
+      "query": "cebu food OR kaon ta bai #shorts",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "order": "viewCount",
+      "signals": ["Cebuano food discovery", "YouTube Shorts search"]
+    },
+    {
+      "query": "vispop OR bisaya song #shorts",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb"],
+      "order": "viewCount",
+      "signals": ["Vispop/Bisaya music", "YouTube Shorts search"]
     },
     {
       "query": "#tagalog #shorts philippines",
       "primaryLanguage": "tl",
       "languages": ["tl"],
+      "order": "viewCount",
       "signals": ["#tagalog", "YouTube Shorts search"]
     },
     {
       "query": "#hiligaynon OR #ilonggo #shorts",
       "primaryLanguage": "hil",
       "languages": ["hil"],
+      "order": "viewCount",
       "signals": ["#hiligaynon", "YouTube Shorts search"]
     },
     {
       "query": "#philippines #shorts viral",
       "primaryLanguage": "en",
       "languages": ["en"],
+      "order": "viewCount",
       "signals": ["PH English Shorts", "YouTube Shorts search"]
     }
   ],
   "youtubeRssChannels": [
     {
-      "handle": "@vicdesucatan",
-      "name": "Vic Desucatan",
+      "handle": "@HaydolFoodTrip",
+      "name": "Haydol Food Trip",
       "primaryLanguage": "ceb",
       "languages": ["ceb"],
+      "tags": ["#cebufood", "#bisaya", "#foodtrip"]
+    },
+    {
+      "handle": "@BAITVcebu",
+      "name": "BAI TV",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebu", "#bisaya", "#baitv"]
+    },
+    {
+      "handle": "@DavaoConyoOfficial",
+      "name": "Davao Conyo",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#bisaya", "#comedy", "#davaoconyo"]
+    },
+    {
+      "handle": "@AlMoralde",
+      "name": "Al Moralde",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#bisaya", "#cebu", "#comedy"]
+    },
+    {
+      "handle": "@MedyoMaldito",
+      "name": "Medyo Maldito",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
       "tags": ["#bisaya", "#cebuano", "#comedy"]
+    },
+    {
+      "handle": "@ChitoSamontina",
+      "name": "Chito Samontina",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#bisaya", "#cebuano", "#comedy"]
+    },
+    {
+      "handle": "@SugboPH",
+      "name": "Sugbo.ph",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebu", "#sugbo", "#bisaya"]
+    },
+    {
+      "handle": "@KalamiCebu",
+      "name": "Kalami Cebu",
+      "primaryLanguage": "ceb",
+      "languages": ["ceb", "en"],
+      "tags": ["#cebufood", "#bisaya", "#cebu"]
     },
     {
       "handle": "@artistkocebu",
@@ -57,34 +128,6 @@
       "primaryLanguage": "ceb",
       "languages": ["ceb"],
       "tags": ["#vispop", "#cebuano", "#bisaya"]
-    },
-    {
-      "handle": "@cebuano101",
-      "name": "Cebuano101",
-      "primaryLanguage": "ceb",
-      "languages": ["ceb", "en"],
-      "tags": ["#cebuano", "#bisaya", "#cebu"]
-    },
-    {
-      "handle": "@TheChuiShow",
-      "name": "The Chui Show",
-      "primaryLanguage": "ceb",
-      "languages": ["ceb", "en"],
-      "tags": ["#cebufood", "#bisaya", "#cebu"]
-    },
-    {
-      "handle": "@gmanews",
-      "name": "GMA Integrated News",
-      "primaryLanguage": "tl",
-      "languages": ["tl", "en"],
-      "tags": ["#tagalog", "#philippines"]
-    },
-    {
-      "handle": "@ABSCBNNews",
-      "name": "ABS-CBN News",
-      "primaryLanguage": "en",
-      "languages": ["en", "tl"],
-      "tags": ["#philippines", "#newsph"]
     }
   ],
   "tiktokSources": {
@@ -173,14 +216,6 @@
         "tags": ["#cebufood", "#bisaya", "#cebu"]
       },
       {
-        "url": "https://www.facebook.com/TheChuiShow",
-        "name": "The Chui Show",
-        "handle": "@TheChuiShow",
-        "primaryLanguage": "ceb",
-        "languages": ["ceb", "en"],
-        "tags": ["#cebufood", "#bisaya", "#cebu"]
-      },
-      {
         "url": "https://www.facebook.com/cdndigital",
         "name": "CDN Digital",
         "handle": "@cdndigital",
@@ -194,12 +229,14 @@
     "enabled": true,
     "retentionDays": 14,
     "maxPerPlatform": 60,
+    "maxPerCreator": 2,
     "maxTotalVideos": 180
   },
   "qualityRules": {
-    "minSearchViews": 1000,
+    "minSearchViews": 500,
     "minWatchlistViews": 0,
     "maxAgeDays": 21,
+    "maxWatchlistAgeDays": 45,
     "maxDurationSeconds": 180,
     "blockedKeywords": [
       "online casino",

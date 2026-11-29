@@ -34,8 +34,8 @@ export function useFeedData() {
     setState((prev) => ({ ...prev, isLoading: true, error: null }));
     try {
       const [videosRes, languagesRes] = await Promise.all([
-        fetch('./data/videos.json'),
-        fetch('./data/languages.json'),
+        fetch('./data/videos.json', { cache: 'no-cache' }),
+        fetch('./data/languages.json', { cache: 'no-cache' }),
       ]);
 
       if (!videosRes.ok || !languagesRes.ok) {

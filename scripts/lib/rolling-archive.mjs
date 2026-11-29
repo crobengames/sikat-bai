@@ -9,8 +9,67 @@ export const DEFAULT_ARCHIVE_RULES = {
   enabled: true,
   retentionDays: 14,
   maxPerPlatform: 60,
+  maxPerCreator: 0,
   maxTotalVideos: 180,
 };
+
+function normalizeHandle(handle) {
+  return String(handle ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/^@/, '');
+}
+
+function extractCreatorKey(video) {
+  const handle = normalizeHandle(video?.creator?.handle);
+  if (handle) {
+    return `handle:${handle}`;
+  }
+  const url = String(video?.creator?.url ?? '');
+  const channelMatch = /\/channel\/(UC[a-zA-Z0-9_-]+)/.exec(url);
+  if (channelMatch?.[1]) {
+    return `channel:${channelMatch[1]}`;
+  }
+  try {
+    if (url) {
+      const parsed = new URL(url);
+      const slug = parsed.pathname.split('/').filter(Boolean)[0]?.toLowerCase();
+      if (slug) {
+        return `slug:${slug}`;
+      }
+    }
+  } catch {
+    // Ignore malformed creator URL
+  }
+  const name = String(video?.creator?.name ?? '').trim().toLowerCase();
+  return name ? `name:${name}` : `id:${video?.id ?? 'unknown'}`;
+}
+
+function isActiveWatchlistVideo(video, activeWatchlistHandles) {
+  if (video?.source !== 'curated_watchlist' || !activeWatchlistHandles) {
+    return true;
+  }
+  const allowedSet = activeWatchlistHandles[video.platform];
+  if (!(allowedSet instanceof Set)) {
+    return true;
+  }
+  const handle = normalizeHandle(video?.creator?.handle);
+  if (handle) {
+    return allowedSet.has(handle);
+  }
+  const url = String(video?.creator?.url ?? '');
+  if (url) {
+    try {
+      const slug = new URL(url).pathname.split('/').filter(Boolean)[0]?.toLowerCase();
+      if (slug) {
+        return allowedSet.has(slug.replace(/^@/, ''));
+      }
+    } catch {
+      // Ignore malformed URL
+    }
+  }
+  return false;
+}
 
 function normalizeUrlForDedup(url) {
   return String(url ?? '')
@@ -100,6 +159,7 @@ export function mergeWithRollingArchive({
   curatedVideos = [],
   archiveRules = DEFAULT_ARCHIVE_RULES,
   qualityRules = DEFAULT_QUALITY_RULES,
+  activeWatchlistHandles = null,
   now = new Date(),
 }) {
   const rules = {
@@ -153,6 +213,11 @@ export function mergeWithRollingArchive({
         continue;
       }
 
+      if (!isActiveWatchlistVideo(video, activeWatchlistHandles)) {
+        filteredCount += 1;
+        continue;
+      }
+
       seenArchiveIds.add(video.id);
       seenArchiveUrls.add(normUrl);
       survivingArchived.push(rescoreArchivedVideo(video, now));
@@ -177,10 +242,27 @@ export function mergeWithRollingArchive({
       }
       return (Date.parse(b.publishedAt ?? '') || 0) - (Date.parse(a.publishedAt ?? '') || 0);
     });
-    if (list.length > rules.maxPerPlatform) {
-      cappedCount += list.length - rules.maxPerPlatform;
+
+    let creatorFiltered = list;
+    if (rules.maxPerCreator > 0) {
+      const creatorCounts = new Map();
+      creatorFiltered = [];
+      for (const video of list) {
+        const key = extractCreatorKey(video);
+        const count = creatorCounts.get(key) ?? 0;
+        if (count >= rules.maxPerCreator) {
+          cappedCount += 1;
+          continue;
+        }
+        creatorCounts.set(key, count + 1);
+        creatorFiltered.push(video);
+      }
     }
-    platformCapped.push(...list.slice(0, rules.maxPerPlatform));
+
+    if (creatorFiltered.length > rules.maxPerPlatform) {
+      cappedCount += creatorFiltered.length - rules.maxPerPlatform;
+    }
+    platformCapped.push(...creatorFiltered.slice(0, rules.maxPerPlatform));
   }
 
   platformCapped.sort((a, b) => (b.trendingScore ?? 0) - (a.trendingScore ?? 0));

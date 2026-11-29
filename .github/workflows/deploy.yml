@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
   schedule:
-    # Runs every 8 hours (00:00, 08:00, 16:00 UTC / 08:00, 16:00, 00:00 PHT)
-    - cron: '0 */8 * * *'
+    # Runs every 6 hours at :07 UTC (05:07, 11:07, 17:07, 23:07 PHT / GMT+8)
+    # Offset from :00 UTC to avoid GitHub Actions top-of-the-hour queue delays.
+    # TikTok & Facebook Reels keep their 20h cache TTL (~daily Apify sync).
+    - cron: '7 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
       force_tiktok_sync:

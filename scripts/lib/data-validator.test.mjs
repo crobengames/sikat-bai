@@ -26,7 +26,13 @@ describe('data-validator', () => {
     const valid = validateSourcesData(
       {
         youtubeQueries: [
-          { query: '#bisaya #shorts', primaryLanguage: 'ceb', languages: ['ceb'] },
+          {
+            query: '#bisaya #shorts',
+            primaryLanguage: 'ceb',
+            languages: ['ceb'],
+            order: 'viewCount',
+            publishedAfterDays: 7,
+          },
         ],
         youtubeRssChannels: [
           {
@@ -68,12 +74,14 @@ describe('data-validator', () => {
           enabled: true,
           retentionDays: 14,
           maxPerPlatform: 60,
+          maxPerCreator: 2,
           maxTotalVideos: 180,
         },
         qualityRules: {
           minSearchViews: 1000,
           minWatchlistViews: 0,
           maxAgeDays: 21,
+          maxWatchlistAgeDays: 45,
           maxDurationSeconds: 180,
           blockedKeywords: ['scatter'],
           blockedChannelIds: [],
@@ -86,7 +94,9 @@ describe('data-validator', () => {
 
     const invalid = validateSourcesData(
       {
-        youtubeQueries: [{ query: '', primaryLanguage: 'xx', languages: ['xx'] }],
+        youtubeQueries: [
+          { query: '', primaryLanguage: 'xx', languages: ['xx'], order: 'bad', publishedAfterDays: 99 },
+        ],
         youtubeRssChannels: [{ name: 'No Handle', primaryLanguage: 'ceb', languages: ['ceb'] }],
         tiktokSources: {
           enabled: 'yes',

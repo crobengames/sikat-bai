@@ -382,3 +382,31 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `feat: add 14-day rolling feed archive with score decay and caps across all platforms`
+
+---
+
+## Entry #014 — Fix YouTube Cebuano Watchlist, Creator Discovery & 6-Hour PHT Schedule (2026-11-29)
+
+### Triggering Prompt(s)
+> "Youtube feed is wrong this need to be adjusted. For example the channels on the watchlist are not cebuano content creators. the current feed is now full of thecHUISHOW in the default Cebuano filter. The live feed also says it was update 9h ago but youtube update every 8 hours right."
+> *(Follow-up clarifications: remove `@TheChuiShow`, `@cebuano101`, `@vicdesucatan`, `@gmanews`, and `@ABSCBNNews`; add `@HaydolFoodTrip` and Cebuano/Bisaya creators; prioritize new creator discovery; update YouTube sync to every 6 hours starting 5:00 AM GMT+8 / PHT.)*
+
+### Summary of Changes
+- Replaced non-Cebuano channels (`@TheChuiShow`, `@cebuano101`, `@vicdesucatan`, `@gmanews`, `@ABSCBNNews`) in `data/sources.json` (`youtubeRssChannels` and `facebookSources.pages`) with authentic Cebuano/Bisaya creators (`@HaydolFoodTrip`, `@BAITVcebu`, `@DavaoConyoOfficial`, `@AlMoralde`, `@MedyoMaldito`, `@ChitoSamontina`, `@SugboPH`, `@KalamiCebu`, `@artistkocebu`), tuned Cebuano discovery queries (`minSearchViews: 500`, `order`, `publishedAfterDays`), and enabled `maxPerCreator: 2` and `maxWatchlistAgeDays: 45`.
+- Tightened Cebuano language detection in `scripts/lib/youtube-parser.mjs` (removed ambiguous `"sikat"` and stopped place-only words like `"cebu"`/`"davao"` from tagging non-Cebuano videos as `ceb`), added `/shorts/` preference in Atom RSS fallback parsing, and updated `scripts/connectors/youtube-connector.mjs` to scan 15 RSS entries per channel and tag open-search discoveries as `'New Creator Discovery'`.
+- Added per-creator diversity capping (`maxPerCreator`) and immediate pruning of removed watchlist channels in `scripts/lib/rolling-archive.mjs`, `scripts/sync-youtube.mjs`, and `scripts/connectors/facebook-connector.mjs`, plus `maxWatchlistAgeDays` in `scripts/lib/quality-filter.mjs` and schema validation in `scripts/lib/data-validator.mjs`.
+- Updated `.github/workflows/deploy.yml` cron to `'7 3,9,15,21 * * *'` (every 6 hours at `05:07`, `11:07`, `17:07`, `23:07` PHT / GMT+8 to avoid `:00` UTC queue congestion), added `{ cache: 'no-cache' }` in `src/hooks/useFeedData.ts`, added a local-timestamp hover tooltip in `src/App.tsx`, and updated schedule copy in `src/components/InfoModal.tsx`, `src/constants/platforms.ts`, and `docs/SETUP_GUIDE.md`.
+- Refreshed `public/data/videos.json` and added unit test coverage across parser, quality filter, rolling archive, Facebook connector, and data validator tests.
+
+### Files Affected
+- `data/sources.json`, `public/data/videos.json`, `.github/workflows/deploy.yml`
+- `scripts/lib/youtube-parser.mjs`, `scripts/lib/youtube-parser.test.mjs`
+- `scripts/connectors/youtube-connector.mjs`, `scripts/connectors/facebook-connector.mjs`, `scripts/connectors/facebook-connector.test.mjs`
+- `scripts/lib/quality-filter.mjs`, `scripts/lib/quality-filter.test.mjs`
+- `scripts/lib/rolling-archive.mjs`, `scripts/lib/rolling-archive.test.mjs`
+- `scripts/lib/data-validator.mjs`, `scripts/lib/data-validator.test.mjs`, `scripts/sync-youtube.mjs`
+- `src/hooks/useFeedData.ts`, `src/App.tsx`, `src/components/InfoModal.tsx`, `src/constants/platforms.ts`
+- `docs/SETUP_GUIDE.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`fix: curate Cebuano YouTube watchlist, cap per-creator flood, and move sync to 6h PHT schedule`

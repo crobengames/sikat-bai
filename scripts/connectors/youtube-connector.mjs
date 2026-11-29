@@ -10,6 +10,15 @@ const REQUEST_HEADERS = {
   Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,application/json',
 };
 
+const VALID_SEARCH_ORDERS = new Set(['viewCount', 'relevance', 'date']);
+
+function normalizeHandle(handle) {
+  return String(handle ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/^@/, '');
+}
+
 async function resolveChannelId(channel) {
   if (channel.channelId) {
     return channel.channelId;
@@ -30,9 +39,10 @@ async function resolveChannelId(channel) {
   return extractChannelIdFromHtml(html);
 }
 
-async function fetchRssWatchlistEntries(channels, now, maxEntries = 4) {
+async function fetchRssWatchlistEntries(channels, now, maxEntries = 15, options = {}) {
   const parsedVideos = [];
   const entriesByVideoId = new Map();
+  const resolvedChannelIds = new Set();
 
   for (const channel of channels) {
     try {
@@ -41,6 +51,7 @@ async function fetchRssWatchlistEntries(channels, now, maxEntries = 4) {
         console.warn(`Could not find channel ID for ${channel.handle ?? channel.name}`);
         continue;
       }
+      resolvedChannelIds.add(channelId);
       const rssRes = await fetch(
         `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`,
         { headers: REQUEST_HEADERS },
@@ -50,7 +61,7 @@ async function fetchRssWatchlistEntries(channels, now, maxEntries = 4) {
         continue;
       }
       const xml = await rssRes.text();
-      const parsed = parseYouTubeAtomFeed(xml, channel, now, maxEntries);
+      const parsed = parseYouTubeAtomFeed(xml, channel, now, maxEntries, options);
       for (const item of parsed) {
         const rawVideoId = item.id.replace(/^yt-/, '');
         entriesByVideoId.set(rawVideoId, { channel, item });
@@ -64,19 +75,45 @@ async function fetchRssWatchlistEntries(channels, now, maxEntries = 4) {
     }
   }
 
-  return { parsedVideos, entriesByVideoId };
+  return { parsedVideos, entriesByVideoId, resolvedChannelIds };
 }
 
-async function fetchSearchMatches(apiKey, queries) {
-  const publishedAfter = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+function selectFallbackRssVideos(parsedVideos, maxPerChannel = 3) {
+  const byCreator = new Map();
+  for (const video of parsedVideos) {
+    const key = normalizeHandle(video.creator?.handle) || video.creator?.name || 'unknown';
+    const list = byCreator.get(key) ?? [];
+    list.push(video);
+    byCreator.set(key, list);
+  }
+
+  const selected = [];
+  for (const list of byCreator.values()) {
+    const shortsOnly = list.filter((video) => video.url?.includes('/shorts/'));
+    const chosen = shortsOnly.length > 0 ? shortsOnly : list;
+    selected.push(...chosen.slice(0, maxPerChannel));
+  }
+  return selected;
+}
+
+async function fetchSearchMatches(apiKey, queries, now = new Date()) {
   const queryMatchMap = new Map();
 
   for (const entry of queries) {
+    const days =
+      typeof entry.publishedAfterDays === 'number' && entry.publishedAfterDays > 0
+        ? entry.publishedAfterDays
+        : 14;
+    const publishedAfter = new Date(
+      now.getTime() - days * 24 * 60 * 60 * 1000,
+    ).toISOString();
+    const order = VALID_SEARCH_ORDERS.has(entry.order) ? entry.order : 'viewCount';
+
     const params = new URLSearchParams({
       part: 'snippet',
       type: 'video',
       videoDuration: 'short',
-      order: 'viewCount',
+      order,
       regionCode: 'PH',
       maxResults: '10',
       publishedAfter,
@@ -103,6 +140,7 @@ async function fetchSearchMatches(apiKey, queries) {
           languages: entry.languages ?? ['ceb'],
           signals: [...(entry.signals ?? ['YouTube Shorts search'])],
           source: 'youtube_api',
+          channelId: item?.snippet?.channelId,
         });
       }
     }
@@ -153,10 +191,10 @@ export const youtubeConnector = {
         console.log(
           'YOUTUBE_API_KEY detected. Running hybrid YouTube Search + Cebuano Watchlist sync...',
         );
-        const queryMatchMap = await fetchSearchMatches(apiKey, queries);
+        const queryMatchMap = await fetchSearchMatches(apiKey, queries, now);
         const searchIdsCount = queryMatchMap.size;
 
-        rssCache = await fetchRssWatchlistEntries(channels, now, 4);
+        rssCache = await fetchRssWatchlistEntries(channels, now, 15);
         let watchlistOnlyCount = 0;
 
         for (const [videoId, { channel }] of rssCache.entriesByVideoId.entries()) {
@@ -180,6 +218,16 @@ export const youtubeConnector = {
               handle: channel.handle,
               tags: channel.tags ?? [],
             });
+          }
+        }
+
+        for (const [videoId, meta] of queryMatchMap.entries()) {
+          if (
+            meta.source === 'youtube_api' &&
+            !rssCache.entriesByVideoId.has(videoId) &&
+            (!meta.channelId || !rssCache.resolvedChannelIds.has(meta.channelId))
+          ) {
+            meta.signals = [...new Set([...(meta.signals ?? []), 'New Creator Discovery'])];
           }
         }
 
@@ -222,14 +270,16 @@ export const youtubeConnector = {
       console.log('No YOUTUBE_API_KEY configured. Using keyless YouTube RSS channel fallback...');
     }
 
-    const rssResult = rssCache ?? (await fetchRssWatchlistEntries(channels, now, 4));
-    const filteredRss = filterQualityVideos(rssResult.parsedVideos, qualityRules, now);
+    const fallbackVideos = rssCache
+      ? selectFallbackRssVideos(rssCache.parsedVideos, 3)
+      : (await fetchRssWatchlistEntries(channels, now, 3, { preferShorts: true })).parsedVideos;
+    const filteredRss = filterQualityVideos(fallbackVideos, qualityRules, now);
 
     return {
       videos: filteredRss.accepted,
       syncMode: filteredRss.accepted.length > 0 ? 'rss_fallback' : 'curated_only',
       stats: {
-        rawCount: rssResult.parsedVideos.length,
+        rawCount: fallbackVideos.length,
         acceptedCount: filteredRss.accepted.length,
         rejectedCount: filteredRss.rejectedCount,
         reasonCounts: filteredRss.reasonCounts,

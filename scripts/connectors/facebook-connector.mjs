@@ -42,22 +42,83 @@ function readCacheSafe(cacheFilePath) {
   }
 }
 
-function hydrateCachedVideos(cachedVideos, thumbnailsDir, qualityRules, now) {
-  const hydrated = (cachedVideos ?? []).map((video) => {
-    if (
-      typeof video?.thumbnailUrl === 'string' &&
-      video.thumbnailUrl.startsWith(LOCAL_THUMB_PREFIX) &&
-      thumbnailsDir
-    ) {
-      const filename = video.thumbnailUrl.slice(LOCAL_THUMB_PREFIX.length);
-      if (!existsSync(join(thumbnailsDir, filename))) {
-        const copy = { ...video };
-        delete copy.thumbnailUrl;
-        return copy;
+function normalizeSlug(value) {
+  return String(value ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/^@/, '');
+}
+
+function getAllowedPageSlugs(pages) {
+  const allowed = new Set();
+  for (const page of pages ?? []) {
+    const handle = normalizeSlug(page?.handle);
+    if (handle) {
+      allowed.add(handle);
+    }
+    if (typeof page?.url === 'string') {
+      try {
+        const slug = new URL(page.url).pathname.split('/').filter(Boolean)[0];
+        if (slug) {
+          allowed.add(normalizeSlug(slug));
+        }
+      } catch {
+        // Ignore malformed page URL
       }
     }
-    return video;
-  });
+  }
+  return allowed;
+}
+
+function isAllowedCachedVideo(video, allowedPageSlugs) {
+  if (
+    video?.source !== 'curated_watchlist' ||
+    !(allowedPageSlugs instanceof Set) ||
+    allowedPageSlugs.size === 0
+  ) {
+    return true;
+  }
+  const handle = normalizeSlug(video?.creator?.handle);
+  if (handle) {
+    return allowedPageSlugs.has(handle);
+  }
+  if (typeof video?.creator?.url === 'string') {
+    try {
+      const slug = new URL(video.creator.url).pathname.split('/').filter(Boolean)[0];
+      if (slug) {
+        return allowedPageSlugs.has(normalizeSlug(slug));
+      }
+    } catch {
+      // Ignore malformed creator URL
+    }
+  }
+  return false;
+}
+
+function hydrateCachedVideos(
+  cachedVideos,
+  thumbnailsDir,
+  qualityRules,
+  now,
+  allowedPageSlugs = null,
+) {
+  const hydrated = (cachedVideos ?? [])
+    .filter((video) => isAllowedCachedVideo(video, allowedPageSlugs))
+    .map((video) => {
+      if (
+        typeof video?.thumbnailUrl === 'string' &&
+        video.thumbnailUrl.startsWith(LOCAL_THUMB_PREFIX) &&
+        thumbnailsDir
+      ) {
+        const filename = video.thumbnailUrl.slice(LOCAL_THUMB_PREFIX.length);
+        if (!existsSync(join(thumbnailsDir, filename))) {
+          const copy = { ...video };
+          delete copy.thumbnailUrl;
+          return copy;
+        }
+      }
+      return video;
+    });
 
   return filterQualityVideos(hydrated, qualityRules, now);
 }
@@ -125,7 +186,13 @@ async function cacheThumbnailsLocally(videos, thumbnailsDir, fetchImpl) {
   return updatedVideos;
 }
 
-function buildFallbackResult(cache, thumbnailsDir, qualityRules, now) {
+function buildFallbackResult(
+  cache,
+  thumbnailsDir,
+  qualityRules,
+  now,
+  allowedPageSlugs = null,
+) {
   if (!cache?.fetchedAt || !Array.isArray(cache.videos) || cache.videos.length === 0) {
     return {
       videos: [],
@@ -148,7 +215,13 @@ function buildFallbackResult(cache, thumbnailsDir, qualityRules, now) {
     };
   }
 
-  const filtered = hydrateCachedVideos(cache.videos, thumbnailsDir, qualityRules, now);
+  const filtered = hydrateCachedVideos(
+    cache.videos,
+    thumbnailsDir,
+    qualityRules,
+    now,
+    allowedPageSlugs,
+  );
   return {
     videos: filtered.accepted,
     syncMode: filtered.accepted.length > 0 ? 'facebook_cached' : null,
@@ -202,6 +275,7 @@ export const facebookConnector = {
       ...DEFAULT_QUALITY_RULES,
       ...(sources?.qualityRules ?? {}),
     };
+    const allowedPageSlugs = getAllowedPageSlugs(pages);
 
     const cache = readCacheSafe(cacheFilePath);
     const cacheTtlHours = Number(facebookSources.cacheTtlHours ?? 20);
@@ -218,7 +292,13 @@ export const facebookConnector = {
       Array.isArray(cache.videos) &&
       cache.videos.length > 0
     ) {
-      const filtered = hydrateCachedVideos(cache.videos, thumbnailsDir, qualityRules, now);
+      const filtered = hydrateCachedVideos(
+        cache.videos,
+        thumbnailsDir,
+        qualityRules,
+        now,
+        allowedPageSlugs,
+      );
       console.log(
         `Facebook Reels daily cache is fresh (${cacheAgeHours.toFixed(1)}h < ${cacheTtlHours}h). Reusing ${filtered.accepted.length} cached Reels.`,
       );
@@ -238,7 +318,7 @@ export const facebookConnector = {
     const token = (apifyToken ?? process.env.APIFY_API_TOKEN ?? '').trim();
     if (!token) {
       console.log('No APIFY_API_TOKEN configured. Skipping Facebook Reels Apify sync.');
-      return buildFallbackResult(cache, thumbnailsDir, qualityRules, now);
+      return buildFallbackResult(cache, thumbnailsDir, qualityRules, now, allowedPageSlugs);
     }
 
     const actorId = facebookSources.actorId || 'apify/facebook-reels-scraper';
@@ -280,13 +360,13 @@ export const facebookConnector = {
             `Facebook Reels Apify sync failed (HTTP ${res.status}): ${errorText.slice(0, 140)}`,
           );
         }
-        return buildFallbackResult(cache, thumbnailsDir, qualityRules, now);
+        return buildFallbackResult(cache, thumbnailsDir, qualityRules, now, allowedPageSlugs);
       }
 
       const rawItems = await res.json();
       if (!Array.isArray(rawItems)) {
         console.warn('Facebook Reels Apify sync returned an unexpected non-array payload.');
-        return buildFallbackResult(cache, thumbnailsDir, qualityRules, now);
+        return buildFallbackResult(cache, thumbnailsDir, qualityRules, now, allowedPageSlugs);
       }
 
       const normalized = normalizeFacebookReelsItems(rawItems, facebookSources, now, {
@@ -334,7 +414,7 @@ export const facebookConnector = {
       console.warn(
         `Facebook Reels Apify sync unavailable (${err instanceof Error ? err.message : 'unknown error'}). Falling back gracefully.`,
       );
-      return buildFallbackResult(cache, thumbnailsDir, qualityRules, now);
+      return buildFallbackResult(cache, thumbnailsDir, qualityRules, now, allowedPageSlugs);
     }
   },
 };

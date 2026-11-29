@@ -277,4 +277,66 @@ describe('rolling-archive', () => {
     expect(videos[0].thumbnailUrl).toBe('./data/thumbnails/tiktok/tt-keep.webp');
     expect(videos[2].thumbnailUrl).toBeUndefined();
   });
+
+  it('enforces maxPerCreator cap per platform and prunes removed watchlist channels immediately', () => {
+    const creatorAVideos = [1, 2, 3].map((idx) =>
+      makeVideo({
+        id: `yt-a-${idx}`,
+        url: `https://www.youtube.com/shorts/a${idx}`,
+        title: `Creator A Short ${idx}`,
+        creator: { name: 'Haydol Food Trip', handle: '@HaydolFoodTrip' },
+        metrics: { views: 40000 - idx * 5000, likes: 1000, communityUpvotes: 0 },
+        trendingScore: 95 - idx,
+        publishedAt: '2026-11-28T10:00:00Z',
+        addedAt: '2026-11-28T10:00:00Z',
+      }),
+    );
+
+    const creatorBVideo = makeVideo({
+      id: 'yt-b-1',
+      url: 'https://www.youtube.com/shorts/b1',
+      title: 'Creator B Short',
+      creator: { name: 'BAI TV', handle: '@BAITVcebu' },
+      metrics: { views: 500, likes: 20, communityUpvotes: 0 },
+      trendingScore: 55,
+      publishedAt: '2026-11-26T09:00:00Z',
+      addedAt: '2026-11-26T09:00:00Z',
+    });
+
+    const removedWatchlistVideo = makeVideo({
+      id: 'yt-removed-chui',
+      url: 'https://www.youtube.com/shorts/chui1',
+      title: 'Manila Sisig Vlog',
+      creator: { name: 'The Chui Show', handle: '@TheChuiShow' },
+      metrics: { views: 500000, likes: 20000, communityUpvotes: 0 },
+      trendingScore: 99,
+      publishedAt: '2026-11-28T08:00:00Z',
+      addedAt: '2026-11-28T08:00:00Z',
+    });
+
+    const result = mergeWithRollingArchive({
+      freshVideos: creatorAVideos,
+      archivedVideos: [creatorBVideo, removedWatchlistVideo],
+      curatedVideos: [],
+      archiveRules: {
+        enabled: true,
+        retentionDays: 14,
+        maxPerPlatform: 60,
+        maxPerCreator: 2,
+        maxTotalVideos: 180,
+      },
+      qualityRules: QUALITY_RULES,
+      activeWatchlistHandles: {
+        youtube_shorts: new Set(['haydolfoodtrip', 'baitvcebu']),
+      },
+      now: NOW,
+    });
+
+    const ids = result.videos.map((v) => v.id);
+    expect(ids).toEqual(['yt-a-1', 'yt-a-2', 'yt-b-1']);
+    expect(ids).not.toContain('yt-a-3');
+    expect(ids).not.toContain('yt-removed-chui');
+    expect(result.stats.cappedCount).toBe(1);
+    expect(result.stats.filteredCount).toBe(1);
+  });
 });

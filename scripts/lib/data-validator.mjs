@@ -89,6 +89,17 @@ export function validateSourcesData(sources, validLanguageCodes = ['ceb', 'tl', 
       if (!Array.isArray(q?.languages) || q.languages.some((c) => !allowedLangs.has(c))) {
         errors.push(`youtubeQueries[${index}] has invalid "languages" entries.`);
       }
+      if (q?.order !== undefined && !['viewCount', 'relevance', 'date'].includes(q.order)) {
+        errors.push(`youtubeQueries[${index}] has invalid order "${q.order}".`);
+      }
+      if (
+        q?.publishedAfterDays !== undefined &&
+        (typeof q.publishedAfterDays !== 'number' ||
+          q.publishedAfterDays < 1 ||
+          q.publishedAfterDays > 60)
+      ) {
+        errors.push(`youtubeQueries[${index}].publishedAfterDays must be between 1 and 60.`);
+      }
     }
   }
 
@@ -251,6 +262,12 @@ export function validateSourcesData(sources, validLanguageCodes = ['ceb', 'tl', 
         errors.push('archiveRules.maxPerPlatform must be between 1 and 500.');
       }
       if (
+        ar.maxPerCreator !== undefined &&
+        (typeof ar.maxPerCreator !== 'number' || ar.maxPerCreator < 1 || ar.maxPerCreator > 20)
+      ) {
+        errors.push('archiveRules.maxPerCreator must be between 1 and 20.');
+      }
+      if (
         typeof ar.maxTotalVideos !== 'number' ||
         ar.maxTotalVideos < 1 ||
         ar.maxTotalVideos > 1000
@@ -273,6 +290,12 @@ export function validateSourcesData(sources, validLanguageCodes = ['ceb', 'tl', 
       }
       if (typeof qr.maxAgeDays !== 'number' || qr.maxAgeDays <= 0) {
         errors.push('qualityRules.maxAgeDays must be a number > 0.');
+      }
+      if (
+        qr.maxWatchlistAgeDays !== undefined &&
+        (typeof qr.maxWatchlistAgeDays !== 'number' || qr.maxWatchlistAgeDays <= 0)
+      ) {
+        errors.push('qualityRules.maxWatchlistAgeDays must be a number > 0.');
       }
       if (
         typeof qr.maxDurationSeconds !== 'number' ||

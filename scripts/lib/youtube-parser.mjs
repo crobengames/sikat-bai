@@ -1,13 +1,11 @@
-const CEBUANO_MARKERS = [
+const STRONG_CEBUANO_MARKERS = [
   'bisaya',
   'cebuano',
-  'cebu',
+  'sinugboanon',
+  'bisdak',
+  'bisayangdako',
   'sugbo',
   'vispop',
-  'sinulog',
-  'davao',
-  'bohol',
-  'dumaguete',
   'bai',
   'kaon',
   'gwapo',
@@ -15,8 +13,16 @@ const CEBUANO_MARKERS = [
   'nindot',
   'lingaw',
   'lami',
-  'sikat',
+  'kalami',
+  'puhon',
+  'padayon',
+  'tsada',
+  'chada',
+  'maayong',
+  'ambot',
 ];
+
+const CEBUANO_PLACE_MARKERS = ['cebu', 'davao', 'bohol', 'dumaguete', 'sinulog'];
 
 const TAGALOG_MARKERS = ['tagalog', 'pinoy', 'manila', 'filipino'];
 const HILIGAYNON_MARKERS = ['hiligaynon', 'ilonggo', 'iloilo', 'bacolod', 'namit'];
@@ -129,10 +135,21 @@ export function detectLanguagesAndSignals(
   const languages = new Set([basePrimary, ...baseLanguages]);
   const signals = new Set(baseSignals);
 
-  const cebuanoHits = CEBUANO_MARKERS.filter((marker) => matchesWordMarker(rawText, marker));
-  if (cebuanoHits.length > 0) {
+  const strongHits = STRONG_CEBUANO_MARKERS.filter((marker) =>
+    matchesWordMarker(rawText, marker),
+  );
+  if (strongHits.length > 0) {
     languages.add('ceb');
-    for (const hit of cebuanoHits.slice(0, 2)) {
+    for (const hit of strongHits.slice(0, 2)) {
+      signals.add(`Keyword: ${hit}`);
+    }
+  }
+
+  if (basePrimary === 'ceb' || languages.has('ceb')) {
+    const placeHits = CEBUANO_PLACE_MARKERS.filter((marker) =>
+      matchesWordMarker(rawText, marker),
+    );
+    for (const hit of placeHits.slice(0, Math.max(0, 2 - strongHits.length))) {
       signals.add(`Keyword: ${hit}`);
     }
   }
@@ -220,7 +237,10 @@ export function normalizeYouTubeApiItems(
       ? Number(item.statistics.commentCount)
       : undefined;
 
-    const combinedText = `${snippet.title} ${snippet.description ?? ''} ${(snippet.tags ?? []).join(' ')}`;
+    const combinedText =
+      matchMeta.primaryLanguage === 'ceb'
+        ? `${snippet.title} ${snippet.description ?? ''} ${(snippet.tags ?? []).join(' ')}`
+        : `${snippet.title} ${(snippet.tags ?? []).join(' ')}`;
     const { primaryLanguage, languages, discoverySignals } = detectLanguagesAndSignals(
       combinedText,
       matchMeta.primaryLanguage,
@@ -300,16 +320,44 @@ function matchTagText(block, tagName) {
   return match?.[1] ? decodeXmlEntities(match[1].trim()) : '';
 }
 
-export function parseYouTubeAtomFeed(xml, channelConfig, now = new Date(), maxEntries = 4) {
+export function parseYouTubeAtomFeed(
+  xml,
+  channelConfig,
+  now = new Date(),
+  maxEntries = 4,
+  options = {},
+) {
   if (!xml || typeof xml !== 'string') {
     return [];
   }
 
   const nowIso = now.toISOString();
   const entries = xml.match(/<entry>[\s\S]*?<\/entry>/gi) ?? [];
+  const preferShorts = Boolean(options?.preferShorts);
+  const shortsOnly = Boolean(options?.shortsOnly);
+
+  let selectedEntries;
+  if (preferShorts) {
+    const shortsEntries = entries.filter((entry) => {
+      const hrefMatch = /<link[^>]+rel=["']alternate["'][^>]+href=["']([^"']+)["']/i.exec(
+        entry,
+      );
+      return Boolean(hrefMatch?.[1] && hrefMatch[1].includes('/shorts/'));
+    });
+    if (shortsEntries.length > 0) {
+      selectedEntries = shortsEntries.slice(0, maxEntries);
+    } else if (shortsOnly) {
+      selectedEntries = [];
+    } else {
+      selectedEntries = entries.slice(0, maxEntries);
+    }
+  } else {
+    selectedEntries = entries.slice(0, maxEntries);
+  }
+
   const videos = [];
 
-  for (const entry of entries.slice(0, maxEntries)) {
+  for (const entry of selectedEntries) {
     const videoId = matchTagText(entry, 'yt:videoId');
     const title = matchTagText(entry, 'title');
     if (!videoId || !title) {
