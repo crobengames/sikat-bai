@@ -468,3 +468,27 @@ Follow-up approval:
 
 ### Suggested Commit Message
 `docs: add rule requiring pros and cons when presenting options`
+
+---
+
+## Entry #018 — Rebalance TikTok (36 every ~36h) & Facebook (20 every ~3d) and Raise Archive Caps (2026-11-29)
+
+### Triggering Prompt(s)
+> "/plan I discard everything but let's rebalance tiktok and facebook. Since facebook is already harded coded channel we don't need to check them daily so every 3 days should be fine. Then what we save on facebook we add to tiktok."
+> *(Follow-up choices: switch TikTok to every ~36 hours / 1.5 days with 36 items/run and add `#bisdak` & `#cebuano`; increase rolling archive caps to `maxPerPlatform: 100` and `maxTotalVideos: 250`.)*
+
+### Summary of Changes
+- Rebalanced Apify sync schedules and fetch budgets in `data/sources.json` while keeping combined monthly spend around **~\$3.68/month** (inside Apify's \$5/month free allowance):
+  - `tiktokSources`: set `cacheTtlHours: 32` (~36h / 1.5 days), `maxItemsPerRun: 36`, `resultsPerPage: 4`, and added `#bisdak` and `#cebuano` Cebuano hashtags (7 hashtags + 3 profiles).
+  - `facebookSources`: set `cacheTtlHours: 68` (~every 3 days), keeping `maxItemsPerRun: 20`, `resultsLimit: 3`, and the 7 verified Cebuano pages.
+- Raised `archiveRules` caps in `data/sources.json` from `maxPerPlatform: 60` / `maxTotalVideos: 180` to `maxPerPlatform: 100` / `maxTotalVideos: 250` (keeping `retentionDays: 14` and `maxPerCreator: 2`).
+- Updated cache log wording in `scripts/connectors/tiktok-connector.mjs` and `scripts/connectors/facebook-connector.mjs`, workflow input labels/comments in `.github/workflows/deploy.yml`, UI copy in `src/constants/platforms.ts` and `src/components/InfoModal.tsx`, and documentation in `docs/SETUP_GUIDE.md` and `PROJECT_CONTEXT.md`.
+
+### Files Affected
+- `data/sources.json`, `.github/workflows/deploy.yml`
+- `scripts/connectors/tiktok-connector.mjs`, `scripts/connectors/facebook-connector.mjs`
+- `src/constants/platforms.ts`, `src/components/InfoModal.tsx`
+- `docs/SETUP_GUIDE.md`, `PROJECT_CONTEXT.md`, `PROMPT_LOG.md`
+
+### Suggested Commit Message
+`chore: rebalance TikTok (36/36h) & Facebook (20/3d) Apify caps and raise archive limits`

@@ -224,7 +224,7 @@ export const tiktokConnector = {
     ) {
       const filtered = hydrateCachedVideos(cache.videos, thumbnailsDir, qualityRules, now);
       console.log(
-        `TikTok daily cache is fresh (${cacheAgeHours.toFixed(1)}h < ${cacheTtlHours}h). Reusing ${filtered.accepted.length} cached TikTok videos.`,
+        `TikTok cache is fresh (${cacheAgeHours.toFixed(1)}h < ${cacheTtlHours}h). Reusing ${filtered.accepted.length} cached TikTok videos.`,
       );
       return {
         videos: filtered.accepted,

@@ -65,7 +65,7 @@ You can customize how `sikat-bai` discovers and filters YouTube Shorts in `data/
 - **`youtubeQueries`**: Trending search keywords and hashtags (e.g., `#bisaya #shorts`).
 - **`youtubeRssChannels`**: Your trusted Cebuano creator watchlist. When `YOUTUBE_API_KEY` is configured, their latest uploads automatically get real view/like stats enriched too.
 - **`qualityRules`**: Automatic anti-spam guardrails (`minSearchViews`, `maxAgeDays`, `maxDurationSeconds`, and `blockedKeywords` / `blockedChannelIds` / `blockedChannelHandles`).
-- **`archiveRules`**: Rolling multi-day archive across all platforms (`retentionDays: 14`, `maxPerPlatform: 60`, `maxTotalVideos: 180`) so yesterday's discoveries stay browsable at \$0 extra API cost while naturally decaying in rank and expiring after 14 days.
+- **`archiveRules`**: Rolling multi-day archive across all platforms (`retentionDays: 14`, `maxPerPlatform: 100`, `maxPerCreator: 2`, `maxTotalVideos: 250`) so recent discoveries stay browsable at \$0 extra API cost while naturally decaying in rank and expiring after 14 days.
 
 Run `npm.cmd run validate:data` after editing `data/sources.json` to make sure everything is valid before pushing.
 
@@ -77,7 +77,7 @@ Because Instagram Reels, X, and Threads do not offer free open discovery APIs, t
 
 ---
 
-## Part 8: Optional — Enable Daily TikTok & Facebook Reels Sync via Apify (\$0 Free Tier)
+## Part 8: Optional — Enable Periodic TikTok & Facebook Reels Sync via Apify (\$0 Free Tier)
 
 `sikat-bai` includes optional **TikTok** (`scripts/connectors/tiktok-connector.mjs`) and **Facebook Reels** (`scripts/connectors/facebook-connector.mjs`) connectors powered by the **same single Apify account**. Together they track Cebuano TikTok hashtags/creators and public Cebuano Facebook Pages, score breakout videos, and download fresh thumbnails during each build so cards never break when social CDN links expire.
 
@@ -88,7 +88,7 @@ Because Instagram Reels, X, and Threads do not offer free open discovery APIs, t
    - **Secret:** paste your Apify token *(one token activates both TikTok and Facebook Reels)*
 4. *(Optional for local testing)* Paste the same token after `APIFY_API_TOKEN=` inside your local `.env` file, then run `npm.cmd run sync:videos`.
 5. **How both stay inside the \$5/month free tier:**
-   - Even though GitHub Actions runs every 6 hours for YouTube Shorts (5 AM, 11 AM, 5 PM, 11 PM PHT), both Apify connectors cache results for **20 hours** (`cacheTtlHours: 20` in `data/sources.json`) so Apify is only called roughly **once per day**.
-   - Daily caps are set to **20 Facebook Reels/day** (`maxItemsPerRun: 20` across verified public Cebuano Pages) and **12 TikTok items/day** (`maxItemsPerRun: 12`), totaling roughly **\$3.80/month** combined (inside the **\$5/month** free allowance).
-   - If you want an immediate manual refresh outside the 20-hour window, open GitHub **Actions** → **Sync Videos & Deploy to GitHub Pages** → **Run workflow** and check **Bypass 20h TikTok cache** or **Bypass 20h Facebook Reels cache**.
+   - Even though GitHub Actions runs every 6 hours for YouTube Shorts (5 AM, 11 AM, 5 PM, 11 PM PHT), TikTok caches results for **32 hours** (~every 36 hours / 1.5 days) and Facebook Reels caches results for **68 hours** (~every 3 days) in `data/sources.json`.
+   - Fetch caps are set to **36 TikTok items every ~36 hours** (`maxItemsPerRun: 36` across 7 Cebuano hashtags + 3 profiles ≈ **\$2.68/month**) and **20 Facebook Reels every ~3 days** (`maxItemsPerRun: 20` across 7 verified public Cebuano Pages ≈ **\$1.00/month**), totaling roughly **\$3.68/month** combined (leaving ~\$1.32/month buffer inside the **\$5/month** free allowance).
+   - If you want an immediate manual refresh outside the cache window, open GitHub **Actions** → **Sync Videos & Deploy to GitHub Pages** → **Run workflow** and check **Bypass 32h (~1.5-day) TikTok cache** or **Bypass 68h (~3-day) Facebook Reels cache**.
    - If free monthly credits ever run out, `sikat-bai` automatically falls back to cached items (up to 7 days) and continues updating YouTube Shorts normally.

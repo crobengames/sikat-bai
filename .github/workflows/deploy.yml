@@ -6,17 +6,17 @@ on:
   schedule:
     # Runs every 6 hours at :07 UTC (05:07, 11:07, 17:07, 23:07 PHT / GMT+8)
     # Offset from :00 UTC to avoid GitHub Actions top-of-the-hour queue delays.
-    # TikTok & Facebook Reels keep their 20h cache TTL (~daily Apify sync).
+    # TikTok keeps a 32h cache (~36h / 1.5 days) and Facebook Reels keeps a 68h cache (~every 3 days).
     - cron: '7 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
       force_tiktok_sync:
-        description: 'Bypass 20h TikTok cache and fetch fresh TikTok trends from Apify'
+        description: 'Bypass 32h (~1.5-day) TikTok cache and fetch fresh TikTok trends from Apify'
         required: false
         default: false
         type: boolean
       force_facebook_sync:
-        description: 'Bypass 20h Facebook Reels cache and fetch fresh Reels from Apify'
+        description: 'Bypass 68h (~3-day) Facebook Reels cache and fetch fresh Reels from Apify'
         required: false
         default: false
         type: boolean

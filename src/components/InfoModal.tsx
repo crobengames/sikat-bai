@@ -120,8 +120,8 @@ export function InfoModal({
               It runs at <strong>$0 operational cost</strong> on GitHub Pages
               using Vite, React, TypeScript, Tailwind CSS, and static JSON.
               YouTube Shorts syncs automatically every 6 hours (5 AM, 11 AM,
-              5 PM, 11 PM PHT, best-effort via GitHub Actions), while TikTok
-              and Facebook Reels refresh roughly daily.
+              5 PM, 11 PM PHT, best-effort via GitHub Actions), TikTok refreshes
+              every ~36 hours, and Facebook Reels refreshes every ~3 days.
             </p>
 
             <div className="space-y-2 pt-1">

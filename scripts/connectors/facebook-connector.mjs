@@ -295,7 +295,7 @@ export const facebookConnector = {
         allowedPageSlugs,
       );
       console.log(
-        `Facebook Reels daily cache is fresh (${cacheAgeHours.toFixed(1)}h < ${cacheTtlHours}h). Reusing ${filtered.accepted.length} cached Reels.`,
+        `Facebook Reels cache is fresh (${cacheAgeHours.toFixed(1)}h < ${cacheTtlHours}h). Reusing ${filtered.accepted.length} cached Reels.`,
       );
       return {
         videos: filtered.accepted,

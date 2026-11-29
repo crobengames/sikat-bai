@@ -133,9 +133,9 @@
   "tiktokSources": {
     "enabled": true,
     "actorId": "clockworks/tiktok-scraper",
-    "cacheTtlHours": 20,
-    "maxItemsPerRun": 12,
-    "resultsPerPage": 2,
+    "cacheTtlHours": 32,
+    "maxItemsPerRun": 36,
+    "resultsPerPage": 4,
     "hashtags": [
       {
         "tag": "bisayangdako",
@@ -166,6 +166,18 @@
         "primaryLanguage": "ceb",
         "languages": ["ceb"],
         "signals": ["#bisaya", "TikTok Cebuano hashtag"]
+      },
+      {
+        "tag": "bisdak",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "signals": ["#bisdak", "TikTok Cebuano hashtag"]
+      },
+      {
+        "tag": "cebuano",
+        "primaryLanguage": "ceb",
+        "languages": ["ceb"],
+        "signals": ["#cebuano", "TikTok Cebuano hashtag"]
       }
     ],
     "profiles": [
@@ -195,7 +207,7 @@
   "facebookSources": {
     "enabled": true,
     "actorId": "apify/facebook-reels-scraper",
-    "cacheTtlHours": 20,
+    "cacheTtlHours": 68,
     "maxItemsPerRun": 20,
     "resultsLimit": 3,
     "pages": [
@@ -260,9 +272,9 @@
   "archiveRules": {
     "enabled": true,
     "retentionDays": 14,
-    "maxPerPlatform": 60,
+    "maxPerPlatform": 100,
     "maxPerCreator": 2,
-    "maxTotalVideos": 180
+    "maxTotalVideos": 250
   },
   "qualityRules": {
     "minSearchViews": 500,

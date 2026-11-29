@@ -34,7 +34,7 @@ export const PLATFORMS: PlatformMeta[] = [
     embedNote: 'TikTok embeds may be rate-limited or blocked by browser privacy shields.',
     autoSyncStatus: 'optional',
     syncNote:
-      'Daily Cebuano hashtag & creator sync via Apify free tier (add APIFY_API_TOKEN to activate).',
+      'Cebuano hashtag & creator sync every ~36 hours via Apify free tier (add APIFY_API_TOKEN to activate).',
   },
   {
     id: 'instagram_reels',
@@ -55,7 +55,7 @@ export const PLATFORMS: PlatformMeta[] = [
     embedNote: 'Facebook Reels frequently block embedded playback in browsers.',
     autoSyncStatus: 'optional',
     syncNote:
-      'Daily Cebuano public Page Reels sync via Apify free tier (add APIFY_API_TOKEN to activate).',
+      'Cebuano public Page Reels sync every ~3 days via Apify free tier (add APIFY_API_TOKEN to activate).',
   },
   {
     id: 'x',
